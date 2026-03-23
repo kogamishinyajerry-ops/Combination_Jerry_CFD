@@ -1,0 +1,39 @@
+{
+  "case_id": 1,
+  "generated_at": "2024-01-15T10:30:00Z",
+  "solver": "simpleFoam",
+  "case_type": "steady_state",
+  "turbulence_model": "kEpsilon",
+  "boundary_conditions": [
+    {
+      "patch_name": "inlet",
+      "field_name": "U",
+      "bc_type": "fixedValue",
+      "value": "(1 0 0)"
+    },
+    {
+      "patch_name": "outlet",
+      "field_name": "p",
+      "bc_type": "fixedValue",
+      "value": "0"
+    },
+    {
+      "patch_name": "walls",
+      "field_name": "U",
+      "bc_type": "noSlip"
+    }
+  ],
+  "initial_conditions": {
+    "U": "(0 0 0)",
+    "p": "0",
+    "k": 1.0,
+    "epsilon": 0.01
+  },
+  "solver_settings": {
+    "start_time": 0,
+    "end_time": 1000,
+    "write_interval": 100,
+    "convergence_tolerance": 1e-6
+  },
+  "warnings": []
+}

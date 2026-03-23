@@ -1,0 +1,50 @@
+{
+  "report_type": "domain_report",
+  "generated_at": "2024-01-15T10:30:00Z",
+  "case_id": 1,
+  "summary": {
+    "total_patches": 4,
+    "fluid_regions": 1,
+    "material_regions": 0,
+    "void_regions": 0
+  },
+  "boundaries": [
+    {
+      "name": "inlet",
+      "type": "patch",
+      "role": "inlet",
+      "area": 0.01,
+      "faces": 100
+    },
+    {
+      "name": "outlet",
+      "type": "patch",
+      "role": "outlet",
+      "area": 0.01,
+      "faces": 100
+    },
+    {
+      "name": "walls",
+      "type": "patch",
+      "role": "wall",
+      "area": 0.08,
+      "faces": 800
+    },
+    {
+      "name": "frontAndBack",
+      "type": "patch",
+      "role": "wall",
+      "area": 0.02,
+      "faces": 200
+    }
+  ],
+  "regions": [
+    {
+      "name": "fluid",
+      "type": "fluid_region",
+      "volume": 0.001,
+      "cells": 10000
+    }
+  ],
+  "overall_status": "ready_for_mesh"
+}

@@ -1,0 +1,144 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cfd-ai-workbench"
+version = "0.1.0"
+description = "Local CFD automation workbench with CAD quality gates"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "CFD-AI Team"}
+]
+keywords = ["cfd", "openfoam", "cad", "automation", "meshing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+dependencies = [
+    # Web Framework
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "streamlit>=1.31.0",
+    "requests>=2.31.0",
+
+    # Database
+    "sqlalchemy>=2.0.25",
+    "alembic>=1.13.0",
+
+    # Configuration
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+
+    # Logging
+    "loguru>=0.7.2",
+
+    # File Handling
+    "aiofiles>=23.2.1",
+    "python-multipart>=0.0.6",
+
+    # Date/Time
+    "python-dateutil>=2.8.2",
+
+    # Visualization (for future use)
+    "plotly>=5.18.0",
+    "pydantic>=2.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "httpx>=0.26.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+]
+
+cad = [
+    "pythonocc-core>=7.6.0",
+]
+
+meshing = [
+    "gmsh>=4.11.0",
+]
+
+openfoam = [
+    # OpenFOAM Python interface (if needed)
+]
+
+all = [
+    "cfd-ai-workbench[cad,meshing,openfoam]",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/cfd-ai-workbench"
+Documentation = "https://github.com/your-org/cfd-ai-workbench/docs"
+Repository = "https://github.com/your-org/cfd-ai-workbench"
+
+[project.scripts]
+cfd-ai-api = "apps.api.main:main"
+cfd-ai-web = "apps.web.app:main"
+cfd-ai-init = "scripts.init_db:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["apps.*", "core.*", "services.*", "adapters.*", "configs.*", "scripts.*", "tests.*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+    "B008",  # do not perform function calls in argument defaults
+    "C901",  # too complex
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "core", "services", "adapters", "configs"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra --strict-markers --cov=core --cov=apps --cov=services --cov=adapters --cov-report=term-missing"
+markers = [
+    "integration: marks tests that require optional geometry toolchains or external fixtures",
+    "unit: marks tests that are unit tests",
+    "slow: marks tests that are slow running",
+]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pythonocc.*", "gmsh.*"]
+ignore_missing_imports = true

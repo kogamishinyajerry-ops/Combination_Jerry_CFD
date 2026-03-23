@@ -1,0 +1,45 @@
+{
+  "report_type": "cad_quality",
+  "generated_at": "2026-03-22T10:00:00Z",
+  "case_id": 1,
+  "summary": {
+    "total_issues": 3,
+    "blocking_issues": 1,
+    "warnings": 2
+  },
+  "issues": [
+    {
+      "issue_id": "IQ-001",
+      "type": "non_manifold",
+      "severity": "blocking",
+      "location": "Face 42",
+      "description": "Non-manifold edge detected at face boundary",
+      "auto_fixable": true
+    },
+    {
+      "issue_id": "IQ-002",
+      "type": "open_edge",
+      "severity": "warning",
+      "location": "Edge 15-23",
+      "description": "Open edge found - may cause mesh issues",
+      "auto_fixable": true
+    },
+    {
+      "issue_id": "IQ-003",
+      "type": "small_face",
+      "severity": "warning",
+      "location": "Face 78",
+      "description": "Small face detected (area < 1e-6)",
+      "auto_fixable": false
+    }
+  ],
+  "metrics": {
+    "total_faces": 500,
+    "total_edges": 1500,
+    "total_vertices": 1000,
+    "bounding_box": {
+      "min": [0.0, 0.0, 0.0],
+      "max": [1.0, 1.0, 1.0]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "case_id": 2,
+  "name": "simple_internal_flow",
+  "description": "Simple internal flow domain with inlet, outlet, and internal walls",
+  "bounding_box": {
+    "min": [0.0, 0.0, 0.0],
+    "max": [0.5, 0.5, 0.5]
+  },
+  "boundaries": [
+    {
+      "name": "inlet",
+      "type": "patch",
+      "role": "inlet",
+      "patch_type": "inlet"
+    },
+    {
+      "name": "outlet",
+      "type": "patch",
+      "role": "outlet",
+      "patch_type": "outlet"
+    },
+    {
+      "name": "walls",
+      "type": "patch",
+      "role": "wall",
+      "patch_type": "wall"
+    }
+  ],
+  "regions": [
+    {
+      "name": "fluid",
+      "type": "fluid_region",
+      "material": "water"
+    }
+  ],
+  "mesh_settings": {
+    "max_cell_size": 0.02,
+    "min_cell_size": 0.001,
+    "boundary_layers": [
+      {"name": "inlet", "n_layers": 5},
+      {"name": "outlet", "n_layers": 5},
+      {"name": "walls", "n_layers": 3}
+    ]
+  }
+}

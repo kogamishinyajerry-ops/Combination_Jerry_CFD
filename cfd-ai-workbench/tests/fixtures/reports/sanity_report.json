@@ -1,0 +1,56 @@
+{
+  "report_type": "physical_sanity",
+  "generated_at": "2026-03-22T10:00:00Z",
+  "case_id": 1,
+  "overall_passed": true,
+  "risk_level": "low",
+  "checks": [
+    {
+      "check_id": "SC-001",
+      "category": "mass_conservation",
+      "passed": true,
+      "value": 0.001,
+      "threshold": 0.01,
+      "unit": "kg/s",
+      "description": "Mass balance within tolerance"
+    },
+    {
+      "check_id": "SC-002",
+      "category": "residual_convergence",
+      "passed": true,
+      "value": 1e-6,
+      "threshold": 1e-4,
+      "unit": "-",
+      "description": "All residuals converged below threshold"
+    },
+    {
+      "check_id": "SC-003",
+      "category": "boundary_conditions",
+      "passed": true,
+      "value": "valid",
+      "threshold": null,
+      "unit": null,
+      "description": "All boundary conditions are physically valid"
+    },
+    {
+      "check_id": "SC-004",
+      "category": "velocity_range",
+      "passed": true,
+      "value": 15.5,
+      "threshold": 100.0,
+      "unit": "m/s",
+      "description": "Velocity magnitude within expected range"
+    },
+    {
+      "check_id": "SC-005",
+      "category": "pressure_range",
+      "passed": true,
+      "value": 101325.0,
+      "threshold": 200000.0,
+      "unit": "Pa",
+      "description": "Pressure within expected atmospheric range"
+    }
+  ],
+  "risk_flags": [],
+  "recommendations": []
+}

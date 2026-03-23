@@ -1,0 +1,51 @@
+{
+  "case_id": 1,
+  "name": "simple_external_flow",
+  "description": "Simple external flow domain with inlet, outlet, and walls",
+  "bounding_box": {
+    "min": [-1.0, -1.0, -1.0],
+    "max": [1.0, 1.0, 1.0]
+  },
+  "boundaries": [
+    {
+      "name": "inlet",
+      "type": "patch",
+      "role": "inlet",
+      "patch_type": "inlet"
+    },
+    {
+      "name": "outlet",
+      "type": "patch",
+      "role": "outlet",
+      "patch_type": "outlet"
+    },
+    {
+      "name": "walls",
+      "type": "patch",
+      "role": "wall",
+      "patch_type": "wall"
+    },
+    {
+      "name": "frontAndBack",
+      "type": "patch",
+      "role": "wall",
+      "patch_type": "symmetryPlane"
+    }
+  ],
+  "regions": [
+    {
+      "name": "fluid",
+      "type": "fluid_region",
+      "material": "air"
+    }
+  ],
+  "mesh_settings": {
+    "max_cell_size": 0.01,
+    "min_cell_size": 0.001,
+    "boundary_layers": [
+      {"name": "inlet", "n_layers": 5},
+      {"name": "outlet", "n_layers": 5},
+      {"name": "walls", "n_layers": 3}
+    ]
+  }
+}

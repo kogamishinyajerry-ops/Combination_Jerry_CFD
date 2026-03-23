@@ -1,0 +1,44 @@
+{
+  "report_type": "mesh_report",
+  "generated_at": "2024-01-15T10:30:00Z",
+  "case_id": 1,
+  "summary": {
+    "total_cells": 10000,
+    "hex_cells": 9000,
+    "poly_cells": 1000,
+    "max_aspect_ratio": 5.2,
+    "min_aspect_ratio": 0.8,
+    "non_orthogonal_cells": 50,
+    "skew_cells": 10,
+    "min_skewness": 0.1
+    "max_skewness": 2.5
+  },
+  "quality_metrics": {
+    "mesh_ok": true,
+    "check_mesh_passed": true,
+    "warnings": [
+      "10 cells with high non-orthogonality"
+    ]
+  },
+  "boundaries": [
+    {
+      "name": "inlet",
+      "cells": 500,
+      "faces": 1000,
+      "avg_aspect_ratio": 1.2
+    },
+    {
+      "name": "outlet",
+      "cells": 500,
+      "faces": 1000,
+      "avg_aspect_ratio": 1.1
+    },
+    {
+      "name": "walls",
+      "cells": 2000,
+      "faces": 4000,
+      "avg_aspect_ratio": 1.5,
+    }
+  ],
+  "overall_status": "passed"
+}

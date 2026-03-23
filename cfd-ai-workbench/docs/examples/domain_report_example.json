@@ -1,0 +1,153 @@
+{
+  "case_id": 1,
+  "build_mode": "external_flow",
+  "started_at": "2026-03-21T10:35:00",
+  "finished_at": "2026-03-21T10:35:10.200000",
+  "summary": {
+    "build_mode": "external_flow",
+    "success": true,
+    "blocking_reason": null,
+    "boundary_candidate_count": 5,
+    "region_count": 2,
+    "volume": 0.125,
+    "bounding_box": {
+      "min": [-0.5, -0.375, -0.375],
+      "max": [0.5, 0.375, 0.375]
+    }
+  },
+  "boundary_candidates": [
+    {
+      "candidate_id": "inlet_x_neg",
+      "candidate_type": "inlet_candidate",
+      "source_entity_refs": ["domain_face:x_neg"],
+      "confidence": 0.7,
+      "description": "Negative X face (default inlet candidate)",
+      "metrics": {
+        "face": "x_neg",
+        "position": "x_min",
+        "area": 0.28125,
+        "center": [-0.5, 0.0, 0.0]
+      }
+    },
+    {
+      "candidate_id": "outlet_x_pos",
+      "candidate_type": "outlet_candidate",
+      "source_entity_refs": ["domain_face:x_pos"],
+      "confidence": 0.7,
+      "description": "Positive X face (default outlet candidate)",
+      "metrics": {
+        "face": "x_pos",
+        "position": "x_max",
+        "area": 0.28125,
+        "center": [0.5, 0.0, 0.0]
+      }
+    },
+    {
+      "candidate_id": "wall_y_neg",
+      "candidate_type": "symmetry_candidate",
+      "source_entity_refs": ["domain_face:y_neg"],
+      "confidence": 0.5,
+      "description": "y_neg face (wall/symmetry candidate)",
+      "metrics": {
+        "face": "y_neg",
+        "position": "y_min",
+        "area": 0.375,
+        "center": [0.0, -0.375, 0.0]
+      }
+    },
+    {
+      "candidate_id": "wall_y_pos",
+      "candidate_type": "symmetry_candidate",
+      "source_entity_refs": ["domain_face:y_pos"],
+      "confidence": 0.5,
+      "description": "y_pos face (wall/symmetry candidate)",
+      "metrics": {
+        "face": "y_pos",
+        "position": "y_max",
+        "area": 0.375,
+        "center": [0.0, 0.375, 0.0]
+      }
+    },
+    {
+      "candidate_id": "wall_z_neg",
+      "candidate_type": "symmetry_candidate",
+      "source_entity_refs": ["domain_face:z_neg"],
+      "confidence": 0.5,
+      "description": "z_neg face (wall/symmetry candidate)",
+      "metrics": {
+        "face": "z_neg",
+        "position": "z_min",
+        "area": 0.375,
+        "center": [0.0, 0.0, -0.375]
+      }
+    },
+    {
+      "candidate_id": "wall_z_pos",
+      "candidate_type": "symmetry_candidate",
+      "source_entity_refs": ["domain_face:z_pos"],
+      "confidence": 0.5,
+      "description": "z_pos face (wall/symmetry candidate)",
+      "metrics": {
+        "face": "z_pos",
+        "position": "z_max",
+        "area": 0.375,
+        "center": [0.0, 0.0, 0.375]
+      }
+    },
+    {
+      "candidate_id": "obstacle_surfaces",
+      "candidate_type": "obstacle_surface",
+      "source_entity_refs": ["input_geometry"],
+      "confidence": 0.9,
+      "description": "Obstacle surfaces (input geometry)",
+      "metrics": {
+        "input_bbox": {
+          "min": [-0.05, -0.05, -0.05],
+          "max": [0.05, 0.05, 0.05]
+        }
+      }
+    }
+  ],
+  "region_map": {
+    "fluid_regions": [
+      {
+        "region_id": "fluid_domain",
+        "region_type": "fluid_region",
+        "solid_id": null,
+        "volume": 0.125,
+        "surface_area": 0.0,
+        "bounding_box": {
+          "min": [-0.5, -0.375, -0.375],
+          "max": [0.5, 0.375, 0.375]
+        }
+      }
+    ],
+    "obstacle_regions": [
+      {
+        "region_id": "obstacle",
+        "region_type": "obstacle_region",
+        "solid_id": 0,
+        "volume": 0.001,
+        "surface_area": 0.0,
+        "bounding_box": {
+          "min": [-0.05, -0.05, -0.05],
+          "max": [0.05, 0.05, 0.05]
+        }
+      }
+    ],
+    "boundary_groups": {
+      "inlet": ["inlet_x_neg"],
+      "outlet": ["outlet_x_pos"],
+      "walls": ["wall_y_neg", "wall_y_pos", "wall_z_neg", "wall_z_pos"],
+      "obstacle": ["obstacle_surfaces"]
+    },
+    "notes": [
+      "External flow domain created with bounding box approach",
+      "Inlet/outlet positions are default assumptions",
+      "User should verify boundary assignments"
+    ]
+  },
+  "output_domain_geometry_path": "/workspace/projects/test_project/case_1/domain/domain_1.step",
+  "output_geometry_format": "STEP",
+  "domain_builder_version": "1.0.0"
+}

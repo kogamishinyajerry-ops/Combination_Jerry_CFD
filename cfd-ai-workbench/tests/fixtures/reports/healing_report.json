@@ -1,0 +1,50 @@
+{
+  "report_type": "geometry_healing",
+  "generated_at": "2026-03-22T10:00:00Z",
+  "case_id": 1,
+  "input_file": "test_part.step",
+  "output_file": "test_part_healed.step",
+  "summary": {
+    "actions_applied": 3,
+    "actions_successful": 2,
+    "actions_partial": 1,
+    "actions_failed": 0,
+    "remaining_issues": 1
+  },
+  "actions": [
+    {
+      "action_id": "HA-001",
+      "type": "sew_faces",
+      "description": "Sew open faces to close gaps",
+      "status": "success",
+      "faces_affected": 5,
+      "details": "Successfully closed 5 gaps"
+    },
+    {
+      "action_id": "HA-002",
+      "type": "remove_duplicates",
+      "description": "Remove duplicate faces",
+      "status": "success",
+      "faces_affected": 3,
+      "details": "Removed 3 duplicate faces"
+    },
+    {
+      "action_id": "HA-003",
+      "type": "tolerance_repair",
+      "description": "Fix tolerance issues",
+      "status": "partial",
+      "faces_affected": 2,
+      "details": "Fixed 2 of 3 tolerance issues"
+    }
+  ],
+  "remaining_issues": [
+    {
+      "issue_id": "RI-001",
+      "type": "small_face",
+      "severity": "warning",
+      "auto_fixable": false,
+      "manual_intervention_required": true,
+      "description": "Small face too small for auto-repair"
+    }
+  ]
+}

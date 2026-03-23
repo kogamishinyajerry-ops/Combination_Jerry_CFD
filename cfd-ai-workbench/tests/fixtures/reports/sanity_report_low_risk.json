@@ -1,0 +1,37 @@
+{
+  "report_type": "sanity_report",
+  "generated_at": "2024-01-15T10:30:00Z",
+  "case_id": 1,
+  "overall_passed": true,
+  "checks": [
+    {
+      "name": "residual_decrease",
+      "passed": true,
+      "value": 0.001,
+      "threshold": 0.01
+      "message": "Residuals decreased below threshold"
+    },
+    {
+      "name": "continuity_check",
+      "passed": true,
+      "value": 0.0001,
+      "threshold": 0.001
+      "message": "Continuity equation satisfied"
+    },
+    {
+      "name": "boundary_condition_check",
+      "passed": true,
+      "message": "all boundaries properly defined"
+    },
+    {
+      "name": "field_consistency_check",
+      "passed": true,
+      "message": "All fields have consistent values"
+    }
+  ],
+  "risk_flags": [],
+  "recommendations": [
+    "Results look reasonable",
+    "Ready for final report generation"
+  ]
+}

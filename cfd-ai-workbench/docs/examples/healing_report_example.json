@@ -1,0 +1,147 @@
+{
+  "case_id": 1,
+  "source_geometry": "/workspace/projects/test_project/case_1/checked/checked.step",
+  "started_at": "2026-03-21T10:30:00",
+  "finished_at": "2026-03-21T10:30:15.500000",
+  "actions": [
+    {
+      "action_type": "heal_shapes",
+      "success": true,
+      "message": "Shape analysis: 0 issues found",
+      "parameters": {
+        "fix_orientation": true,
+        "fix_closed": true,
+        "fix_degenerated": true,
+        "fix_self_intersection": true,
+        "analyze_mode": true
+      },
+      "affected_entities_count": 0,
+      "before_metrics": {
+        "is_valid": true,
+        "solid_count": 1,
+        "face_count": 24,
+        "edge_count": 36,
+        "issues": []
+      },
+      "after_metrics": {
+        "note": "v1: Analysis only, no healing performed"
+      },
+      "error_details": null,
+      "duration_ms": 125.5
+    },
+    {
+      "action_type": "sew_faces",
+      "success": true,
+      "message": "Sewing analysis: 24 faces to process",
+      "parameters": {
+        "sewing_tolerance": 1e-6,
+        "analyze_mode": true
+      },
+      "affected_entities_count": 24,
+      "before_metrics": {
+        "face_count": 24
+      },
+      "after_metrics": {
+        "sewable_faces": 24
+      },
+      "error_details": null,
+      "duration_ms": 89.3
+    },
+    {
+      "action_type": "remove_duplicates",
+      "success": true,
+      "message": "Duplicate analysis: 0 duplicates found",
+      "parameters": {
+        "volume_tolerance": 0.01,
+        "position_tolerance": 1e-6
+      },
+      "affected_entities_count": 0,
+      "before_metrics": {
+        "solid_count": 1,
+        "duplicates_found": 0
+      },
+      "after_metrics": {
+        "analysis_mode": true
+      },
+      "error_details": null,
+      "duration_ms": 45.2
+    },
+    {
+      "action_type": "tolerance_repair",
+      "success": true,
+      "message": "Tolerance analysis: 0 issues",
+      "parameters": {
+        "max_tolerance": 0.0001,
+        "min_tolerance": 1e-7
+      },
+      "affected_entities_count": 0,
+      "before_metrics": {
+        "edge_count": 36,
+        "vertex_count": 24,
+        "max_tolerance": 1e-6,
+        "min_tolerance": 1e-7
+      },
+      "after_metrics": {
+        "issues_found": 0
+      },
+      "error_details": null,
+      "duration_ms": 67.8
+    },
+    {
+      "action_type": "small_feature_cleanup",
+      "success": true,
+      "message": "Small feature analysis: 0 issues",
+      "parameters": {
+        "min_edge_length": 1e-5,
+        "min_face_area": 1e-8
+      },
+      "affected_entities_count": 0,
+      "before_metrics": {
+        "edge_count": 36,
+        "short_edges": 0,
+        "face_count": 24,
+        "sliver_faces": 0,
+        "small_faces": 0
+      },
+      "after_metrics": {
+        "analysis_mode": true
+      },
+      "error_details": null,
+      "duration_ms": 78.1
+    },
+    {
+      "action_type": "residual_recheck",
+      "success": true,
+      "message": "Residual recheck: Readiness = 100.0%. Ready for domain building",
+      "parameters": {},
+      "affected_entities_count": 0,
+      "before_metrics": {
+        "is_valid": true,
+        "solid_count": 1,
+        "face_count": 24,
+        "edge_count": 36,
+        "readiness_score": 1.0
+      },
+      "after_metrics": {
+        "is_ready": true,
+        "blocking_failures": []
+      },
+      "error_details": null,
+      "duration_ms": 92.4
+    }
+  ],
+  "summary": {
+    "actions_run": 6,
+    "success_count": 6,
+    "failed_count": 0,
+    "geometry_stability": "stable",
+    "residual_readiness": true,
+    "blocking_failures": [],
+    "issues_resolved": 0,
+    "issues_remaining": 0
+  },
+  "output_geometry_path": "/workspace/projects/test_project/case_1/healed/healed_1.step",
+  "output_geometry_format": "STEP",
+  "residual_quality_report_path": null,
+  "healing_version": "1.0.0"
+}

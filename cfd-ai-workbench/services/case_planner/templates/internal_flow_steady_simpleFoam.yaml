@@ -1,0 +1,114 @@
+# OpenFOAM Case Template: Internal Flow Steady State with simpleFoam
+# Case Type: internal_flow_steady
+# Solver: simpleFoam (steady-state incompressible RANS)
+# Turbulence: kEpsilon
+
+case_type: internal_flow_steady
+solver: simpleFoam
+turbulence_model: kEpsilon
+
+# Physical Properties
+physical_properties:
+  fluid_type: air
+  density: 1.225  # kg/m^3 at 15°C
+  kinematic_viscosity: 1.5e-5  # m^2/s at 15°C
+
+# Default Boundary Conditions
+# These are used when user doesn't provide specific values
+default_boundary_conditions:
+  inlet:
+    U:
+      value: 1.0  # m/s (lower for internal pipe/channel flow)
+      type: fixedValue
+    p:
+      type: zeroGradient
+    k:
+      value: 0.05  # m^2/s^2 (lower for internal flow)
+      type: fixedValue
+    epsilon:
+      value: 0.005  # m^2/s^3
+      type: fixedValue
+    nut:
+      value: 0.0
+      type: calculated
+
+  outlet:
+    p:
+      value: 0.0  # Pa (gauge pressure)
+      type: fixedValue
+    U:
+      type: zeroGradient
+    k:
+      type: zeroGradient
+    epsilon:
+      type: zeroGradient
+    nut:
+      value: 0.0
+      type: calculated
+
+  walls:
+    U:
+      value: 0.0  # m/s (no-slip)
+      type: fixedValue
+    p:
+      type: zeroGradient
+    k:
+      value: 0.0
+      type: kqRWallFunction
+    epsilon:
+      value: 0.0
+      type: epsilonWallFunction
+    nut:
+      value: 0.0
+      type: nutkWallFunction
+
+  symmetry:
+    U:
+      type: symmetry
+    p:
+      type: symmetry
+    k:
+      type: symmetry
+    epsilon:
+      type: symmetry
+    nut:
+      type: symmetry
+
+# Numerical Settings
+numerical_settings:
+  # Discretization schemes
+  div_schemes_profile: "Gauss linear corrected"
+  laplacian_profile: "Gauss linear corrected"
+  grad_schemes_profile: "Gauss linear corrected"
+
+  # Linear solver settings
+  solver_tolerances:
+    p: 1.0e-06
+    U: 1.0e-06
+    k: 1.0e-06
+    epsilon: 1.0e-06
+
+  # Under-relaxation factors for SIMPLE algorithm
+  relaxation_factors:
+    p: 0.3
+    U: 0.7
+    k: 0.7
+    epsilon: 0.7
+
+  max_iterations: 500
+
+# Runtime Settings
+runtime_settings:
+  start_time: 0.0
+  end_time: 1000.0
+  write_interval: 100.0
+  max_iterations: 500
+  end_condition: steadyState
+
+# Notes
+notes:
+  - "v1 template: simpleFoam for internal flows (pipes, channels, ducts)"
+  - "Incompressible, steady-state RANS with kEpsilon turbulence model"
+  - "Default flow speed: 1 m/s (typical for internal flow)"
+  - "For higher Reynolds numbers, consider wall functions"
+  - "For heat transfer, use buoyantSimpleFoam (not in v1)"

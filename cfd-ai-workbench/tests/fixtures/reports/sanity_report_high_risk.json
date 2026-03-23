@@ -1,0 +1,36 @@
+{
+  "report_type": "sanity_report",
+  "generated_at": "2024-01-15T10:30:00Z",
+  "case_id": 2,
+  "overall_passed": false,
+  "checks": [
+    {
+      "name": "residual_decrease",
+      "passed": false,
+      "value": 0.5,
+      "threshold": 0.01,
+      "message": "Residuals not decreasing, possibly diverging"
+    },
+    {
+      "name": "continuity_check",
+      "passed": false,
+      "value": 1.0,
+      "threshold": 0.001,
+      "message": "Continuity equation not satisfied"
+    },
+    {
+      "name": "boundary_condition_check",
+      "passed": true,
+      "message": "All boundaries properly defined"
+    }
+  ],
+  "risk_flags": [
+    "HIGH_RESIDUAL",
+    "possible_divergence"
+  ],
+  "recommendations": [
+    "Review solver settings",
+    "Consider reducing time step",
+    "Check boundary conditions"
+  ]
+}

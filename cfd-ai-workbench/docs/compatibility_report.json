@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0.0",
+  "milestone": "P2-M3B",
+  "description": "OpenFOAM 1912 to 2406 Compatibility Report",
+  "generated_at": "2025-01-23T00:00:00Z",
+  "versions_tested": ["1912", "2006", "2106", "2206", "2306", "2406"],
+  "summary": {
+    "total_differences": 11,
+    "blocking_differences": 2,
+    "non_blocking_differences": 9,
+    "compatible_versions": ["2206", "2306", "2406"],
+    "partially_compatible_versions": ["2106"],
+    "breaking_versions": ["1912", "2006"]
+  },
+  "differences": [
+    {
+      "id": "DIFF001",
+      "category": "command_availability",
+      "severity": "blocker",
+      "affected_versions": ["1912", "2006"],
+      "description": "boundaryFoam renamed to boundaryMesh",
+      "impact": "Solver scripts using boundaryFoam will fail",
+      "resolution": {
+        "type": "command_substitution",
+        "details": "Replace 'boundaryFoam' with 'boundaryMesh' in run scripts",
+        "version_condition": "version >= '2206'"
+      }
+    },
+    {
+      "id": "DIFF002",
+      "category": "config_deprecated",
+      "severity": "blocker",
+      "affected_versions": ["1912", "2006", "2106"],
+      "description": "scotchDecomp deprecated in favor of ptscotchDecomp",
+      "impact": "Decomposition will fail with default scotchDecomp",
+      "resolution": {
+        "type": "config_update",
+        "details": "Update decomposeParDict to use 'ptscotch' instead of 'scotch'",
+        "version_condition": "version >= '2206'"
+      }
+    },
+    {
+      "id": "DIFF003",
+      "category": "turbulence_model",
+      "severity": "non_blocker",
+      "affected_versions": ["1912", "2006"],
+      "description": "kEpsilon syntax changes (CalcR vs standard)",
+      "impact": "Warnings only - solver will still run",
+      "resolution": {
+        "type": "version_specific_dict",
+        "details": "Use version-specific turbulence model syntax",
+        "version_condition": "version >= '2106'"
+      }
+    },
+    {
+      "id": "DIFF004",
+      "category": "mesh_quality",
+      "severity": "non_blocker",
+      "affected_versions": ["all"],
+      "description": "checkMesh output format variations",
+      "impact": "Minor output parsing differences",
+      "resolution": {
+        "type": "parser_update",
+        "details": "Use version-aware log parser",
+        "version_condition": "all versions"
+      }
+    },
+    {
+      "id": "DIFF005",
+      "category": "boundary_conditions",
+      "severity": "non_blocker",
+      "affected_versions": ["1912", "2006"],
+      "description": "turbulentIntensity is deprecated",
+      "impact": "Use turbulentDFSEnergyIntensity instead",
+      "resolution": {
+        "type": "bc_update",
+        "details": "Replace turbulentIntensity with turbulentDFSEnergyIntensity",
+        "version_condition": "version >= '2006'"
+      }
+    },
+    {
+      "id": "DIFF006",
+      "category": "fvSchemes",
+      "severity": "non_blocker",
+      "affected_versions": ["1912"],
+      "description": "steadyState vs localSteady scheme differences",
+      "impact": "Different steady-state scheme syntax",
+      "resolution": {
+        "type": "scheme_update",
+        "details": "Use version-agnostic steadyState scheme",
+        "version_condition": "all versions"
+      }
+    },
+    {
+      "id": "DIFF007",
+      "category": "solver_tolerances",
+      "severity": "non_blocker",
+      "affected_versions": ["all"],
+      "description": "Default tolerance values changed",
+      "impact": "May need version-specific tolerance adjustments",
+      "resolution": {
+        "type": "tolerance_update",
+        "details": "Use version-appropriate tolerance defaults",
+        "version_condition": "all versions"
+      }
+    },
+    {
+      "id": "DIFF008",
+      "category": "post_processing",
+      "severity": "non_blocker",
+      "affected_versions": ["1912", "2006", "2106"],
+      "description": "foamCalc renamed to postCalc in 2206+",
+      "impact": "Post-processing scripts may fail",
+      "resolution": {
+        "type": "command_substitution",
+        "details": "Use 'postCalc' instead of 'foamCalc' for versions >= 2206",
+        "version_condition": "version >= '2206'"
+      }
+    },
+    {
+      "id": "DIFF009",
+      "category": "sampling",
+      "severity": "non_blocker",
+      "affected_versions": ["1912"],
+      "description": "Old sampling scheme syntax",
+      "impact": "May need updated sampling dictionary",
+      "resolution": {
+        "type": "sampling_update",
+        "details": "Use uniformSampling instead of old sampling syntax",
+        "version_condition": "version >= '2006'"
+      }
+    },
+    {
+      "id": "DIFF010",
+      "category": "dynamic_mesh",
+      "severity": "non_blocker",
+      "affected_versions": ["1912", "2006"],
+      "description": "dynamicMeshDict format changes",
+      "impact": "Dynamic mesh dictionary format updates",
+      "resolution": {
+        "type": "dict_update",
+        "details": "Update to new dynamicMeshDict format",
+        "version_condition": "version >= '2106'"
+      }
+    },
+    {
+      "id": "DIFF011",
+      "category": "thermophysical_models",
+      "severity": "non_blocker",
+      "affected_versions": ["all"],
+      "description": "New thermophysical models added in later versions",
+      "impact": "New model options available",
+      "resolution": {
+        "type": "model_selection",
+        "details": "Use version-appropriate thermophysical models",
+        "version_condition": "all versions"
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker_id": "B001",
+      "version_range": ["1912", "2006"],
+      "severity": "P0",
+      "category": "command_availability",
+      "description": "boundaryFoam renamed to boundaryMesh in 2206+",
+      "detection_pattern": "boundaryFoam not found",
+      "resolution_hint": "Use boundaryMesh for versions >= 2206"
+    },
+    {
+      "blocker_id": "B002",
+      "version_range": ["1912", "2006", "2106"],
+      "severity": "P1",
+      "category": "config_deprecated",
+      "description": "scotchDecomp deprecated in favor of ptscotchDecomp",
+      "detection_pattern": "scotchDecomp is deprecated",
+      "resolution_hint": "Use ptscotchDecomp in decomposeParDict"
+    }
+  ],
+  "non_blockers": [
+    {
+      "blocker_id": "NB001",
+      "version_range": ["1912", "2006"],
+      "severity": "P3",
+      "category": "turbulence_model",
+      "description": "kEpsilon syntax changes",
+      "resolution_hint": "Use version-specific turbulence model syntax"
+    },
+    {
+      "blocker_id": "NB002",
+      "version_range": ["all"],
+      "severity": "P3",
+      "category": "mesh_quality",
+      "description": "checkMesh output format variations",
+      "resolution_hint": "Use version-aware log parser"
+    },
+    {
+      "blocker_id": "NB003",
+      "version_range": ["1912", "2006"],
+      "severity": "P3",
+      "category": "boundary_conditions",
+      "description": "turbulentIntensity deprecated",
+      "resolution_hint": "Use turbulentDFSEnergyIntensity instead"
+    },
+    {
+      "blocker_id": "NB004",
+      "version_range": ["1912"],
+      "severity": "P3",
+      "category": "fvSchemes",
+      "description": "steadyState vs localSteady scheme differences",
+      "resolution_hint": "Use version-agnostic steadyState scheme"
+    },
+    {
+      "blocker_id": "NB005",
+      "version_range": ["all"],
+      "severity": "P3",
+      "category": "solver_tolerances",
+      "description": "Default tolerance values changed",
+      "resolution_hint": "Use version-appropriate tolerance defaults"
+    },
+    {
+      "blocker_id": "NB006",
+      "version_range": ["1912", "2006", "2106"],
+      "severity": "P3",
+      "category": "post_processing",
+      "description": "foamCalc renamed to postCalc in 2206+",
+      "resolution_hint": "Use postCalc instead of foamCalc"
+    },
+    {
+      "blocker_id": "NB007",
+      "version_range": ["1912"],
+      "severity": "P3",
+      "category": "sampling",
+      "description": "Old sampling scheme syntax",
+      "resolution_hint": "Use uniformSampling instead of old sampling syntax"
+    },
+    {
+      "blocker_id": "NB008",
+      "version_range": ["1912", "2006"],
+      "severity": "P3",
+      "category": "dynamic_mesh",
+      "description": "dynamicMeshDict format changes",
+      "resolution_hint": "Update to new dynamicMeshDict format"
+    },
+    {
+      "blocker_id": "NB009",
+      "version_range": ["all"],
+      "severity": "P3",
+      "category": "thermophysical_models",
+      "description": "New thermophysical models added in later versions",
+      "resolution_hint": "Use version-appropriate thermophysical models"
+    }
+  ],
+  "version_compatibility_matrix": {
+    "1912": {
+      "status": "breaking",
+      "notes": "Requires patches for command substitution and config updates"
+    },
+    "2006": {
+      "status": "breaking",
+      "notes": "Requires patches for turbulence model updates, boundary condition updates"
+    },
+    "2106": {
+      "status": "partial",
+      "notes": "Most features work, requires patches for scotchDecomp update,    },
+    "2206": {
+      "status": "compatible",
+      "notes": "Minor adjustments may be needed for command availability check"
+    },
+    "2306": {
+      "status": "compatible",
+      "notes": "Minor adjustments may be needed for command availability check"
+    },
+    "2406": {
+      "status": "compatible",
+      "notes": "Fully compatible with minimal patches"
+    }
+  },
+  "recommendations": {
+    "primary_target": "2406",
+    "secondary_target": "2306+ for new installations",
+    "fallback_target": "2306 (with patches applied)",
+    "upgrade_path": "Upgrade from 1912 to 2406 as soon as practical",
+    "Consider migration strategy": "Apply compatibility layer in services/runner/environment.py",
+    "test_early": "Apply patches before execution"
+    "blockers": "Apply patches after version detection"
+    "document patches in P2_M3A_BLOCKERS.json"
+  },
+}

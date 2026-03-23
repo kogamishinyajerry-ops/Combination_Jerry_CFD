@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "milestone": "P2-M3A",
+  "description": "Blocker classification for 1912 -> 2406 compatibility regression",
+  "created_at": "2025-01-23T00:00:00Z",
+  "updated_at": "2025-01-23T00:00:00Z",
+
+  "severity_levels": {
+    "P0": {
+      "name": "Critical Blocker",
+      "description": "Blocks all execution - cannot proceed without resolution",
+      "examples": [
+        "missing_bashrc",
+        "environment_not_loaded",
+        "solver_not_found",
+        "version_detection_failed"
+      ],
+      "resolution": "Must be fixed before proceeding"
+    },
+    "P1": {
+      "name": "Major Blocker",
+      "description": "Blocks solver execution but checkMesh may succeed",
+      "examples": [
+        "checkMesh_failure",
+        "mesh_too_coarse",
+        "mesh_non_orthogonal",
+        "mesh_high_skewness"
+      ],
+      "resolution": "Mesh quality issues requiring regeneration"
+    },
+    "P2": {
+      "name": "Moderate Blocker",
+      "description": "Execution possible with warnings, results may be affected",
+      "examples": [
+        "decomposition_warning",
+        "boundary_condition_issue",
+        "residuals_not_converging",
+        "solver_instability"
+      ],
+      "resolution": "May proceed with caution, document warnings"
+    },
+    "P3": {
+      "name": "Minor Issue",
+      "description": "Cosmetic issues, documentation notes",
+      "examples": [
+        "minor_warning",
+        "cosmetic_issue",
+        "deprecated_syntax",
+        "version_mismatch_warning"
+      ],
+      "resolution": "Log and document, no blocking"
+    }
+  },
+
+  "known_blockers": [
+    {
+      "blocker_id": "B001",
+      "version_range": ["1912", "2006"],
+      "severity": "P2",
+      "category": "deprecated_syntax",
+      "description": "Older versions use deprecated turbulence model syntax",
+      "detection_pattern": "kEpsilon vs kEpsilonCalc",
+      "resolution_hint": "Use version-specific dictionary formatting"
+    },
+    {
+      "blocker_id": "B002",
+      "version_range": ["1912", "2006", "2106"],
+      "severity": "P3",
+      "category": "deprecated_syntax",
+      "description": "boundaryFoam renamed to boundaryMesh in 2206+",
+      "detection_pattern": "boundaryFoam not found",
+      "resolution_hint": "Use boundaryMesh for versions >= 2206"
+    },
+    {
+      "blocker_id": "B003",
+      "version_range": ["2406"],
+      "severity": "P2",
+      "category": "decomposition_warning",
+      "description": "scotchDecomp deprecated in favor of ptscotchDecomp",
+      "detection_pattern": "scotchDecomp is deprecated",
+      "resolution_hint": "Use ptscotchDecomp in decomposeParDict"
+    },
+    {
+      "blocker_id": "B004",
+      "version_range": ["all"],
+      "severity": "P0",
+      "category": "missing_bashrc",
+      "description": "OpenFOAM bashrc not found at expected path",
+      "detection_pattern": "bashrc not found",
+      "resolution_hint": "Check installation and version detection"
+    },
+    {
+      "blocker_id": "B005",
+      "version_range": ["all"],
+      "severity": "P0",
+      "category": "environment_not_loaded",
+      "description": "OpenFOAM environment variables not set",
+      "detection_pattern": "WM_PROJECT_DIR not set",
+      "resolution_hint": "Verify bashrc sourcing succeeded"
+    },
+    {
+      "blocker_id": "B006",
+      "version_range": ["all"],
+      "severity": "P1",
+      "category": "checkMesh_failure",
+      "description": "checkMesh reports mesh quality issues",
+      "detection_pattern": "Mesh OK.*failed",
+      "resolution_hint": "Regenerate mesh with improved settings"
+    }
+  ],
+
+  "happy_path_criteria": {
+    "version_detected": "VersionInfo successfully populated",
+    "environment_loaded": "bashrc sourced without errors",
+    "checkmesh_passed": "checkMesh returns 'Mesh OK' status",
+    "solver_started": "simpleFoam starts first iteration",
+    "max_duration_seconds": 300
+  },
+
+  "test_cases": {
+    "minimal_external_flow": {
+      "description": "Simple external flow case for minimal regression",
+      "expected_phases": ["environment", "checkMesh", "solver_start"],
+      "mesh_type": "blockMesh generated",
+      "solver": "simpleFoam",
+      "iterations_limit": 10
+    }
+  }
+}
