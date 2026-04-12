@@ -27,3 +27,5 @@ def test_plan_case_placeholder(tmp_path):
     assert plan.case_id == 1
     assert plan.solver.value == "simpleFoam"
     assert len(plan.boundary_conditions) == 1
+    assert plan.planning_advisory.status == "insufficient_context"
+    assert plan.planning_advisory.hints == []

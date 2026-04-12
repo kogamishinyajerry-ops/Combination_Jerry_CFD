@@ -5,6 +5,15 @@ from typing import Optional, List, Dict, Any
 from datetime import datetime
 from pydantic import BaseModel, Field
 
+from services.geometry_intake.schemas import (
+    BCStrategyArtifact,
+    GeometryIntakeReport,
+    GeometrySemanticsArtifact,
+    InitialFieldPriorsArtifact,
+    MeshStrategyArtifact,
+    RepairPlanArtifact,
+)
+
 
 class CaseType(str, Enum):
     """OpenFOAM case types supported in v1"""
@@ -25,11 +34,16 @@ class SolverType(str, Enum):
 
 
 class TurbulenceModel(str, Enum):
-    """Turbulence models"""
+    """Turbulence models supported in v2"""
+    # RANS models
     K_EPSILON = "kEpsilon"
     K_OMEGA_SST = "kOmegaSST"
-    LAMINAR_RESERVED = "laminar_reserved"
-    SPALART_ALLMARAS_RESERVED = "spalartAllmaras_reserved"
+    SPALART_ALLMARAS = "SpalartAllmaras"
+    LAMINAR = "laminar"
+    # LES models
+    LES_SMAGORINSKY = "Smagorinsky"
+    LES_DYNAMIC_K_EQN = "dynamicKEqn"
+    LES_K_EQN = "kEqn"
 
 
 class FluidType(str, Enum):
@@ -45,6 +59,8 @@ class BoundaryRole(str, Enum):
     OUTLET = "outlet"
     WALL = "wall"
     SYMMETRY = "symmetry"
+    INTERFACE = "interface"
+    FARFIELD = "farfield"
     EMPTY = "empty"
 
 
@@ -53,9 +69,12 @@ class FieldType(str, Enum):
     U = "U"  # Velocity
     P = "p"  # Pressure
     T = "T"  # Temperature
-    NUT = "nut"  # Turbulence viscosity (kEpsilon)
-    K = "k"  # Turbulence kinetic energy (kEpsilon)
-    EPSILON = "epsilon"  # Turbulence dissipation rate (kEpsilon)
+    NUT = "nut"  # Turbulence viscosity (eddy viscosity)
+    K = "k"  # Turbulence kinetic energy
+    EPSILON = "epsilon"  # Turbulence dissipation rate
+    OMEGA = "omega"  # Specific dissipation rate (kOmegaSST)
+    NU_TILDA = "nuTilda"  # Modified viscosity (SpalartAllmaras)
+    NU_SGS = "nuSgs"  # Sub-grid scale viscosity (LES)
 
 
 class BCType(str, Enum):
@@ -63,6 +82,7 @@ class BCType(str, Enum):
     FIXED_VALUE = "fixedValue"
     ZERO_GRADIENT = "zeroGradient"
     EMPTY = "empty"
+    MOVING_WALL_VELOCITY = "movingWallVelocity"
 
 
 class PhysicalProperties(BaseModel):
@@ -130,6 +150,67 @@ class RuntimeSettings(BaseModel):
     notes: Optional[str] = Field(default=None)
 
 
+class GeometryPlanningInputs(BaseModel):
+    """Typed geometry intelligence inputs consumed during planning."""
+
+    geometry_semantics: GeometrySemanticsArtifact
+    repair_plan: RepairPlanArtifact
+    mesh_strategy: MeshStrategyArtifact
+    bc_strategy: BCStrategyArtifact
+    initial_field_priors: InitialFieldPriorsArtifact
+    geometry_intake_report: GeometryIntakeReport
+
+
+class PlanningAdvisoryQuery(BaseModel):
+    """Structured retrieval query used for case-learning planning hints."""
+
+    geometry_family: Optional[str] = None
+    flow_domain: Optional[str] = None
+    flow_regime: Optional[str] = None
+    boundary_roles: List[str] = Field(default_factory=list)
+    condition_types: List[str] = Field(default_factory=list)
+    special_runtime_patches: List[str] = Field(default_factory=list)
+
+
+class PlanningAdvisoryMatch(BaseModel):
+    """Why one learning entry matched the current planning query."""
+
+    matched_dimensions: List[str] = Field(default_factory=list)
+    boundary_roles_overlap: List[str] = Field(default_factory=list)
+    condition_types_overlap: List[str] = Field(default_factory=list)
+    special_runtime_patches_overlap: List[str] = Field(default_factory=list)
+
+
+class PlanningAdvisoryHint(BaseModel):
+    """One advisory-only planning hint sourced from a learning entry."""
+
+    advisory_kind: str = "case_learning_planning_hint"
+    source_entry_id: str
+    source_fixture_name: str
+    source_case_role: str
+    match: PlanningAdvisoryMatch
+    success_pattern: str
+    known_caveat: Optional[str] = None
+    applicability_boundary: List[str] = Field(default_factory=list)
+    confidence_level: str
+    confidence_summary: str
+    evidence_summary: str
+    evidence_links: Dict[str, str] = Field(default_factory=dict)
+    advisory_only: bool = True
+
+
+class PlanningAdvisoryBlock(BaseModel):
+    """Top-level planning advisory result built from case-learning entries."""
+
+    advisory_only: bool = True
+    retrieval_mode: str = "structured_case_learning_mvp"
+    status: str = "not_evaluated"
+    query: PlanningAdvisoryQuery = Field(default_factory=PlanningAdvisoryQuery)
+    matched_entry_ids: List[str] = Field(default_factory=list)
+    hints: List[PlanningAdvisoryHint] = Field(default_factory=list)
+    operator_notes: List[str] = Field(default_factory=list)
+
+
 class CasePlan(BaseModel):
     """Complete case plan - the blueprint for case generation"""
     case_id: int
@@ -142,6 +223,8 @@ class CasePlan(BaseModel):
     numerical_settings: NumericalSettings
     runtime_settings: RuntimeSettings
     mesh_inputs: Dict[str, Any] = Field(default_factory=dict)
+    geometry_planning_inputs: Optional[GeometryPlanningInputs] = None
+    planning_advisory: PlanningAdvisoryBlock = Field(default_factory=PlanningAdvisoryBlock)
     assumptions: List[str] = Field(default_factory=list)
     warnings: List[str] = Field(default_factory=list)
     user_inputs: Dict[str, Any] = Field(default_factory=dict)

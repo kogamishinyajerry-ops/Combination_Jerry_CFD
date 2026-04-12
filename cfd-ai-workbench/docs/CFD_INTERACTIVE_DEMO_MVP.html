@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFD 交互式 Live Demo MVP</title>
+  <style>
+    :root {
+      --bg:#050d18;
+      --bg-2:#091420;
+      --panel:#0d1d31;
+      --panel-2:#122640;
+      --card:#132844;
+      --card-2:#102237;
+      --line:#27415f;
+      --line-soft:rgba(196,218,247,.14);
+      --ink:#f4f8ff;
+      --muted:#a5bbda;
+      --accent:#63bcff;
+      --accent-2:#2f80ed;
+      --good:#30c873;
+      --warn:#f2b04d;
+      --bad:#f16678;
+      --shadow:0 22px 54px rgba(0,0,0,.28);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:16px;
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; min-height:100%; }
+    body {
+      font-family:"Avenir Next","PingFang SC","Noto Sans SC","Segoe UI",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 14% 10%, rgba(99,188,255,.15), transparent 24%),
+        radial-gradient(circle at 85% 10%, rgba(48,200,115,.1), transparent 18%),
+        linear-gradient(160deg,#030913 0%,#07111d 48%,#0a1523 100%);
+    }
+    .shell { max-width:1880px; margin:0 auto; padding:20px; }
+    .hero {
+      display:grid;
+      grid-template-columns:minmax(0, 1.3fr) minmax(360px, .8fr);
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .hero-card, .panel {
+      background:rgba(9,22,37,.92);
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+    }
+    .hero-card { padding:24px 28px; }
+    h1 { margin:0 0 10px; font-size:42px; line-height:1.06; letter-spacing:.01em; }
+    .subtitle { margin:0; color:var(--muted); font-size:17px; line-height:1.7; max-width:980px; }
+    .hero-side { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .metric {
+      background:rgba(16,34,56,.9);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:16px;
+    }
+    .metric small {
+      display:block;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:11px;
+      margin-bottom:8px;
+    }
+    .metric strong { font-size:26px; line-height:1.22; }
+    .truth-strip, .chip-row, .badge-row, .source-strip {
+      display:flex; flex-wrap:wrap; gap:10px;
+    }
+    .truth-strip { margin-top:18px; }
+    .truth, .chip, .source-pill, .mini-badge {
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.01em;
+      background:rgba(18,40,68,.94);
+      color:#dbe8ff;
+    }
+    .truth.good, .mini-badge.good { background:rgba(48,200,115,.14); color:#bbf5d0; }
+    .truth.warn, .mini-badge.warn { background:rgba(242,176,77,.14); color:#ffdca8; }
+    .truth.bad, .mini-badge.bad { background:rgba(241,102,120,.14); color:#ffc9d1; }
+    .source-pill.stage { background:rgba(99,188,255,.14); color:#c9ebff; }
+    .source-pill.source { background:rgba(242,176,77,.14); color:#ffe0b4; }
+    .source-pill.runtime { background:rgba(48,200,115,.14); color:#c6f7d8; }
+
+    .workspace {
+      display:grid;
+      grid-template-columns:minmax(0, 1.95fr) minmax(340px, .9fr) minmax(300px, .66fr);
+      gap:16px;
+      align-items:start;
+    }
+    .panel { padding:18px; }
+    .panel h2 { margin:0 0 8px; font-size:23px; }
+    .panel-subtitle { margin:0 0 14px; color:var(--muted); font-size:14px; line-height:1.6; }
+
+    .stage-panel { min-height:920px; display:flex; flex-direction:column; gap:14px; }
+    .stage-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; }
+    .stage-head h2 { font-size:30px; margin:0 0 6px; }
+    .stage-summary { color:var(--muted); font-size:15px; line-height:1.75; margin:0; }
+    .stage-conclusion {
+      padding:14px 16px;
+      border-radius:18px;
+      border:1px solid rgba(99,188,255,.22);
+      background:linear-gradient(135deg, rgba(19,63,116,.62), rgba(14,41,70,.82));
+      color:#e9f5ff;
+      font-weight:700;
+      line-height:1.6;
+    }
+    .stage-visual {
+      flex:1;
+      min-height:620px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,#0a1525 0%,#09121f 100%);
+      overflow:hidden;
+      position:relative;
+    }
+    .stage-visual img { width:100%; height:100%; object-fit:contain; display:block; background:#08111d; }
+    .visual-inner { height:100%; padding:18px; }
+    .visual-caption {
+      margin-top:12px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.65;
+    }
+    .visual-note {
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid var(--line-soft);
+      background:rgba(15,34,55,.88);
+      color:#d7e7fb;
+      font-size:13px;
+      line-height:1.62;
+    }
+    .scene-tabs {
+      display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;
+    }
+    .scene-tab {
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(16,34,56,.88);
+      color:#d6e5fb;
+      font-size:12px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .scene-tab.active {
+      background:rgba(99,188,255,.18);
+      color:#dff2ff;
+      border-color:rgba(99,188,255,.38);
+    }
+    .scene-layout {
+      display:grid;
+      grid-template-columns:minmax(0,1.35fr) minmax(280px,.75fr);
+      gap:14px;
+      height:100%;
+    }
+    .scene-main, .scene-side, .summary-card, .step-card, .monitor-card, .deliverable-card, .details-box, .compact-card {
+      background:rgba(16,34,56,.9);
+      border:1px solid var(--line);
+      border-radius:18px;
+    }
+    .scene-main { padding:14px; min-height:570px; }
+    .scene-side { padding:14px; display:flex; flex-direction:column; gap:12px; }
+    .scene-side h3, .summary-card h3, .monitor-card h3, .deliverable-card h3, .compact-card h3 {
+      margin:0 0 8px; font-size:16px;
+    }
+    .summary-card { padding:14px 16px; }
+    .summary-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .compact-card { padding:14px 16px; }
+    .compact-card p, .scene-side p, .summary-card p, .monitor-card p {
+      margin:0; color:#dce8fb; font-size:13px; line-height:1.65;
+    }
+    .point-list { margin:0; padding-left:18px; color:#dce8fb; font-size:13px; line-height:1.65; }
+    .geometry-svg { width:100%; height:100%; display:block; }
+    .kv-grid { display:grid; grid-template-columns:110px 1fr; gap:8px; font-size:13px; line-height:1.5; }
+    .kv-grid .key { color:var(--muted); }
+    .monitor-stack { display:grid; gap:12px; }
+    .monitor-card { padding:14px 16px; }
+    .log-stream {
+      min-height:260px;
+      max-height:420px;
+      overflow:auto;
+      padding:14px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:#0a1526;
+      font-family:"SFMono-Regular","IBM Plex Mono","Menlo",monospace;
+      font-size:12px;
+      line-height:1.65;
+      color:#bed1ec;
+      white-space:pre-wrap;
+    }
+    .progress-bar {
+      height:8px;
+      border-radius:999px;
+      background:rgba(167,190,218,.15);
+      overflow:hidden;
+      margin-top:10px;
+    }
+    .progress-fill {
+      height:100%;
+      background:linear-gradient(90deg,#4a9fff,#62c6ff);
+      border-radius:999px;
+      transition:width .25s ease;
+    }
+    .stepper { display:grid; gap:10px; }
+    .step-card { padding:14px; }
+    .step-meta { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; margin-bottom:10px; }
+    .step-meta strong { display:block; font-size:14px; line-height:1.4; }
+    .step-meta small { display:block; margin-top:4px; color:var(--muted); line-height:1.55; }
+    .step-status {
+      min-width:80px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:800;
+      text-align:center;
+      text-transform:uppercase;
+      letter-spacing:.05em;
+      border:1px solid var(--line);
+      background:rgba(18,40,68,.84);
+    }
+    .status-pending { color:#d8e6fb; }
+    .status-running { background:rgba(99,188,255,.18); color:#cbeeff; }
+    .status-completed { background:rgba(48,200,115,.18); color:#c7f7d8; }
+    .status-failed { background:rgba(241,102,120,.18); color:#ffd0d6; }
+    .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    button {
+      width:100%;
+      border:0;
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:14px;
+      font-weight:800;
+      cursor:pointer;
+      color:#fff;
+      background:linear-gradient(135deg,#167fec,#58beff);
+      box-shadow:0 14px 28px rgba(22,127,236,.25);
+    }
+    button.secondary { background:linear-gradient(135deg,#25598a,#347dc2); }
+    button:hover:not(:disabled) { transform:translateY(-1px); }
+    button:disabled {
+      cursor:not-allowed;
+      opacity:.55;
+      box-shadow:none;
+      background:linear-gradient(135deg,#4a6079,#5c7390);
+    }
+    .deliverables-panel { margin-top:18px; }
+    .deliverables-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+    .deliverable-card {
+      padding:14px;
+      min-height:178px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .deliverable-card p { margin:0; color:#dbe7fa; font-size:13px; line-height:1.62; }
+    .deliverable-card .path { color:var(--muted); font-size:12px; word-break:break-all; }
+    details {
+      border:1px solid var(--line-soft);
+      border-radius:14px;
+      background:rgba(9,20,34,.88);
+      overflow:hidden;
+    }
+    summary {
+      list-style:none;
+      cursor:pointer;
+      padding:11px 13px;
+      font-size:12px;
+      font-weight:800;
+      color:#dbe8ff;
+    }
+    summary::-webkit-details-marker { display:none; }
+    .details-box pre {
+      margin:0;
+      padding:0 13px 13px;
+      font-family:"SFMono-Regular","IBM Plex Mono","Menlo",monospace;
+      font-size:12px;
+      line-height:1.58;
+      color:#c8dbf7;
+      white-space:pre-wrap;
+      word-break:break-word;
+    }
+    .details-box .detail-body {
+      padding:0 13px 13px;
+      color:#dce8fb;
+      font-size:12px;
+      line-height:1.58;
+    }
+    .empty {
+      min-height:280px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:28px;
+      color:var(--muted);
+      border:1px dashed rgba(196,218,247,.2);
+      border-radius:20px;
+      background:rgba(7,15,26,.76);
+    }
+    .loading-stage {
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:16px;
+      padding:28px;
+      text-align:center;
+    }
+    .spinner {
+      width:62px;
+      height:62px;
+      border-radius:999px;
+      border:5px solid rgba(99,188,255,.18);
+      border-top-color:#6fc3ff;
+      animation:spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    svg.chart {
+      width:100%;
+      height:520px;
+      display:block;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:#07101c;
+    }
+    .chart-legend { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .legend-item { display:flex; align-items:center; gap:8px; font-size:12px; color:#d8e7fb; }
+    .legend-swatch { width:12px; height:12px; border-radius:999px; }
+    .metric-row {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+    }
+    .metric-pill {
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid var(--line-soft);
+      background:rgba(13,27,46,.92);
+    }
+    .metric-pill strong { display:block; font-size:18px; margin-top:6px; }
+    .metric-pill span { color:var(--muted); font-size:12px; }
+    .highlight-quote {
+      padding:14px 16px;
+      border-left:4px solid var(--warn);
+      border-radius:16px;
+      background:rgba(242,176,77,.1);
+      color:#ffe6bf;
+      font-weight:700;
+      line-height:1.7;
+    }
+    @media (max-width:1560px) {
+      .workspace { grid-template-columns:1fr; }
+      .hero { grid-template-columns:1fr; }
+      .deliverables-grid, .summary-grid, .scene-layout, .hero-side, .metric-row { grid-template-columns:1fr; }
+      .stage-panel { min-height:unset; }
+      .stage-visual { min-height:680px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>CFD 单案例交互式演示控制台</h1>
+        <p class="subtitle">这不是静态汇报页，而是一条真实后端链路的逐步展开界面。当前只固定一个主案例 <strong>backward_facing_step</strong>，目的是把几何理解、bundle 交付、网格、求解、QA 与交付理由一步一步讲清楚。</p>
+        <div class="truth-strip">
+          <span class="truth good">单案例固定：backward_facing_step</span>
+          <span class="truth">每个按钮都绑定真实后端工序</span>
+          <span class="truth warn">demo-grade mesh 只提升展示可见性</span>
+          <span class="truth">不是生产调度平台，不是任意 CAD 上传系统</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="metric"><small>案例定位</small><strong>台阶流主讲案例</strong></div>
+        <div class="metric"><small>流型</small><strong>内部流动</strong></div>
+        <div class="metric"><small>演示链路</small><strong>9 个可见步骤</strong></div>
+        <div class="metric"><small>交付逻辑</small><strong>网格 → 数值 → 物理 → 交付</strong></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <section class="panel stage-panel">
+        <div class="stage-head">
+          <div>
+            <h2 id="display-title">正在创建交互式演示会话…</h2>
+            <p class="stage-summary" id="display-summary">页面会先创建一个 backward-facing-step 会话，再逐步展开真实 bundle、planning、mesh、solver、QA 和交付理由。</p>
+          </div>
+          <div class="source-strip" id="display-source"></div>
+        </div>
+        <div class="stage-conclusion" id="step-conclusion">结论：先创建单案例会话，再逐步展开真实后端工序。</div>
+        <div class="stage-visual" id="display-body">
+          <div class="empty">正在连接 interactive demo API…</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>步骤控制</h2>
+        <p class="panel-subtitle">中间区域只负责一件事：按顺序推动案例前进。每一步都回答一个问题，并且必须交出真实产物。</p>
+        <div class="actions">
+          <button id="new-session-btn" class="secondary">新建演示会话</button>
+          <button id="resume-btn" disabled>刷新当前会话</button>
+        </div>
+        <div class="chip-row" style="margin:0 0 14px;">
+          <span class="chip">进度 <span id="progress-text">0 / 9</span></span>
+          <span class="chip">会话 <span id="session-id">未创建</span></span>
+          <span class="chip">Mesh 模式 <span id="mesh-profile">demo_grade_v1</span></span>
+        </div>
+        <div class="stepper" id="stepper"></div>
+      </section>
+
+      <section class="panel">
+        <h2>凝练监控</h2>
+        <p class="panel-subtitle">右侧不再铺满开发细节，只保留当前状态、问题、边界与最新日志。</p>
+        <div class="monitor-stack">
+          <div class="monitor-card">
+            <h3>当前状态</h3>
+            <div class="kv-grid">
+              <div class="key">会话状态</div><div id="session-status">ready</div>
+              <div class="key">当前步骤</div><div id="active-step">未开始</div>
+              <div class="key">创建时间</div><div id="created-at">—</div>
+              <div class="key">更新时间</div><div id="updated-at">—</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%;"></div></div>
+          </div>
+          <div class="monitor-card">
+            <h3>本步回答的问题</h3>
+            <p id="current-question">页面会按顺序展开单案例 demo 链路。</p>
+          </div>
+          <div class="monitor-card">
+            <h3>诚实边界</h3>
+            <p id="boundary-note">这是展示型 live demo UI，不是生产调度平台，不是任意 CAD 上传系统，也不是 HPC 并行系统。</p>
+          </div>
+          <div class="log-stream" id="log-output">[boot] 正在等待会话…</div>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel deliverables-panel">
+      <h2>本步交付物</h2>
+      <p class="panel-subtitle">底部只显示“这一按钮点完之后，系统真正交付了什么”。默认只看摘要，需要时再展开技术细节。</p>
+      <div class="deliverables-grid" id="deliverables"></div>
+    </section>
+  </div>
+
+  <script>
+    const PAGE_ORIGIN = window.location.origin && window.location.origin !== "null"
+      ? window.location.origin
+      : "http://127.0.0.1:8000";
+    const API_BASE = `${PAGE_ORIGIN}/api/v1/interactive-demo`;
+    const REFERENCE_ASSET_URL = (key) => `${API_BASE}/reference-assets/${encodeURIComponent(key)}`;
+
+    const STATUS_LABELS = {
+      pending: "未开始",
+      running: "执行中",
+      completed: "已完成",
+      failed: "失败",
+      ready: "就绪",
+      creating: "创建中",
+    };
+
+    const STEP_RUNNING_COPY = {
+      case_preview: {
+        title: "正在初始化演示会话",
+        summary: "系统正在建立 backward-facing-step 单案例会话，并准备最小演示环境。",
+        note: "这一步会创建会话目录、写入 session manifest，并为后续真实后端步骤准备独立工作区。",
+      },
+      geometry_preprocess: {
+        title: "正在导出几何 bundle",
+        summary: "系统正在调用真实 producer 导出路径，并叠加 runtime-owned demo mesh overlay。",
+        note: "这里不是前端动画，而是上游 bundle export 正在发生。完成后左侧会切到带标注的几何理解视图。",
+      },
+      bundle_review: {
+        title: "正在整理 bundle 契约清单",
+        summary: "系统正在确认 5 个 canonical 产物是否完整到位。",
+        note: "这一步把 producer → runtime 边界显式摊开，让观众先看到 contract 再看求解。",
+      },
+      planning: {
+        title: "正在执行 runtime planning",
+        summary: "系统正在把 bundle 意图翻译成 solver-ready 计划。",
+        note: "planning 完成后，左侧会切到 runtime planning 视图，单独解释 solver、patch 与运行时输入是如何落地的。",
+      },
+      mesh: {
+        title: "正在生成网格并运行 checkMesh",
+        summary: "系统正在执行 case generation、blockMesh 和 checkMesh。",
+        note: "完成后左侧会切到网格结构主图，并在下方展示真实 checkMesh 指标。",
+      },
+      solver: {
+        title: "正在执行 simpleFoam",
+        summary: "系统正在进行真实求解。完成后左侧会先回放本次真实残差历史，再切到最终流场图。",
+        note: "当前不是假动画；只是实时日志和阶段状态先显示，残差图会在求解完成后回放真实历史。",
+      },
+      qa: {
+        title: "正在执行 QA 判据",
+        summary: "系统正在运行 numerics validation 与 physics validation。",
+        note: "完成后左侧会把 internal-flow 结构图和真实 QA verdict 放在一起，回答为什么这个结果可信到可以展示。",
+      },
+      delivery: {
+        title: "正在生成交付判定",
+        summary: "系统正在基于真实 QA 结果拼装当前 demo 的交付理由。",
+        note: "这里不会把“solver 停了”当成交付理由，而会显式讲清 mesh / numerics / physics / objective 四层判据。",
+      },
+      intervention: {
+        title: "正在检查治理链状态",
+        summary: "系统正在确认这次运行是否触发 intervention / governance。",
+        note: "green path 下，正确结果通常是“未触发”，这恰恰说明治理链不是每次乱跑。",
+      },
+    };
+
+    const PAGE_FOCUS = {
+      case_preview: {
+        title: "主讲案例为什么选台阶流",
+        bullets: [
+          "台阶后分离与回流结构清楚，最适合把物理故事讲完整。",
+          "这个案例已经有更强的网格图与内部流场主图，舞台可见性最好。",
+          "它比 straight_pipe 更有看点，又比外流案例更容易一步步讲完整链路。",
+        ],
+      },
+      geometry_preprocess: {
+        title: "系统理解的几何与边界条件",
+        bullets: [
+          "系统已经识别 inlet、outlet、walls 和计算域范围。",
+          "主流方向从左到右，台阶后区域是重点观察区。",
+          "这一步回答的不是 JSON 是否存在，而是系统是否真的理解了几何含义。",
+        ],
+      },
+      bundle_review: {
+        title: "跨仓 contract 交付清单",
+        bullets: [
+          "上游不是直接 reach-through，而是交付 5 个 canonical 产物。",
+          "runtime 先看 contract，再做 planning 和 meshing。",
+          "这一步让观众知道系统不是脚本硬拼。",
+        ],
+      },
+      planning: {
+        title: "从 bundle 意图到求解计划",
+        bullets: [
+          "runtime 把几何语义、边界意图和 mesh readiness 变成 solver-ready 计划。",
+          "外域、patch 和运行时输入在这里被正式落地。",
+          "planning 是从“懂几何”走向“能求解”的桥。",
+        ],
+      },
+    };
+
+    let sessionState = null;
+    let isRunning = false;
+    let pollTimer = null;
+    let solverSceneMode = "residual";
+    let solverSceneLocked = false;
+    let solverAutoTimer = null;
+    let solverReplayFrame = null;
+
+    const displayTitle = document.getElementById("display-title");
+    const displaySummary = document.getElementById("display-summary");
+    const displaySource = document.getElementById("display-source");
+    const displayBody = document.getElementById("display-body");
+    const stepConclusionNode = document.getElementById("step-conclusion");
+    const stepper = document.getElementById("stepper");
+    const deliverables = document.getElementById("deliverables");
+    const progressText = document.getElementById("progress-text");
+    const progressFill = document.getElementById("progress-fill");
+    const sessionIdNode = document.getElementById("session-id");
+    const meshProfileNode = document.getElementById("mesh-profile");
+    const sessionStatusNode = document.getElementById("session-status");
+    const activeStepNode = document.getElementById("active-step");
+    const createdAtNode = document.getElementById("created-at");
+    const updatedAtNode = document.getElementById("updated-at");
+    const currentQuestionNode = document.getElementById("current-question");
+    const boundaryNoteNode = document.getElementById("boundary-note");
+    const logOutputNode = document.getElementById("log-output");
+    const newSessionBtn = document.getElementById("new-session-btn");
+    const resumeBtn = document.getElementById("resume-btn");
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function statusClass(status) {
+      return {
+        pending: "status-pending",
+        running: "status-running",
+        completed: "status-completed",
+        failed: "status-failed",
+      }[status] || "status-pending";
+    }
+
+    function localizeStatus(status) {
+      return STATUS_LABELS[status] || status;
+    }
+
+    function humanizeKey(key) {
+      return String(key || "")
+        .replaceAll("_", " ")
+        .replaceAll("qa", "QA")
+        .replaceAll("mesh ok", "mesh ok")
+        .replace(/\bjson\b/gi, "JSON");
+    }
+
+    function formatDate(text) {
+      if (!text) return "—";
+      return text.replace("T", " ").replace("Z", " UTC");
+    }
+
+    function clone(value) {
+      return JSON.parse(JSON.stringify(value));
+    }
+
+    function countCompletedSteps(state) {
+      return (state.steps || []).filter((step) => step.status === "completed").length;
+    }
+
+    function currentStepRecord(state) {
+      return (state.steps || []).find((step) => step.id === state.active_step_id) || null;
+    }
+
+    function nextRunnableStepId(state) {
+      const steps = state.steps || [];
+      for (let index = 0; index < steps.length; index += 1) {
+        const step = steps[index];
+        if (step.status === "completed") continue;
+        const prior = steps.slice(0, index);
+        if (prior.every((candidate) => candidate.status === "completed")) return step.id;
+        break;
+      }
+      return null;
+    }
+
+    function clearSolverTimers() {
+      if (solverAutoTimer) {
+        clearTimeout(solverAutoTimer);
+        solverAutoTimer = null;
+      }
+      if (solverReplayFrame) {
+        cancelAnimationFrame(solverReplayFrame);
+        solverReplayFrame = null;
+      }
+    }
+
+    function addSourcePill(label, extraClass = "") {
+      const span = document.createElement("span");
+      span.className = `source-pill ${extraClass}`.trim();
+      span.textContent = label;
+      displaySource.appendChild(span);
+    }
+
+    function renderDetailsCard(title, content, { open = false } = {}) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "details-box";
+      const details = document.createElement("details");
+      if (open) details.open = true;
+      const summary = document.createElement("summary");
+      summary.textContent = title;
+      details.appendChild(summary);
+      if (typeof content === "string") {
+        const pre = document.createElement("pre");
+        pre.textContent = content;
+        details.appendChild(pre);
+      } else {
+        const body = document.createElement("div");
+        body.className = "detail-body";
+        body.innerHTML = content;
+        details.appendChild(body);
+      }
+      wrapper.appendChild(details);
+      return wrapper;
+    }
+
+    function renderMetricPill(label, value, extraClass = "") {
+      const div = document.createElement("div");
+      div.className = "metric-pill";
+      div.innerHTML = `<span>${escapeHtml(label)}</span><strong class="${extraClass}">${escapeHtml(String(value))}</strong>`;
+      return div;
+    }
+
+    function buildCasePreviewSvg() {
+      return `
+        <svg class="geometry-svg" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="台阶流案例预览图">
+          <defs>
+            <linearGradient id="previewDomainFill" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0f2741"/>
+              <stop offset="100%" stop-color="#143454"/>
+            </linearGradient>
+            <marker id="previewArrowHead" markerWidth="16" markerHeight="16" refX="12" refY="6" orient="auto">
+              <path d="M0,0 L12,6 L0,12 z" fill="#8ad6ff" />
+            </marker>
+          </defs>
+          <rect x="36" y="40" width="1128" height="680" rx="28" fill="#091525" stroke="#2c4b72" stroke-width="3"/>
+          <rect x="90" y="132" width="980" height="470" rx="18" fill="url(#previewDomainFill)" stroke="#5ab7ff" stroke-width="3" stroke-dasharray="10 8"/>
+          <rect x="90" y="430" width="250" height="172" fill="#0f1724" opacity="0.95"/>
+          <line x1="90" y1="132" x2="1070" y2="132" stroke="#dce8fb" stroke-width="4"/>
+          <line x1="90" y1="430" x2="340" y2="430" stroke="#dce8fb" stroke-width="4"/>
+          <line x1="340" y1="430" x2="340" y2="602" stroke="#ffd36b" stroke-width="5"/>
+          <line x1="340" y1="602" x2="1070" y2="602" stroke="#dce8fb" stroke-width="4"/>
+          <line x1="90" y1="248" x2="1048" y2="248" stroke="#8ad6ff" stroke-width="5" marker-end="url(#previewArrowHead)"/>
+
+          <rect x="124" y="104" width="166" height="52" rx="18" fill="#f3f7ff"/>
+          <text x="207" y="136" text-anchor="middle" fill="#18314f" font-size="24" font-weight="800">入口 inlet</text>
+          <rect x="900" y="104" width="166" height="52" rx="18" fill="#f3f7ff"/>
+          <text x="983" y="136" text-anchor="middle" fill="#18314f" font-size="24" font-weight="800">出口 outlet</text>
+
+          <rect x="470" y="74" width="280" height="46" rx="14" fill="#102742" stroke="#7bc9ff" stroke-width="2"/>
+          <text x="610" y="104" text-anchor="middle" fill="#dff2ff" font-size="22" font-weight="800">主流方向：从左到右</text>
+
+          <text x="116" y="392" fill="#dce8fb" font-size="28" font-weight="700">固体台阶</text>
+          <text x="520" y="164" fill="#bfe7ff" font-size="24">上壁面 walls</text>
+          <text x="116" y="414" fill="#bfe7ff" font-size="22">上游底壁 walls</text>
+          <text x="358" y="520" fill="#ffd36b" font-size="22">台阶立面 walls</text>
+          <text x="820" y="638" fill="#bfe7ff" font-size="24">下游底壁 walls</text>
+
+          <rect x="136" y="520" width="230" height="52" rx="16" fill="#102742" stroke="#ffd36b" stroke-width="2"/>
+          <text x="251" y="552" text-anchor="middle" fill="#fff3ce" font-size="24" font-weight="700">突扩几何位置</text>
+
+          <rect x="822" y="620" width="274" height="54" rx="16" fill="#f3f7ff"/>
+          <text x="959" y="654" text-anchor="middle" fill="#18314f" font-size="24" font-weight="800">二维通道 + 后向台阶</text>
+        </svg>
+      `;
+    }
+
+    function buildGeometrySvg() {
+      return `
+        <svg class="geometry-svg" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="台阶流几何理解图">
+          <defs>
+            <linearGradient id="domainFill" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0f2741"/>
+              <stop offset="100%" stop-color="#143454"/>
+            </linearGradient>
+            <marker id="arrowHead" markerWidth="16" markerHeight="16" refX="12" refY="6" orient="auto">
+              <path d="M0,0 L12,6 L0,12 z" fill="#8ad6ff" />
+            </marker>
+            <marker id="arrowWhite" markerWidth="16" markerHeight="16" refX="12" refY="6" orient="auto">
+              <path d="M0,0 L12,6 L0,12 z" fill="#f4f8ff" />
+            </marker>
+          </defs>
+          <rect x="36" y="40" width="1128" height="680" rx="28" fill="#091525" stroke="#2c4b72" stroke-width="3"/>
+          <rect x="90" y="132" width="980" height="470" rx="18" fill="url(#domainFill)" stroke="#5ab7ff" stroke-width="3" stroke-dasharray="10 8"/>
+          <rect x="90" y="430" width="250" height="172" fill="#0f1724" opacity="0.95"/>
+          <line x1="90" y1="132" x2="1070" y2="132" stroke="#dce8fb" stroke-width="4"/>
+          <line x1="90" y1="430" x2="340" y2="430" stroke="#dce8fb" stroke-width="4"/>
+          <line x1="340" y1="430" x2="340" y2="602" stroke="#ffd36b" stroke-width="5"/>
+          <line x1="340" y1="602" x2="1070" y2="602" stroke="#dce8fb" stroke-width="4"/>
+          <line x1="64" y1="248" x2="1048" y2="248" stroke="#8ad6ff" stroke-width="5" marker-end="url(#arrowHead)"/>
+          <g opacity="0.75">
+            <path d="M260 244 C 360 244, 390 286, 480 322" stroke="#f4f8ff" stroke-width="3" fill="none" marker-end="url(#arrowWhite)"/>
+            <path d="M310 286 C 410 286, 500 370, 620 390" stroke="#f4f8ff" stroke-width="3" fill="none" marker-end="url(#arrowWhite)"/>
+            <path d="M360 356 C 430 356, 495 470, 585 486" stroke="#f4f8ff" stroke-width="3" fill="none" marker-end="url(#arrowWhite)"/>
+          </g>
+          <rect x="124" y="104" width="166" height="52" rx="18" fill="#f3f7ff"/>
+          <text x="207" y="136" text-anchor="middle" fill="#18314f" font-size="24" font-weight="800">入口 inlet</text>
+          <rect x="900" y="104" width="166" height="52" rx="18" fill="#f3f7ff"/>
+          <text x="983" y="136" text-anchor="middle" fill="#18314f" font-size="24" font-weight="800">出口 outlet</text>
+          <rect x="812" y="320" width="250" height="56" rx="18" fill="#102742" stroke="#7bc9ff" stroke-width="2"/>
+          <text x="937" y="355" text-anchor="middle" fill="#dff2ff" font-size="24" font-weight="700">下游主流发展区</text>
+          <rect x="432" y="496" width="366" height="58" rx="18" fill="#102742" stroke="#ffd36b" stroke-width="2"/>
+          <text x="615" y="532" text-anchor="middle" fill="#fff3ce" font-size="24" font-weight="700">台阶后扩张区（重点观察）</text>
+          <rect x="136" y="520" width="250" height="52" rx="16" fill="#102742" stroke="#ffd36b" stroke-width="2"/>
+          <text x="261" y="552" text-anchor="middle" fill="#fff3ce" font-size="24" font-weight="700">台阶边缘 / 突扩位置</text>
+          <rect x="840" y="620" width="246" height="54" rx="16" fill="#f3f7ff"/>
+          <text x="963" y="654" text-anchor="middle" fill="#18314f" font-size="24" font-weight="800">计算域范围</text>
+          <line x1="870" y1="620" x2="1032" y2="404" stroke="#dce8fb" stroke-width="3" marker-end="url(#arrowWhite)"/>
+          <rect x="470" y="74" width="280" height="46" rx="14" fill="#102742" stroke="#7bc9ff" stroke-width="2"/>
+          <text x="610" y="104" text-anchor="middle" fill="#dff2ff" font-size="22" font-weight="800">主流方向：从左到右</text>
+          <text x="116" y="392" fill="#dce8fb" font-size="28" font-weight="700">固体台阶</text>
+          <text x="520" y="164" fill="#bfe7ff" font-size="24">上壁面 walls</text>
+          <text x="116" y="414" fill="#bfe7ff" font-size="22">上游底壁 walls</text>
+          <text x="358" y="520" fill="#ffd36b" font-size="22">台阶立面 walls</text>
+          <text x="820" y="638" fill="#bfe7ff" font-size="24">下游底壁 walls</text>
+        </svg>
+      `;
+    }
+
+    function renderGeometryScene(stepId, display, state) {
+      const focus = PAGE_FOCUS[stepId] || PAGE_FOCUS.geometry_preprocess;
+      const wrapper = document.createElement("div");
+      wrapper.className = "visual-inner";
+      wrapper.innerHTML = `
+        <div class="scene-layout">
+          <div class="scene-main">
+            ${buildGeometrySvg()}
+            <div class="visual-caption">这是一张几何理解示意图，不是求解结果图。它只回答系统是否正确识别了上游底壁、台阶立面、下游底壁、主流方向与突扩区域。</div>
+          </div>
+          <aside class="scene-side">
+            <div class="summary-card">
+              <h3>${escapeHtml(focus.title)}</h3>
+              <ul class="point-list">
+                ${focus.bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="summary-card">
+              <h3>当前几何理解</h3>
+              <div class="badge-row">
+                <span class="mini-badge good">入口 inlet 已识别</span>
+                <span class="mini-badge good">出口 outlet 已识别</span>
+                <span class="mini-badge good">壁面 walls 已识别</span>
+                <span class="mini-badge warn">计算域范围已明确</span>
+              </div>
+            </div>
+            <div class="summary-card">
+              <h3>本步回答的问题</h3>
+              <p>${escapeHtml((state.steps || []).find((step) => step.id === stepId)?.question || display.summary || "")}</p>
+            </div>
+            ${renderDetailsCard("展开技术细节（几何身份 / 规划输入）", escapeHtml(JSON.stringify(display.content || {}, null, 2))).outerHTML}
+          </aside>
+        </div>
+      `;
+      return wrapper;
+    }
+
+    function renderBundleStage(display, state) {
+      const manifest = display.content || {};
+      const files = manifest.files || [];
+      const wrapper = document.createElement("div");
+      wrapper.className = "visual-inner";
+      wrapper.innerHTML = `
+        <div class="scene-layout">
+          <div class="scene-main">
+            <div class="summary-card" style="padding:26px 28px;">
+              <h3 style="font-size:24px;">Producer -> Canonical Bundle -> Runtime</h3>
+              <div class="kv-grid" style="margin-top:16px;">
+                <div class="key">上游 producer</div><div>aircraft-cad-report 导出几何理解产物</div>
+                <div class="key">中间契约</div><div>5 个 canonical bundle artifacts</div>
+                <div class="key">下游 runtime</div><div>先确认 contract，再进入 planning / meshing</div>
+              </div>
+            </div>
+            <div class="summary-grid" style="margin-top:18px;">
+              ${files.map((file) => `
+                <div class="summary-card">
+                  <h3 style="font-size:18px;">${escapeHtml(file.name)}</h3>
+                  <div class="metric-row">
+                    ${renderMetricPill("状态", file.exists ? "已到位" : "缺失").outerHTML}
+                    ${renderMetricPill("大小", `${file.size_bytes || 0} B`).outerHTML}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="visual-caption">这一页不再重复展示几何图，而是直接回答“runtime 到底收到了什么正式契约产物”。</div>
+          </div>
+          <aside class="scene-side">
+            <div class="summary-card">
+              <h3>${escapeHtml(PAGE_FOCUS.bundle_review.title)}</h3>
+              <ul class="point-list">
+                ${PAGE_FOCUS.bundle_review.bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="summary-card">
+              <h3>本步回答的问题</h3>
+              <p>${escapeHtml((state.steps || []).find((step) => step.id === "bundle_review")?.question || display.summary || "")}</p>
+            </div>
+            ${renderDetailsCard("展开技术细节（bundle manifest）", escapeHtml(JSON.stringify(manifest, null, 2))).outerHTML}
+          </aside>
+        </div>
+      `;
+      return wrapper;
+    }
+
+    function renderPlanningStage(display, state) {
+      const planning = display.content || {};
+      const runtimeInputs = planning.runtime_inputs || {};
+      const wrapper = document.createElement("div");
+      wrapper.className = "visual-inner";
+      wrapper.innerHTML = `
+        <div class="scene-layout">
+          <div class="scene-main">
+            <div class="summary-card" style="padding:26px 28px;">
+              <h3 style="font-size:24px;">Runtime Planning 视图</h3>
+              <div class="kv-grid" style="margin-top:16px;">
+                <div class="key">求解器</div><div>${escapeHtml(planning.solver || "simpleFoam")}</div>
+                <div class="key">project_id</div><div>${escapeHtml(String(planning.project_id || "—"))}</div>
+                <div class="key">case_id</div><div>${escapeHtml(String(planning.case_id || "—"))}</div>
+                <div class="key">geometry_id</div><div>${escapeHtml(String(planning.geometry_id || "—"))}</div>
+              </div>
+            </div>
+            <div class="summary-grid" style="margin-top:18px;">
+              <div class="summary-card">
+                <h3>Patch 与 mesh readiness</h3>
+                <ul class="point-list">
+                  <li>patch_map 已落地，边界意图开始转成 OpenFOAM patch 语义。</li>
+                  <li>mesh_readiness 已落地，说明 runtime 已具备继续生成 case 的条件。</li>
+                  <li>这一步是从“懂几何”走向“能求解”的正式桥接。</li>
+                </ul>
+              </div>
+              <div class="summary-card">
+                <h3>Runtime inputs</h3>
+                <div class="kv-grid">
+                  ${Object.entries(runtimeInputs).map(([key, value]) => `<div class="key">${escapeHtml(key)}</div><div>${escapeHtml(String(value))}</div>`).join("")}
+                </div>
+              </div>
+            </div>
+            <div class="visual-caption">这一页专门展示 planning 如何把 bundle 意图翻译成 solver-ready runtime inputs，而不是继续复用几何示意图。</div>
+          </div>
+          <aside class="scene-side">
+            <div class="summary-card">
+              <h3>${escapeHtml(PAGE_FOCUS.planning.title)}</h3>
+              <ul class="point-list">
+                ${PAGE_FOCUS.planning.bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="summary-card">
+              <h3>Warnings</h3>
+              <p>${(planning.warnings || []).length ? escapeHtml((planning.warnings || []).join("；")) : "当前 planning 无额外 warning。"} </p>
+            </div>
+            ${renderDetailsCard("展开技术细节（planning summary）", escapeHtml(JSON.stringify(planning, null, 2))).outerHTML}
+          </aside>
+        </div>
+      `;
+      return wrapper;
+    }
+
+    function renderImageStage(display, extraBodyBuilder = null) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "visual-inner";
+      const extra = extraBodyBuilder ? extraBodyBuilder() : "";
+      wrapper.innerHTML = `
+        <div class="scene-layout">
+          <div class="scene-main">
+            <img src="${REFERENCE_ASSET_URL(display.image_key)}" alt="${escapeHtml(display.title || "图像")}" />
+            <div class="visual-caption">${escapeHtml(display.image_caption || "")}</div>
+          </div>
+          <aside class="scene-side">${extra}</aside>
+        </div>
+      `;
+      return wrapper;
+    }
+
+    function buildQaSidebar(display) {
+      const qa = display.qa_summary || {};
+      return `
+        <div class="summary-card">
+          <h3>QA 判据总览</h3>
+          <div class="metric-row">
+            ${renderMetricPill("Mesh gate", qa.mesh_validation_passed ? "通过" : "阻塞").outerHTML}
+            ${renderMetricPill("Numerics gate", qa.numerics_can_proceed ? "通过" : "阻塞").outerHTML}
+            ${renderMetricPill("Physics gate", qa.physics_can_proceed ? "通过" : "阻塞").outerHTML}
+            ${renderMetricPill("Case status", qa.case_status || "unknown").outerHTML}
+          </div>
+        </div>
+        <div class="summary-card">
+          <h3>为什么这一步要可见</h3>
+          <p>因为交付理由不能只来自 solver 停止。这里必须把 mesh、numerics 和 physics 三层判据显式摊开。</p>
+        </div>
+        <div class="summary-card">
+          <h3>Benchmark Validation Board</h3>
+          <img src="${REFERENCE_ASSET_URL("bfs_validation_board")}" alt="BFS benchmark validation board" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:10px;" />
+          <p style="margin-top:10px;">这张板现在已经补入一份谨慎的 low-Re laminar reference table：同扩张比的候选 source 被写明，真正没有可信数值的格子继续明确标成 unavailable。</p>
+        </div>
+        ${renderDetailsCard("展开技术细节（QA 摘要）", escapeHtml(JSON.stringify(qa, null, 2))).outerHTML}
+      `;
+    }
+
+    function renderDeliveryBoard(delivery) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "summary-grid";
+      const left = document.createElement("div");
+      left.className = "summary-card";
+      left.innerHTML = `
+        <h3>四层交付判据</h3>
+        <div class="kv-grid">
+          <div class="key">Mesh gate</div><div>${delivery.mesh_gate ? "通过" : "阻塞"}</div>
+          <div class="key">Numerics gate</div><div>${delivery.numerics_gate ? "通过" : "阻塞"}</div>
+          <div class="key">Physics gate</div><div>${delivery.physics_gate ? "通过" : "阻塞"}</div>
+          <div class="key">Objective gate</div><div>${delivery.objective_gate ? "允许交付" : "仍需观察"}</div>
+        </div>
+      `;
+      const right = document.createElement("div");
+      right.className = "summary-card";
+      right.innerHTML = `
+        <h3>为什么现在可以停</h3>
+        <div class="highlight-quote">不是因为求解器停了就交付，而是因为 mesh、numerics、physics、objective 四层判据允许交付，所以在这里收口。</div>
+        <p style="margin-top:12px;">${escapeHtml(delivery.why_stop_here || "")}</p>
+      `;
+      wrapper.appendChild(left);
+      wrapper.appendChild(right);
+      return wrapper;
+    }
+
+    function renderMeshStage(display) {
+      return renderImageStage(display, () => `
+        <div class="summary-card">
+          <h3>checkMesh 关键信息</h3>
+          <div class="metric-row">
+            ${renderMetricPill("Cell 数", display.metrics?.n_cells ?? "—").outerHTML}
+            ${renderMetricPill("Patch 数", display.metrics?.n_patches ?? "—").outerHTML}
+            ${renderMetricPill("Aspect ratio", display.metrics?.max_aspect_ratio ?? "—").outerHTML}
+            ${renderMetricPill("Non-orth", display.metrics?.max_non_orthogonality ?? "—").outerHTML}
+          </div>
+        </div>
+        <div class="summary-card">
+          <h3>这一页回答什么</h3>
+          <p>不仅要证明 <code>Mesh OK</code>，还要让观众直观看到台阶附近的 structured mesh 到底长什么样。</p>
+        </div>
+        ${renderDetailsCard("展开技术细节（mesh metrics）", escapeHtml(JSON.stringify(display.metrics || {}, null, 2))).outerHTML}
+      `);
+    }
+
+    function drawResidualChart(container, seriesPayload, progressFraction = 1) {
+      container.innerHTML = "";
+      const seriesList = seriesPayload?.series || [];
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 960 520");
+      svg.setAttribute("class", "chart");
+
+      const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      bg.setAttribute("x", "0");
+      bg.setAttribute("y", "0");
+      bg.setAttribute("width", "960");
+      bg.setAttribute("height", "520");
+      bg.setAttribute("rx", "18");
+      bg.setAttribute("fill", "#07101c");
+      svg.appendChild(bg);
+
+      const margin = { top: 24, right: 24, bottom: 38, left: 66 };
+      const width = 960 - margin.left - margin.right;
+      const height = 520 - margin.top - margin.bottom;
+      const allPoints = [];
+      seriesList.forEach((series) => {
+        (series.points || []).forEach((point) => {
+          allPoints.push({ x: Number(point.x), y: Math.max(Number(point.y), 1e-12) });
+        });
+      });
+
+      if (!allPoints.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "当前还没有可展示的残差样本。";
+        container.appendChild(empty);
+        return;
+      }
+
+      const maxX = Math.max(...allPoints.map((point) => point.x));
+      const minY = Math.log10(Math.min(...allPoints.map((point) => point.y)));
+      const maxY = Math.log10(Math.max(...allPoints.map((point) => point.y)));
+      const safeRange = Math.max(maxY - minY, 0.1);
+
+      for (let index = 0; index < 5; index += 1) {
+        const y = margin.top + (height / 4) * index;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", String(margin.left));
+        line.setAttribute("x2", String(margin.left + width));
+        line.setAttribute("y1", String(y));
+        line.setAttribute("y2", String(y));
+        line.setAttribute("stroke", "rgba(171,194,221,.14)");
+        svg.appendChild(line);
+      }
+
+      const axis = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      axis.setAttribute("d", `M ${margin.left} ${margin.top} L ${margin.left} ${margin.top + height} L ${margin.left + width} ${margin.top + height}`);
+      axis.setAttribute("stroke", "#5b7595");
+      axis.setAttribute("stroke-width", "1.5");
+      axis.setAttribute("fill", "none");
+      svg.appendChild(axis);
+
+      seriesList.forEach((series) => {
+        const points = series.points || [];
+        const visibleCount = Math.max(2, Math.floor(points.length * progressFraction));
+        const subset = points.slice(0, visibleCount);
+        const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        polyline.setAttribute(
+          "points",
+          subset.map((point) => {
+            const x = margin.left + (Number(point.x) / maxX) * width;
+            const yValue = Math.log10(Math.max(Number(point.y), 1e-12));
+            const y = margin.top + (1 - (yValue - minY) / safeRange) * height;
+            return `${x.toFixed(2)},${y.toFixed(2)}`;
+          }).join(" ")
+        );
+        polyline.setAttribute("fill", "none");
+        polyline.setAttribute("stroke", series.color || "#63bcff");
+        polyline.setAttribute("stroke-width", "3");
+        polyline.setAttribute("stroke-linecap", "round");
+        polyline.setAttribute("stroke-linejoin", "round");
+        svg.appendChild(polyline);
+      });
+
+      container.appendChild(svg);
+      const legend = document.createElement("div");
+      legend.className = "chart-legend";
+      seriesList.forEach((series) => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<span class="legend-swatch" style="background:${series.color || "#63bcff"}"></span><span>${escapeHtml(series.field)}</span>`;
+        legend.appendChild(item);
+      });
+      container.appendChild(legend);
+    }
+
+    function startResidualReplay(container, seriesPayload) {
+      clearSolverTimers();
+      const started = performance.now();
+      const duration = 2600;
+      function tick(now) {
+        const progress = Math.min((now - started) / duration, 1);
+        drawResidualChart(container, seriesPayload, progress);
+        if (progress < 1) {
+          solverReplayFrame = requestAnimationFrame(tick);
+        } else {
+          solverReplayFrame = null;
+        }
+      }
+      solverReplayFrame = requestAnimationFrame(tick);
+    }
+
+    function setSolverScene(mode, lockedByUser = false) {
+      solverSceneMode = mode;
+      if (lockedByUser) solverSceneLocked = true;
+      if (sessionState) renderDisplay(sessionState);
+    }
+
+    function scheduleSolverSceneSwitch() {
+      if (solverSceneLocked) return;
+      clearSolverTimers();
+      solverAutoTimer = setTimeout(() => {
+        solverSceneMode = "field";
+        if (sessionState) renderDisplay(sessionState);
+      }, 4200);
+    }
+
+    function renderSolverStage(display) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "visual-inner";
+      wrapper.innerHTML = `
+        <div class="scene-layout">
+          <div class="scene-main">
+            <div class="scene-tabs">
+              <button class="scene-tab ${solverSceneMode === "residual" ? "active" : ""}" data-scene="residual">残差回放</button>
+              <button class="scene-tab ${solverSceneMode === "field" ? "active" : ""}" data-scene="field">流场快照</button>
+            </div>
+            <div id="solver-scene-root"></div>
+            <div class="visual-caption">${solverSceneMode === "residual"
+              ? "左侧展示的是本次真实求解留下来的残差历史回放。"
+              : "左侧展示的是本次求解结束后的流场结构快照，用来帮助观众把残差与物理图像联系起来。"}</div>
+          </div>
+          <aside class="scene-side">
+            <div class="summary-card">
+              <h3>求解阶段怎么看</h3>
+              <ul class="point-list">
+                <li>先看残差历史，确认求解器真的推进了。</li>
+                <li>再看流场快照，把残差与实际流动结构联系起来。</li>
+                <li>这一页强调“计算正在发生 / 结果正在形成”的感觉。</li>
+              </ul>
+            </div>
+            <div class="summary-card">
+              <h3>运行状态摘要</h3>
+              <div class="kv-grid">
+                <div class="key">求解器</div><div>${escapeHtml(display.runtime_status?.solver || display.runtime_status?.solver_name || "simpleFoam")}</div>
+                <div class="key">收敛提示</div><div>${escapeHtml(display.residual_summary?.convergence_hint || "—")}</div>
+                <div class="key">最终状态</div><div>${escapeHtml(display.runtime_status?.status || "completed")}</div>
+              </div>
+            </div>
+            ${renderDetailsCard("展开技术细节（runtime status / residual summary）", escapeHtml(JSON.stringify({
+              runtime_status: display.runtime_status || {},
+              residual_summary: display.residual_summary || {},
+            }, null, 2))).outerHTML}
+          </aside>
+        </div>
+      `;
+
+      const root = wrapper.querySelector("#solver-scene-root");
+      if (solverSceneMode === "residual") {
+        startResidualReplay(root, display.series || { series: [] });
+        scheduleSolverSceneSwitch();
+      } else {
+        root.innerHTML = `
+          <div style="height:520px;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:#07101c;">
+            <img src="${REFERENCE_ASSET_URL("internal_flow_feature_panel")}" alt="台阶流主图" style="width:100%;height:100%;object-fit:contain;" />
+          </div>
+        `;
+      }
+
+      wrapper.querySelectorAll(".scene-tab").forEach((button) => {
+        button.addEventListener("click", () => setSolverScene(button.dataset.scene, true));
+      });
+
+      return wrapper;
+    }
+
+    function renderQaStage(display) {
+      return renderImageStage(display, () => buildQaSidebar(display));
+    }
+
+    function renderDeliveryStage(display) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "visual-inner";
+      const delivery = display.delivery || {};
+      wrapper.innerHTML = `
+        <div class="scene-layout">
+          <div class="scene-main">
+            <div id="delivery-board-root"></div>
+            <div class="visual-caption">这一页只展示当前单案例 session 的四层 gate 判据，不再复用整套 demo 的总览图。</div>
+          </div>
+          <aside class="scene-side">
+            <div class="summary-card">
+              <h3>为什么允许交付</h3>
+              <p>不是因为求解器停了就交付，而是因为 mesh、numerics、physics、objective 四层判据都允许当前 demo 收口。</p>
+            </div>
+            <div class="summary-card">
+              <h3>当前结论</h3>
+              <div class="metric-row">
+                ${renderMetricPill("允许交付", delivery.allowed_to_deliver ? "是" : "否", delivery.allowed_to_deliver ? "good" : "warn").outerHTML}
+                ${renderMetricPill("Objective", delivery.objective_scope || "MVP demo").outerHTML}
+              </div>
+            </div>
+            ${renderDetailsCard("展开技术细节（delivery decision）", escapeHtml(JSON.stringify(delivery, null, 2))).outerHTML}
+          </aside>
+        </div>
+      `;
+      wrapper.querySelector("#delivery-board-root").appendChild(renderDeliveryBoard(delivery));
+      return wrapper;
+    }
+
+    function renderGovernanceStage(display) {
+      const content = display.content || {};
+      const wrapper = document.createElement("div");
+      wrapper.className = "visual-inner";
+      wrapper.innerHTML = `
+        <div class="scene-layout">
+          <div class="scene-main">
+            <div class="loading-stage" style="gap:18px;">
+              <div class="metric-row" style="width:100%;">
+                ${renderMetricPill("治理链状态", content.triggered ? "已触发" : "未触发").outerHTML}
+                ${renderMetricPill("当前阶段", content.stage || "idle").outerHTML}
+              </div>
+              <div class="highlight-quote" style="max-width:900px;">${escapeHtml(content.explanation || "")}</div>
+              <div class="visual-note" style="max-width:900px;">${escapeHtml(content.boundary || "")}</div>
+            </div>
+          </div>
+          <aside class="scene-side">
+            <div class="summary-card">
+              <h3>这一页为什么必要</h3>
+              <ul class="point-list">
+                <li>即使本次没触发 intervention，也要让观众知道治理链是存在的。</li>
+                <li>green path 下“未触发”是正确结果，不是缺功能。</li>
+                <li>治理层负责解释和升级，不负责自动执行求解修改。</li>
+              </ul>
+            </div>
+            ${renderDetailsCard("展开技术细节（governance status）", escapeHtml(JSON.stringify(content, null, 2))).outerHTML}
+          </aside>
+        </div>
+      `;
+      return wrapper;
+    }
+
+    function renderCasePreview(display) {
+      const content = display.content || {};
+      const wrapper = document.createElement("div");
+      wrapper.className = "visual-inner";
+      wrapper.innerHTML = `
+        <div class="scene-layout">
+          <div class="scene-main">
+            ${buildCasePreviewSvg()}
+            <div class="visual-caption">第一屏只做案例预览：先把通道、台阶、入口、出口和主流方向讲清楚，不提前混入后续的几何理解、规划或流场判断。</div>
+          </div>
+          <aside class="scene-side">
+            <div class="summary-card">
+              <h3>为什么选它做主讲案例</h3>
+              <ul class="point-list">
+                ${(content.why_this_case || content.physical_story || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="summary-card">
+              <h3>演示边界</h3>
+              <p>${escapeHtml(content.boundary || "")}</p>
+            </div>
+          </aside>
+        </div>
+      `;
+      return wrapper;
+    }
+
+    function renderRunningStage(stepId) {
+      const copy = STEP_RUNNING_COPY[stepId] || {
+        title: "正在执行当前步骤",
+        summary: "系统正在执行真实后端工序。",
+        note: "完成后会自动回到本步的真实结果视图。",
+      };
+      const wrapper = document.createElement("div");
+      wrapper.className = "visual-inner";
+      wrapper.innerHTML = `
+        <div class="loading-stage">
+          <div class="spinner"></div>
+          <div style="font-size:30px;font-weight:800;">${escapeHtml(copy.title)}</div>
+          <div style="max-width:860px;color:#dce8fb;font-size:16px;line-height:1.8;">${escapeHtml(copy.summary)}</div>
+          <div class="visual-note" style="max-width:860px;">${escapeHtml(copy.note)}</div>
+        </div>
+      `;
+      return wrapper;
+    }
+
+    function renderDisplay(state) {
+      clearSolverTimers();
+      const display = state.display || {};
+      const activeStep = currentStepRecord(state);
+      const activeStepId = activeStep?.id || null;
+      const running = activeStep?.status === "running" && state.status === "running";
+
+      displayTitle.textContent = display.title || "交互式演示";
+      displaySummary.textContent = display.summary || "";
+      displaySource.innerHTML = "";
+      addSourcePill(`案例：${state.fixture_name || "backward_facing_step"}`, "runtime");
+      addSourcePill(`mesh：${state.mesh_profile || "demo_grade_v1"}`, "source");
+      if (display.source) addSourcePill(`来源：${display.source}`, "stage");
+      if (activeStep?.label) addSourcePill(`当前步骤：${activeStep.label}`, "stage");
+
+      const conclusion = activeStep?.conclusion || "当前步骤完成后，系统会把真实产物和理由留在页面上。";
+      stepConclusionNode.textContent = `结论：${conclusion}`;
+
+      displayBody.innerHTML = "";
+
+      if (running && activeStepId) {
+        displayBody.appendChild(renderRunningStage(activeStepId));
+        return;
+      }
+
+      if (activeStepId === "case_preview") {
+        displayBody.appendChild(renderCasePreview(display));
+        return;
+      }
+
+      if (activeStepId === "geometry_preprocess") {
+        displayBody.appendChild(renderGeometryScene(activeStepId, display, state));
+        return;
+      }
+
+      if (activeStepId === "bundle_review" && display.kind === "bundle_manifest") {
+        displayBody.appendChild(renderBundleStage(display, state));
+        return;
+      }
+
+      if (activeStepId === "planning" && display.kind === "planning_summary") {
+        displayBody.appendChild(renderPlanningStage(display, state));
+        return;
+      }
+
+      if (activeStepId === "mesh" && display.kind === "image") {
+        displayBody.appendChild(renderMeshStage(display));
+        return;
+      }
+
+      if (activeStepId === "solver" && display.kind === "residual_chart") {
+        displayBody.appendChild(renderSolverStage(display));
+        return;
+      }
+
+      if (activeStepId === "qa" && display.kind === "image") {
+        displayBody.appendChild(renderQaStage(display));
+        return;
+      }
+
+      if (activeStepId === "delivery" && display.kind === "delivery_board") {
+        displayBody.appendChild(renderDeliveryStage(display));
+        return;
+      }
+
+      if (activeStepId === "intervention" && display.kind === "governance") {
+        displayBody.appendChild(renderGovernanceStage(display));
+        return;
+      }
+
+      const fallback = document.createElement("div");
+      fallback.className = "visual-inner";
+      fallback.appendChild(renderDetailsCard("展开技术细节（结构化内容）", escapeHtml(JSON.stringify(display, null, 2)), { open: true }));
+      displayBody.appendChild(fallback);
+    }
+
+    function renderDeliverables(state) {
+      const items = state.deliverables || [];
+      if (!items.length) {
+        deliverables.innerHTML = `<div class="empty" style="grid-column:1/-1;">本步完成后，这里会出现真实交付物卡片，例如 bundle 产物、blockMeshDict、solver log、QA report 或 delivery decision。</div>`;
+        return;
+      }
+      deliverables.innerHTML = "";
+      items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "deliverable-card";
+        const preview = item.preview || "暂无预览";
+        card.innerHTML = `
+          <h3>${escapeHtml(item.label || "artifact")}</h3>
+          <p>${escapeHtml(item.summary || "")}</p>
+          <div class="path">${escapeHtml(item.path || "")}</div>
+        `;
+        const details = renderDetailsCard("展开技术细节", escapeHtml(preview));
+        card.appendChild(details);
+        deliverables.appendChild(card);
+      });
+    }
+
+    function renderStepper(state) {
+      const nextStepId = nextRunnableStepId(state);
+      stepper.innerHTML = "";
+      (state.steps || []).forEach((step) => {
+        const card = document.createElement("article");
+        card.className = "step-card";
+        const canRun = !isRunning && (step.id === nextStepId || step.status === "failed");
+        const buttonText = step.status === "completed"
+          ? "已完成"
+          : step.status === "running"
+            ? "执行中…"
+            : "运行本步";
+
+        card.innerHTML = `
+          <div class="step-meta">
+            <div>
+              <strong>${escapeHtml(step.label)}</strong>
+              <small>${escapeHtml(step.question || "")}</small>
+            </div>
+            <span class="step-status ${statusClass(step.status)}">${escapeHtml(localizeStatus(step.status))}</span>
+          </div>
+          ${step.error_message ? `<div style="margin-bottom:10px;color:#ffd1d7;font-size:12px;line-height:1.55;">${escapeHtml(step.error_message)}</div>` : ""}
+          <button data-step-id="${escapeHtml(step.id)}" ${canRun ? "" : "disabled"}>${buttonText}</button>
+        `;
+        stepper.appendChild(card);
+      });
+
+      stepper.querySelectorAll("button[data-step-id]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const stepId = button.getAttribute("data-step-id");
+          await runStep(stepId);
+        });
+      });
+    }
+
+    function renderMonitor(state) {
+      const completed = countCompletedSteps(state);
+      const total = (state.steps || []).length || 9;
+      const current = currentStepRecord(state);
+      progressText.textContent = `${completed} / ${total}`;
+      progressFill.style.width = `${(completed / Math.max(total, 1)) * 100}%`;
+      sessionIdNode.textContent = state.session_id || "未创建";
+      meshProfileNode.textContent = state.mesh_profile || "demo_grade_v1";
+      sessionStatusNode.textContent = localizeStatus(state.status || "ready");
+      activeStepNode.textContent = current?.label || "未开始";
+      createdAtNode.textContent = formatDate(state.created_at);
+      updatedAtNode.textContent = formatDate(state.updated_at);
+      currentQuestionNode.textContent = current?.question || "先创建会话，再逐步展开真实后端链路。";
+
+      const honestyByStep = {
+        geometry_preprocess: "当前显示的是系统理解几何的 annotated panel，不是 3D viewer。",
+        bundle_review: "当前强调的是 contract 清单，不是原始 JSON 本身。",
+        planning: "当前强调的是 runtime planning 的成立性，不是更多参数越多越好。",
+        mesh: "当前强调的是网格结构可见与 checkMesh 可运行，不是 mesh convergence 结论。",
+        solver: "残差图回放的是本次真实求解历史；如果流场图切换出现，它展示的是求解后的结果快照。",
+        qa: "QA 判据展示的是当前 demo 可交付性的物理理由，不是工程签署结论。",
+        delivery: "交付理由只服务当前 MVP demo objective，不外推成工程 KPI。",
+        intervention: "治理链这次未触发是正确结果，不代表治理功能不存在。",
+      };
+      boundaryNoteNode.textContent = honestyByStep[current?.id] || "这是展示型 live demo UI，不是生产调度平台，也不是任意 CAD 上传系统。";
+
+      logOutputNode.textContent = (state.logs || []).slice(-16).join("\n");
+      resumeBtn.disabled = !state.session_id || isRunning;
+    }
+
+    function renderState(state) {
+      sessionState = state;
+      renderDisplay(state);
+      renderStepper(state);
+      renderMonitor(state);
+      renderDeliverables(state);
+    }
+
+    function stopPolling() {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    async function apiCall(path, options = {}) {
+      const response = await fetch(`${API_BASE}${path}`, {
+        method: options.method || "GET",
+        headers: {
+          "Content-Type": "application/json",
+          ...(options.headers || {}),
+        },
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+      if (!response.ok) {
+        const payload = await response.json().catch(() => ({ detail: `HTTP ${response.status}` }));
+        throw new Error(payload.detail || `HTTP ${response.status}`);
+      }
+      return response.json();
+    }
+
+    async function createSession() {
+      stopPolling();
+      isRunning = true;
+      try {
+        const state = await apiCall("/sessions", { method: "POST" });
+        solverSceneMode = "residual";
+        solverSceneLocked = false;
+        renderState(state);
+      } catch (error) {
+        displayBody.innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`;
+        logOutputNode.textContent += `\n[create-session-error] ${error.message}`;
+      } finally {
+        isRunning = false;
+        if (sessionState) renderState(sessionState);
+      }
+    }
+
+    async function refreshSession() {
+      if (!sessionState?.session_id) return;
+      try {
+        const state = await apiCall(`/sessions/${encodeURIComponent(sessionState.session_id)}`);
+        renderState(state);
+      } catch (error) {
+        logOutputNode.textContent += `\n[refresh-error] ${error.message}`;
+      }
+    }
+
+    function optimisticRunningState(stepId) {
+      if (!sessionState) return null;
+      const state = clone(sessionState);
+      state.status = "running";
+      state.active_step_id = stepId;
+      state.updated_at = new Date().toISOString();
+      state.steps = (state.steps || []).map((step) => {
+        if (step.id === stepId) {
+          return { ...step, status: "running", started_at: new Date().toISOString(), error_message: null };
+        }
+        return step;
+      });
+      return state;
+    }
+
+    async function runStep(stepId) {
+      if (!sessionState?.session_id || !stepId) return;
+      stopPolling();
+      clearSolverTimers();
+      solverSceneMode = "residual";
+      solverSceneLocked = false;
+      isRunning = true;
+
+      const optimistic = optimisticRunningState(stepId);
+      if (optimistic) renderState(optimistic);
+
+      const pollSessionId = sessionState.session_id;
+      pollTimer = setInterval(async () => {
+        try {
+          const runningState = await apiCall(`/sessions/${encodeURIComponent(pollSessionId)}`);
+          if (runningState.status === "running") {
+            renderState(runningState);
+          }
+        } catch (_error) {
+        }
+      }, 1200);
+
+      try {
+        const state = await apiCall(`/sessions/${encodeURIComponent(sessionState.session_id)}/steps/${encodeURIComponent(stepId)}`, { method: "POST" });
+        stopPolling();
+        renderState(state);
+      } catch (error) {
+        stopPolling();
+        logOutputNode.textContent += `\n[step-error] ${error.message}`;
+        await refreshSession();
+      } finally {
+        isRunning = false;
+        if (sessionState) renderState(sessionState);
+      }
+    }
+
+    newSessionBtn.addEventListener("click", createSession);
+    resumeBtn.addEventListener("click", refreshSession);
+
+    createSession();
+  </script>
+</body>
+</html>

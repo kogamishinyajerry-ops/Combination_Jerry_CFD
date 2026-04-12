@@ -1,0 +1,11 @@
+{
+  "case_name": "lid_driven_cavity",
+  "description": "2D lid-driven cavity flow (Re=100, laminar)",
+  "reference": "Ghia et al. (1982), J. Comp. Physics",
+  "solver": "icoFoam",
+  "turbulence_model": "laminar",
+  "reynolds_number": 100,
+  "cavity_size": 0.1,
+  "lid_velocity": 1.0,
+  "synthetic": true
+}

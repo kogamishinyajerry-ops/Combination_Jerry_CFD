@@ -27,6 +27,8 @@ class RuntimeMonitor:
         r"Starting.+at",
         r"Creating.*field",
         r"Reading.*dictionary",
+        r"Starting time loop",
+        r"Time\s*=\s*[\d.]+",
         r"SIMPLE:\s+iteration",
         r"PIMPLE:\s+iteration",
     ]
@@ -40,8 +42,8 @@ class RuntimeMonitor:
 
     DIVERGENCE_PATTERNS = [
         r"FOAM FATAL",
-        r"Floating point exception",
-        r"SIGFPE",
+        r"Floating point exception(?! trapping)",
+        r"\bSIGFPE\b",
         r"maximum number of iterations exceeded",
         r"residual.*nan",
         r"residual.*inf",
@@ -94,8 +96,20 @@ class RuntimeMonitor:
         for pattern in self.DIVERGENCE_PATTERNS:
             match = re.search(pattern, log_content, re.IGNORECASE)
             if match:
+                matched_text = match.group(0)[:200]
+                line_start = log_content.rfind("\n", 0, match.start()) + 1
+                line_end = log_content.find("\n", match.end())
+                if line_end == -1:
+                    line_end = len(log_content)
+                matched_line = log_content[line_start:line_end]
+                normalized_line = matched_line.lower()
+                if "floating point exception trapping" in normalized_line:
+                    continue
+                if "sigfpe" in normalized_line and "enabling" in normalized_line:
+                    continue
+
                 status.diverged = True
-                status.errors.append(f"Detected: {match.group(0)[:100]}")
+                status.errors.append(f"Detected: {matched_text[:100]}")
                 if status.startup_status == SolverStartupStatus.STARTUP_SUCCESS:
                     status.startup_status = SolverStartupStatus.RUNNING
 
@@ -133,43 +147,66 @@ class RuntimeMonitor:
         # Reset field records
         self.field_records = {}
 
-        # Find all residual entries
-        # Pattern: "solving for Ux, residual = 0.001"
-        residual_pattern = re.compile(
+        detailed_pattern = re.compile(
+            r"solving\s+for\s+(\w+).*?"
+            r"Initial\s+residual\s*[=:]\s*([\d.eE+-]+).*?"
+            r"Final\s+residual\s*[=:]\s*([\d.eE+-]+)",
+            re.IGNORECASE,
+        )
+        fallback_pattern = re.compile(
             r"solving\s+for\s+(\w+).*?"
             r"(?:Initial|initial)?\s*residual\s*[=:]\s*([\d.eE+-]+)",
-            re.IGNORECASE | re.DOTALL,
+            re.IGNORECASE,
         )
 
-        for match in residual_pattern.finditer(log_content):
-            field_name = match.group(1)
-            residual_value = float(match.group(2))
+        for line in log_content.splitlines():
+            match = detailed_pattern.search(line)
+            field_name: str | None = None
+            initial_residual: float | None = None
+            latest_residual: float | None = None
+
+            if match:
+                field_name = match.group(1)
+                initial_residual = float(match.group(2))
+                latest_residual = float(match.group(3))
+            else:
+                fallback = fallback_pattern.search(line)
+                if fallback:
+                    field_name = fallback.group(1)
+                    initial_residual = float(fallback.group(2))
+                    latest_residual = initial_residual
+
+            if field_name is None or initial_residual is None or latest_residual is None:
+                continue
 
             if field_name not in self.field_records:
                 self.field_records[field_name] = ResidualFieldRecord(
                     field_name=field_name,
-                    initial_residual=residual_value,
+                    initial_residual=initial_residual,
                 )
 
             record = self.field_records[field_name]
-            record.latest_residual = residual_value
+            record.latest_residual = latest_residual
             record.iteration_count += 1
 
-            # Track min/max
-            if record.min_residual is None or residual_value < record.min_residual:
-                record.min_residual = residual_value
-            if record.max_residual is None or residual_value > record.max_residual:
-                record.max_residual = residual_value
+            if record.min_residual is None or latest_residual < record.min_residual:
+                record.min_residual = latest_residual
+            if record.max_residual is None or latest_residual > record.max_residual:
+                record.max_residual = latest_residual
 
         # Set final residuals
         for record in self.field_records.values():
             record.final_residual = record.latest_residual
+            record.converged = bool(
+                record.final_residual is not None and record.final_residual <= 1e-4
+            )
 
         summary.field_records = list(self.field_records.values())
 
         # Calculate total iterations
         if summary.field_records:
             summary.total_iterations = max(r.iteration_count for r in summary.field_records)
+            summary.all_fields_converged = all(r.converged for r in summary.field_records)
 
         # Assess convergence hint
         summary.convergence_hint = self._assess_convergence(summary.field_records)
@@ -217,13 +254,14 @@ class RuntimeMonitor:
             result["mesh_ok"] = True
 
         # Extract mesh stats
+        numeric_pattern = r"([\d.eE+-]+)"
         stats_patterns = {
             "n_cells": r"cells:\s*(\d+)",
             "n_points": r"points:\s*(\d+)",
             "n_faces": r"faces:\s*(\d+)",
-            "max_non_orthogonality": r"Mesh non-orthogonality Max:\s*([\d.]+)",
-            "max_aspect_ratio": r"Max aspect ratio\s*=\s*([\d.]+)",
-            "max_skewness": r"Max skewness\s*=\s*([\d.]+)",
+            "max_non_orthogonality": rf"Mesh non-orthogonality Max:\s*{numeric_pattern}",
+            "max_aspect_ratio": rf"Max aspect ratio\s*=\s*{numeric_pattern}",
+            "max_skewness": rf"Max skewness\s*=\s*{numeric_pattern}",
         }
 
         for key, pattern in stats_patterns.items():
@@ -270,3 +308,128 @@ class RuntimeMonitor:
         runtime_status = self._detect_runtime_status(log_content, session_id, case_id)
         residual_summary = self._extract_residuals(log_content, session_id, case_id)
         return runtime_status, residual_summary
+
+    def parse_forces_summary(
+        self,
+        log_content: str,
+    ) -> Dict[str, Any]:
+        """
+        Parse force and forceCoeffs data from solver log output.
+
+        The forceCoeffs function object in OpenFOAM prints a header block
+        and then tab-separated coefficient lines:
+            Forces [moment] Coeffs] patch=walls
+                Time  Cd        Cl        Cm        Cd        Cl        Cm
+                  1  -0.00200  0.04000 -0.00010 -0.00190  0.03990 -0.00009
+                ...
+                500  -0.00123  0.04567 -0.00012 -0.00120  0.04560 -0.00011
+
+        This method finds the last forceCoeffs data line and extracts
+        both the final values and computes averages across all time steps.
+
+        Args:
+            log_content: The solver log content (stdout + stderr)
+
+        Returns:
+            Dictionary with force coefficient data suitable for PhysicsValidationService.
+            Returns empty dict if no forceCoeffs data is found.
+        """
+        result: Dict[str, Any] = {}
+
+        # Find all lines that start with a numeric time value and contain only
+        # floats — these are the data lines from the forceCoeffs block
+        lines = log_content.split("\n")
+        data_lines: list[list[float]] = []
+
+        for line in lines:
+            line = line.strip()
+            if not line:
+                continue
+            # A forceCoeffs data line starts with a time value (numeric)
+            # and contains only numeric tokens separated by whitespace
+            tokens = line.split()
+            if len(tokens) < 4:
+                continue
+            # First token must be a pure number (time step or iteration)
+            try:
+                time_val = float(tokens[0])
+            except (ValueError, TypeError):
+                continue
+            # Remaining tokens must all be parseable as floats
+            try:
+                vals = [time_val] + [float(t) for t in tokens[1:]]
+                data_lines.append(vals)
+            except (ValueError, TypeError):
+                continue
+
+        if not data_lines:
+            return result
+
+        # The last data line is the final (converged) state
+        last = data_lines[-1]
+        n = len(last) - 1  # number of coefficient values
+
+        # Determine which columns are Cd, Cl, Cm based on count:
+        # n=3:  [time, Cd, Cl, Cm] — simple format
+        # n=6:  [time, Cd_p, Cl_p, Cm_p, Cd_v, Cl_v, Cm_v] — pressure + viscous, no moments
+        # n=7:  [time, Cd, Cl, Cm, Cd, Cl, Cm] — pressure forces + pressure coeffs (OpenFOAM default)
+        # n=9:  [time, Cd_p, Cl_p, Cm_p, Cd_v, Cl_v, Cm_v, Cd_c, Cl_c, Cm_c] — full format
+        # n=10: [time, Fx, Fy, Fz, Mx, My, Mz, Cd, Cl, Cm] — forces + moments + coeffs
+        if n >= 9:
+            # Full format: 3 (forces pressure) + 3 (forces viscous) + 3 (coefficients)
+            cd_final = last[7]
+            cl_final = last[8]
+            cm_final = last[9] if n > 9 else None
+        elif n >= 7:
+            # 3 forces + 3 coefficients (OpenFOAM default forceCoeffs)
+            # The LAST 3 values are the non-dimensional coefficients
+            cd_final = last[4]
+            cl_final = last[5]
+            cm_final = last[6] if n > 6 else None
+        elif n >= 3:
+            # Simple format: time + 3 coefficients (n=3: Cd, Cl, Cm)
+            cd_final = last[1]
+            cl_final = last[2]
+            cm_final = last[3] if n >= 3 else None
+        else:
+            return result
+
+        # Collect all Cd, Cl, Cm values for averaging
+        cd_vals, cl_vals, cm_vals = [], [], []
+        for vals in data_lines:
+            n = len(vals) - 1
+            if n >= 9:
+                cd_vals.append(vals[7])
+                cl_vals.append(vals[8])
+                cm_vals.append(vals[9] if n > 9 else 0)
+            elif n >= 7:
+                cd_vals.append(vals[4])
+                cl_vals.append(vals[5])
+                cm_vals.append(vals[6] if n > 6 else 0)
+            elif n >= 3:
+                cd_vals.append(vals[1])
+                cl_vals.append(vals[2])
+                cm_vals.append(vals[3] if n >= 3 else 0)
+
+        def safe_avg(lst):
+            return sum(lst) / len(lst) if lst else None
+
+        result = {
+            "Cd": cd_final,
+            "Cl": cl_final,
+            "Cm": cm_final,
+            "Cd_final": cd_final,
+            "Cl_final": cl_final,
+            "Cm_final": cm_final,
+            "Cd_avg": safe_avg(cd_vals),
+            "Cl_avg": safe_avg(cl_vals),
+            "Cm_avg": safe_avg(cm_vals),
+            "max_Cd": max(cd_vals) if cd_vals else None,
+            "max_Cl": max(cl_vals) if cl_vals else None,
+            "min_Cl": min(cl_vals) if cl_vals else None,
+            "drag_force": last[1] if len(last) > 4 else None,
+            "lift_force": last[2] if len(last) > 5 else None,
+            "moment": last[3] if len(last) > 6 else None,
+        }
+
+        return result

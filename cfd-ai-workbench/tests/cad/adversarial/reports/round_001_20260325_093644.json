@@ -1,0 +1,62 @@
+{
+  "round": 1,
+  "challenges_tested": 10,
+  "challenges_passed": 0,
+  "challenges_failed": 10,
+  "details": [
+    {
+      "challenge": "self_intersecting_surface",
+      "status": "error",
+      "error": "'AdversarialCADGenerator' object has no attribute 'generate_challenge'"
+    },
+    {
+      "challenge": "non_manifold_edges",
+      "status": "error",
+      "error": "'AdversarialCADGenerator' object has no attribute 'generate_challenge'"
+    },
+    {
+      "challenge": "free_edges_wire",
+      "status": "error",
+      "error": "'AdversarialCADGenerator' object has no attribute 'generate_challenge'"
+    },
+    {
+      "challenge": "degenerate_faces",
+      "status": "error",
+      "error": "'AdversarialCADGenerator' object has no attribute 'generate_challenge'"
+    },
+    {
+      "challenge": "tiny_features",
+      "status": "error",
+      "error": "'AdversarialCADGenerator' object has no attribute 'generate_challenge'"
+    },
+    {
+      "challenge": "slender_geometry",
+      "status": "error",
+      "error": "'AdversarialCADGenerator' object has no attribute 'generate_challenge'"
+    },
+    {
+      "challenge": "tolerance_mismatch",
+      "status": "error",
+      "error": "'AdversarialCADGenerator' object has no attribute 'generate_challenge'"
+    },
+    {
+      "challenge": "multiple_solids",
+      "status": "error",
+      "error": "'AdversarialCADGenerator' object has no attribute 'generate_challenge'"
+    },
+    {
+      "challenge": "corrupted_header",
+      "status": "error",
+      "error": "'AdversarialCADGenerator' object has no attribute 'generate_challenge'"
+    },
+    {
+      "challenge": "incomplete_data",
+      "status": "error",
+      "error": "'AdversarialCADGenerator' object has no attribute 'generate_challenge'"
+    }
+  ],
+  "start_time": 1774402604.423143,
+  "end_time": 1774402604.423216,
+  "duration": 7.319450378417969e-05,
+  "success_rate": 0.0
+}

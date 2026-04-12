@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFD-AI Workbench 20分钟立项Demo</title>
+  <style>
+    :root { --bg:#f4f7fb; --paper:#fff; --ink:#10233f; --muted:#5d6b82; --line:#d8e1ef; --accent:#1a73e8; --good:#1f8f5f; --warn:#d97706; --soft:#edf4ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .shell { max-width:1280px; margin:0 auto; padding:24px; }
+    .hero { background:linear-gradient(135deg,#12396b 0%,#1a73e8 55%,#78b1ff 100%); color:#fff; padding:36px; border-radius:24px; box-shadow:0 18px 42px rgba(17,43,80,.18); margin-bottom:24px; }
+    .hero h1 { margin:0 0 10px; font-size:40px; line-height:1.15; }
+    .hero p { margin:0; max-width:900px; font-size:18px; opacity:.95; }
+    .nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:20px 0 28px; }
+    .nav a { text-decoration:none; color:var(--accent); background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-weight:600; box-shadow:0 8px 18px rgba(25,58,110,.06); }
+    .slide { background:var(--paper); border:1px solid var(--line); border-radius:24px; padding:30px; margin:0 0 22px; box-shadow:0 12px 28px rgba(25,58,110,.07); }
+    .slide h2 { margin:0 0 6px; font-size:28px; }
+    .kicker { display:inline-block; padding:4px 10px; border-radius:999px; background:var(--soft); color:var(--accent); font-size:12px; font-weight:700; margin-bottom:10px; letter-spacing:.04em; text-transform:uppercase; }
+    .question { margin:0 0 18px; color:var(--muted); font-size:15px; }
+    .conclusion { margin:18px 0 0; padding:12px 14px; border-left:4px solid var(--accent); background:#f6faff; font-weight:700; }
+    .cols { display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:start; }
+    .cols.tight { grid-template-columns:repeat(2,1fr); }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:18px; padding:18px; }
+    .card h3 { margin:0 0 10px; font-size:18px; }
+    ul, ol { margin:0; padding-left:20px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { border-bottom:1px solid var(--line); padding:10px 8px; text-align:left; vertical-align:top; }
+    th { background:#f7faff; font-weight:700; }
+    img { width:100%; height:auto; border-radius:16px; border:1px solid var(--line); background:#fff; display:block; }
+    .gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .gallery figure, .figure { margin:0; }
+    figcaption, .caption { margin-top:8px; font-size:13px; color:var(--muted); }
+    .badge-row { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 16px; }
+    .badge { padding:6px 10px; border-radius:999px; font-size:13px; font-weight:700; background:#eef6ff; color:#1658b8; }
+    .badge.good { background:#eaf8f0; color:var(--good); }
+    .badge.warn { background:#fff4e6; color:var(--warn); }
+    .source-strip { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 18px; }
+    .source-pill { padding:7px 11px; border-radius:999px; font-size:12px; font-weight:700; border:1px solid var(--line); background:#f7faff; color:#2d4b75; }
+    .source-pill.baseline { background:#eaf8f0; color:var(--good); }
+    .source-pill.demo { background:#fff4e6; color:var(--warn); }
+    .source-pill.stage { background:#edf4ff; color:#1658b8; }
+    .timeline { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .timeline .card { min-height:220px; }
+    .launch-link { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:#fff; background:linear-gradient(135deg,#0f4db8,#1a73e8); padding:12px 18px; border-radius:999px; font-weight:700; box-shadow:0 12px 24px rgba(26,115,232,.22); }
+    .iframe-wrap { margin-top:16px; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#08111f; }
+    .iframe-wrap iframe { width:100%; height:820px; border:0; display:block; }
+    .footer-note { margin-top:22px; font-size:13px; color:var(--muted); }
+    @media (max-width:920px) { .cols,.cols.tight,.gallery,.timeline { grid-template-columns:1fr; } .hero h1 { font-size:32px; } }
+    @media print { body { background:#fff; } .shell { max-width:none; padding:0; } .slide,.hero { box-shadow:none; break-inside:avoid; } .nav { display:none; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <h1>CFD-AI Workbench 项目立项 Demo</h1>
+      <p>20 分钟版本。核心叙事不是“又做了一个自动化脚本”，而是已经形成一条从几何理解、到物理执行、到人工治理的可解释、可审计、可重放 CFD 闭环。</p>
+    </section>
+    <nav class="nav">
+      <a href="#s1">1 背景</a><a href="#s2">2 痛点</a><a href="#s3">3 路线</a><a href="#s4">4 Baseline</a><a href="#s4b">4B 监视墙</a><a href="#s4c">4C Gallery</a><a href="#s5">5 物理证据</a><a href="#s5b">5B 交付判据</a><a href="#s5c">5C Benchmark</a><a href="#s6">6 契约</a><a href="#s7">7 治理边界</a><a href="#s8">8 边界风险</a><a href="#s9">9 规划</a><a href="#s10">10 结论</a>
+    </nav>
+
+    <section id="s1" class="slide">
+      <div class="kicker">Page 1</div><h2>项目背景与立项目的</h2>
+      <p class="question">回答的问题：为什么现在值得做，且为什么这不是团队自嗨的技术试验。</p>
+      <div class="cols">
+        <div class="card"><h3>项目要解决的不是“跑一次 CFD”</h3><ul><li>打通几何理解到 solver-ready case 的结构化通路。</li><li>让 QA 失败有结构化归因，而不是只留下零散日志。</li><li>让 AI 参与治理与解释，但不越过 physics-critical 边界。</li></ul></div>
+        <div class="card"><h3>立项目标</h3><ul><li>形成可审计、可解释、可接管的 CFD 自动化闭环。</li><li>建立 producer → runtime → QA → intervention 的工程边界。</li><li>用可重放 baseline 为后续复杂 CAD 与更高保真路线奠基。</li></ul></div>
+      </div>
+      <p class="conclusion">这不是黑盒 AI 求解器，而是一套“几何智能 + runtime harness + 人工治理”的可审计仿真系统。</p>
+    </section>
+
+    <section id="s2" class="slide">
+      <div class="kicker">Page 2</div><h2>行业痛点与现有方案缺口</h2>
+      <p class="question">回答的问题：为什么传统脚本自动化与单点 AI 都不足以解决问题。</p>
+      <table><thead><tr><th>痛点</th><th>当前典型问题</th><th>项目回答</th></tr></thead><tbody>
+        <tr><td>Geometry↔Solver 断层</td><td>几何语义、边界意图和初场先验无法稳定传递到求解侧。</td><td>用 5-artifact canonical bundle 固化上游输出。</td></tr>
+        <tr><td>自动化无治理</td><td>脚本能跑，但失败不可解释、不可升级、不可追责。</td><td>Runner-side QA chain + intervention governance chain。</td></tr>
+        <tr><td>AI 边界失控</td><td>LLM 直接触达 solver 配置会带来 physics-critical 风险。</td><td>LLM 严格停留在 advisory-only 治理层。</td></tr>
+      </tbody></table>
+      <p class="conclusion">真正缺的不是“再自动一点”，而是“让自动化结果可解释、可审计、可接管”。</p>
+    </section>
+
+    <section id="s3" class="slide">
+      <div class="kicker">Page 3</div><h2>三层技术路线</h2>
+      <p class="question">回答的问题：方案如何组织，为什么不是“AI 全包”。</p>
+      <div class="cols">
+        <div class="card"><h3>三层结构</h3><ol><li><strong>Geometry Intelligence SDK</strong>：输出结构化几何 bundle。</li><li><strong>Runtime Harness</strong>：负责 intake、planning、case generation、solver、QA。</li><li><strong>LLM Advisory Layer</strong>：负责归因、建议、升级、人工协同。</li></ol><div class="badge-row"><span class="badge">Geometry SDK</span><span class="badge">Runtime Harness</span><span class="badge warn">Advisory-only AI</span></div></div>
+        <div class="card"><h3>为什么从 simple geometry 起步</h3><ul><li>先在低风险场景验证核心 contract 与闭环。</li><li>先证明 runtime/QA/intervention 成立，再提升几何复杂度。</li><li>先 internal-flow，后 external-flow，逐步引入 outer-domain policy。</li><li>用 6/6 green baseline 作为立项证据，胜过“复杂 CAD 跑过一次”。</li><li>从 pipe 到 wing 是几何复杂度扩展，不是架构重写。</li></ul></div>
+      </div>
+      <p class="conclusion">把几何理解、物理执行、人工治理分层，是项目能安全落地的关键。</p>
+    </section>
+
+    <section id="s4" class="slide">
+      <div class="kicker">Page 4</div><h2>6-fixture Mixed-flow Baseline</h2>
+      <p class="question">回答的问题：现在到底已经跑通了什么，证据是一次性还是可重放。</p>
+      <div class="source-strip">
+        <span class="source-pill baseline">Source: baseline replay</span>
+        <span class="source-pill">Run: live_demo_recording_20260330</span>
+        <span class="source-pill stage">Live Demo Step 2: baseline anchor</span>
+      </div>
+      <div class="badge-row"><span class="badge good">6/6 Green</span><span class="badge good">4 Internal-flow</span><span class="badge good">2 External-flow</span><span class="badge">Real Docker Replay</span><span class="badge">~51 秒</span></div>
+      <div class="cols">
+        <div class="figure"><img src="demo_assets/manual/terminal_baseline_real.png" alt="真实终端 baseline 截图" /><div class="caption">结论：这张图来自 contract-stable baseline replay，本页的任务是先证明系统已经形成 6/6 mixed-flow 锚点。</div></div>
+        <div class="card"><h3>当前 6 个已跑通案例</h3><table><thead><tr><th>Fixture</th><th>流型</th><th>状态</th></tr></thead><tbody><tr><td>straight_pipe</td><td>internal</td><td>✅</td></tr><tr><td>elbow_duct</td><td>internal</td><td>✅</td></tr><tr><td>nozzle</td><td>internal</td><td>✅</td></tr><tr><td>backward_facing_step</td><td>internal</td><td>✅</td></tr><tr><td>simple_bluff_body</td><td>external</td><td>✅</td></tr><tr><td>simple_airfoil_extrusion</td><td>external</td><td>✅</td></tr></tbody></table></div>
+      </div>
+      <div class="card" style="margin-top:16px"><p><strong>角色分离说明：</strong>Page 4 继续锚定 contract-stable baseline。Page 5 的网格、残差和场图来自单独的 <code>demo_grade_v1</code> replay，只负责把物理特征讲得更清楚，不替代 baseline 的正式职责。</p></div>
+      <p class="conclusion">我们已经形成了 6/6 green 的 mixed-flow replayable baseline，这比单个 lucky case 更有立项价值。</p>
+    </section>
+
+    <section id="s4b" class="slide">
+      <div class="kicker">Page 4B</div><h2>6-Case Monitoring Wall</h2>
+      <p class="question">回答的问题：这是不是一条“单日志脚本”，还是一个可同屏监视多算例推进状态的系统。</p>
+      <div class="source-strip">
+        <span class="source-pill demo">Source: demo_grade_v1 replay</span>
+        <span class="source-pill stage">Live Demo Step 1: open here first</span>
+        <span class="source-pill">Role: synchronized monitoring wall</span>
+      </div>
+      <div class="card">
+        <div class="badge-row"><span class="badge good">6 Case Wall</span><span class="badge">Multi-case Orchestration</span><span class="badge warn">Not HPC Claim</span><span class="badge">Delivery Board Included</span></div>
+        <p>这张监视墙把 6 个 fixture 的 flow regime、阶段推进、残差 sparkline、mesh/numerics/physics verdict 和最终 delivery verdict 并排展示。它强调的是<strong>同步监视和统一调度视图</strong>，不是把当前 baseline 误讲成真并行 HPC。当前监视墙数据来自 demo-grade replay，用于提高现场可读性。</p>
+        <a class="launch-link" href="CFD_PROJECT_DEMO_MONITOR.html">打开现场监视墙</a>
+      </div>
+      <div class="iframe-wrap">
+        <iframe src="CFD_PROJECT_DEMO_MONITOR.html" title="CFD project demo monitoring wall"></iframe>
+      </div>
+      <p class="conclusion">监视墙把“6/6 green”从结果行升级成“同屏可见的多案例运行系统”，更适合现场 Demo 主舞台；它增强的是展示层，不改变 baseline 锚点。</p>
+    </section>
+
+    <section id="s4c" class="slide">
+      <div class="kicker">Page 4C</div><h2>Primary Cases vs Supporting Cases</h2>
+      <p class="question">回答的问题：为什么 6 个 case 不是平均摊开讲，而是“2 个主讲案例 + 4 个 supporting cases”的结构。</p>
+      <div class="cols">
+        <div class="card">
+          <h3>Primary Cases</h3>
+          <ul>
+            <li><strong>backward_facing_step</strong>：主讲 internal-flow 分离、回流和再发展。</li>
+            <li><strong>simple_bluff_body</strong>：主讲 external-flow 尾迹和 outer-domain 可见性。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Supporting Cases</h3>
+          <ul>
+            <li><strong>straight_pipe</strong>：最基本稳定内流基线</li>
+            <li><strong>elbow_duct</strong>：转弯流动与局部速度重分布</li>
+            <li><strong>nozzle</strong>：收缩/加速效应</li>
+            <li><strong>simple_airfoil_extrusion</strong>：更接近航空语义的外流 supporting evidence</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="badge-row"><span class="badge">2 Primary Cases</span><span class="badge">4 Supporting Cases</span><span class="badge good">Internal + External Coverage</span></div>
+        <p>这页的作用不是增加主讲深度，而是让观众看清：当前 6-fixture baseline 不是 2 个亮点案例，而是一张完整证据面。主讲案例负责“讲清楚”，supporting cases 负责“补完整性”。</p>
+        <a class="launch-link" href="CFD_PROJECT_CASE_GALLERY.html">打开 Supporting Case Gallery</a>
+      </div>
+      <div class="iframe-wrap">
+        <iframe src="CFD_PROJECT_CASE_GALLERY.html" title="CFD project supporting case gallery"></iframe>
+      </div>
+      <p class="conclusion">两主讲、四辅助的结构更适合立项汇报：既有重点，也能证明 baseline 不是单点成功。</p>
+    </section>
+
+    <section id="s5" class="slide">
+      <div class="kicker">Page 5</div><h2>单案例物理闭环证据</h2>
+      <p class="question">回答的问题：这些 green 是真 CFD 闭环，还是只是脚本层成功。以下证据图来自 <code>demo_grade_v1</code> replay，用于提高物理特征可见性。</p>
+      <div class="source-strip">
+        <span class="source-pill demo">Source: demo_grade_v1 replay</span>
+        <span class="source-pill">Run: 20260330_demo_grade_v1_full_rerun2</span>
+        <span class="source-pill stage">Live Demo Step 3: physics evidence</span>
+      </div>
+      <div class="gallery">
+        <figure><img src="demo_assets/generated/checkmesh_quality_summary.png" alt="checkMesh 摘要" /><figcaption>结论：展示级加密后的 demo mesh 依然是可运行网格，不是只为了好看而拼出来的图。</figcaption></figure>
+        <figure><img src="demo_assets/generated/residual_convergence.png" alt="残差收敛图" /><figcaption>结论：solver 真实推进并形成可解释的残差历史，这不是脚本“跑完即成功”。</figcaption></figure>
+        <figure><img src="demo_assets/generated/internal_flow_feature_panel.png" alt="台阶流完整结构图" /><figcaption>结论：观众现在可以一眼看出台阶位置、台阶后低速/回流区和下游再发展结构。</figcaption></figure>
+        <figure><img src="demo_assets/generated/mesh_structure_panel.png" alt="网格结构证据图" /><figcaption>结论：不仅有 <code>Mesh OK</code>，而且能直观看到 structured mesh 与 step 局部网格长什么样。</figcaption></figure>
+      </div>
+      <div class="figure" style="margin-top:16px">
+        <img src="demo_assets/generated/external_flow_wake_panel.png" alt="增强 external-flow 尾迹图" />
+        <div class="caption">结论：external-flow 分支已经有清楚可见的 front-face 低速区与 wake deficit，但这里仍然只是展示级增强，不是高保真升级。</div>
+      </div>
+      <div class="card" style="margin-top:16px"><p><strong>诚实边界：</strong>这里的 mesh 与图像增强是为了让汇报中更容易看清 step、wake、加速区和网格结构，不是 mesh convergence study，也不是工业级高保真验证完成。</p></div>
+      <p class="conclusion">当前系统已经具备“网格可运行 + solver 可推进 + 场变量可展示”的最小物理证据链。</p>
+    </section>
+
+    <section id="s5b" class="slide">
+      <div class="kicker">Page 5B</div><h2>Delivery Decision Panel</h2>
+      <p class="question">回答的问题：为什么当前结果允许交付展示，而不是继续盲算或把“solver 停了”误当成完成。</p>
+      <div class="source-strip">
+        <span class="source-pill demo">Source: demo_grade_v1 replay</span>
+        <span class="source-pill stage">Live Demo Step 4: delivery decision</span>
+        <span class="source-pill">Role: explain why we stop here</span>
+      </div>
+      <div class="figure">
+        <img src="demo_assets/generated/delivery_decision_panel.png" alt="Delivery decision board" />
+        <div class="caption">结论：当前收口理由来自 mesh、numerics、physics、objective 四层判据，不是因为 solver 恰好停了。</div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>必须讲出的收口逻辑</h3>
+        <p>不是因为求解器停了就交付，而是因为 <strong>mesh、numerics、physics、objective</strong> 四层判据允许交付，所以在这里收口。</p>
+        <p>这里的 objective gate 明确限定为当前 <strong>MVP demo delivery objective</strong>，不是工程 KPI 验证、更不是认证级结论。</p>
+      </div>
+      <p class="conclusion">交付判据板把“结果存在”升级成“为什么现在可以交付”的可解释结论，这是 Demo 成立感的关键一页。</p>
+    </section>
+
+    <section id="s5c" class="slide">
+      <div class="kicker">Page 5C</div><h2>Benchmark Validation Board</h2>
+      <p class="question">回答的问题：当前 BFS 结果与经典 benchmark 语境到底如何对照，以及我们现在能诚实宣称到什么程度。</p>
+      <div class="source-strip">
+        <span class="source-pill demo">Source: demo_grade_v1 replay</span>
+        <span class="source-pill">Validation anchor: backward_facing_step_benchmark</span>
+        <span class="source-pill stage">Live Demo Step 4.5: stricter professional reference</span>
+        <span class="source-pill">Role: benchmark-framed validation board</span>
+      </div>
+      <div class="figure">
+        <img src="demo_assets/generated/bfs_validation_board.png" alt="Backward-facing-step benchmark validation board" />
+        <div class="caption">结论：这页不是伪造解析真解，也不是宣称高保真验证完成；它把当前 BFS 的真实可提取量与一份谨慎筛过的 low-Re laminar reference table 并排展示，能对照的对照，不能对照的继续明确留空。</div>
+      </div>
+      <div class="cols" style="margin-top:16px;">
+        <div class="card">
+          <h3>案例角色分离</h3>
+          <ul>
+            <li><strong>Demo Case</strong>：<code>backward_facing_step</code>，继续承担 interactive demo 和物理展示主线。</li>
+            <li><strong>Benchmark Case</strong>：<code>backward_facing_step_benchmark</code>，新增加的 paper-aligned validation anchor。</li>
+            <li>两者共享 runtime pipeline，但<strong>不应被讲成同一个 case</strong>。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>这页真正增强了什么</h3>
+          <ul>
+            <li>把 BFS 从“有一张好看的流场图”升级成“有 benchmark 语言的专业证据页”。</li>
+            <li>明确展示 `Re_h`、质量守恒、近壁再附代理量、代表性速度剖面这些更接近 benchmark 的量。</li>
+            <li>把 `real current metrics`、`screened-in same-ER source` 与 `reference_unavailable` 状态明确分开，避免过度承诺。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>必须讲出的诚实边界</h3>
+          <ul>
+            <li>当前是 low-Re、laminar、demo-grade structured proxy case，不是经典高 Re 湍流 BFS 复现。</li>
+            <li>这轮只补齐了 partial reference table，不等于 full benchmark validation closure。</li>
+            <li>当前可以讲 `定性一致` 与 `MVP 级可接受`，但不能讲“工业级高保真验证完成”。</li>
+            <li>残差和 QA gate 是辅助证据，不是 benchmark 结论本身。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>新增 benchmark anchor 已就位</h3>
+        <p>当前体系已新增一个与 Armaly 1983 low-Re laminar BFS 更接近的独立 case：<code>backward_facing_step_benchmark</code>。它已经真实打通 bundle、planning、mesh、solver、QA，并生成了专用验证输入：</p>
+        <ul>
+          <li><code>docs/demo_assets/generated/bfs_benchmark_case_summary.json</code></li>
+          <li><code>docs/demo_assets/generated/bfs_benchmark_comparison_input.json</code></li>
+        </ul>
+        <p>这意味着当前 Page 5C 不再只是“在 demo case 上谨慎对照”，而是已经有一条单独的 benchmark-oriented validation anchor 在体系内并存。</p>
+      </div>
+      <p class="conclusion">这页把 Demo 的专业可信度再推高一层，但仍然严格停留在 benchmark-based validation 的诚实边界内。</p>
+    </section>
+
+    <section id="s6" class="slide">
+      <div class="kicker">Page 6</div><h2>Producer → Runtime Contract</h2>
+      <p class="question">回答的问题：两个仓库是不是硬拼的，后续能否扩展。</p>
+      <div class="cols tight">
+        <div class="card"><h3>上游固定输出</h3><ul><li><code>geometry_semantics.json</code></li><li><code>repair_plan.json</code></li><li><code>mesh_strategy.json</code></li><li><code>bc_strategy.json</code></li><li><code>initial_field_priors.json</code></li></ul></div>
+        <div class="card"><h3>下游固定职责</h3><ul><li>Geometry intake</li><li>Case planning</li><li>Case generation</li><li>OpenFOAM execution</li><li>QA + intervention governance</li></ul></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>关键架构句</h3><p>External-flow 的 outer-domain 由 runtime harness 持有，因为 inlet / outlet / symmetry 是运行时计算域策略，不是上游几何知识。</p></div>
+      <p class="conclusion">上下游通过 canonical bundle 对接，不靠隐式 reach-through，这就是后续可扩展的基础。</p>
+    </section>
+
+    <section id="s7" class="slide">
+      <div class="kicker">Page 7</div><h2>Intervention / Governance / Advisory-only</h2>
+      <p class="question">回答的问题：AI 在系统里做什么，会不会越权。</p>
+      <div class="cols">
+        <div class="card"><h3>治理链</h3><ol><li>Failure attribution</li><li>Policy decision</li><li>Recovery playbook</li><li>Operator approval</li><li>Workflow API</li></ol></div>
+        <div class="card"><h3>绝不做的事</h3><ul><li>不直接修改 solver 配置</li><li>不 bypass QA gate</li><li>不自动执行 recovery</li><li>不把 operator 审批变成执行命令</li></ul><div class="badge-row"><span class="badge warn">Advisory-only</span><span class="badge warn">Non-executing</span></div></div>
+      </div>
+      <p class="conclusion">AI 在这里是解释与协同系统，不是自动执行系统。</p>
+    </section>
+
+    <section id="s8" class="slide">
+      <div class="kicker">Page 8</div><h2>当前边界与风险</h2>
+      <p class="question">回答的问题：现在能做什么，不能做什么，哪些地方不能过度承诺。</p>
+      <div class="cols tight">
+        <div class="card"><h3>已经成立</h3><ul><li>6-fixture mixed-flow replayable baseline</li><li>internal + external flow 双覆盖</li><li>QA chain service-owned 收束</li><li>intervention governance 链已成链</li></ul></div>
+        <div class="card"><h3>仍需明确边界</h3><ul><li>这不是工业级高保真 CFD 平台</li><li>不是完整 auth / permission / audit 平台</li><li>不是复杂 aircraft CAD 已可直接落地的证明</li><li>当前异常路径治理能力存在，但 baseline 本轮未触发</li></ul></div>
+      </div>
+      <p class="conclusion">当前成果足以支撑立项，但它仍然是“闭环已成立的 MVP”，不是“已完成的工业级平台”。</p>
+    </section>
+
+    <section id="s9" class="slide">
+      <div class="kicker">Page 9</div><h2>下一阶段规划与资源需求</h2>
+      <p class="question">回答的问题：立项后投入什么、多久见效、产出什么。</p>
+      <div class="timeline">
+        <div class="card"><h3>M1-M3（3-4 人）</h3><ul><li>固化 6-fixture baseline 为开发标准</li><li>完善 Demo 与展示资产</li><li>增加 2-3 个更有业务代表性的 fixture</li></ul></div>
+        <div class="card"><h3>M4-M6（4-5 人）</h3><ul><li>升级 external-flow proxy mesh 路线</li><li>接入真实几何导入路径</li><li>强化 operator-facing 治理界面</li></ul></div>
+        <div class="card"><h3>M7-M12（5-6 人）</h3><ul><li>从 simple geometry 扩展到真实 aircraft CAD</li><li>强化 geometry priors 与 runtime planning</li><li>向更高保真物理能力演进</li></ul></div>
+      </div>
+      <p class="conclusion">立项后的第一目标不是盲目扩功能，而是把已成立的闭环固化成稳定、可演示、可扩展的平台起点。</p>
+    </section>
+
+    <section id="s10" class="slide">
+      <div class="kicker">Page 10</div><h2>结论与立项建议</h2>
+      <p class="question">回答的问题：为什么现在就该立项，而不是继续观望。</p>
+      <div class="cols">
+        <div class="card"><h3>现在已经具备的四个条件</h3><ol><li>问题定义清楚</li><li>技术路线明确</li><li>系统成立性证据充分</li><li>AI 边界与治理方式可控</li></ol></div>
+        <div class="figure"><img src="demo_assets/manual/terminal_baseline_real.png" alt="Baseline 终端图复用" /><div class="caption">建议结尾再次回到 6/6 baseline 图，形成“闭环已成立”的强收口。</div></div>
+      </div>
+      <p class="conclusion">建议立项，因为项目已经从“概念”进入“有证据的可演示系统”，后续投入将直接放大现有成果，而不是从零开始探索。</p>
+      <p class="footer-note">配套材料：<code>CFD_PROJECT_DEMO_REPORT.md</code>、<code>CFD_PROJECT_DEMO_ASSETS.md</code>、<code>CFD_PROJECT_QA_PREP.md</code>、<code>CFD_PROJECT_PRESENTATION_FINALIZATION.md</code></p>
+    </section>
+  </div>
+</body>
+</html>

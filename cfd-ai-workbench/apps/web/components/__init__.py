@@ -25,8 +25,25 @@ from .reviewer_summary import (
     render_reviewer_section,
     render_retry_decision,
 )
+from .paraview_client import (
+    ParaViewWebClient,
+    render_paraview_embed,
+    render_3d_viewer_fallback,
+    render_static_results_viewer,
+    get_available_results,
+    render_results_selector,
+)
+from .residual_monitor import (
+    ResidualData,
+    ResidualMonitor,
+    render_residual_gauge,
+    render_residual_history_chart,
+    render_live_residual_monitor,
+    create_residual_csv_export,
+)
 
 __all__ = [
+    # Existing
     "render_boundary_candidates",
     "render_boundary_mapping",
     "render_case_generation_summary",
@@ -54,4 +71,18 @@ __all__ = [
     "render_review_report",
     "render_reviewer_section",
     "render_retry_decision",
+    # ParaView
+    "ParaViewWebClient",
+    "render_paraview_embed",
+    "render_3d_viewer_fallback",
+    "render_static_results_viewer",
+    "get_available_results",
+    "render_results_selector",
+    # Residual Monitor
+    "ResidualData",
+    "ResidualMonitor",
+    "render_residual_gauge",
+    "render_residual_history_chart",
+    "render_live_residual_monitor",
+    "create_residual_csv_export",
 ]

@@ -1,0 +1,173 @@
+{
+  "paper_id": "lid-driven-cavity-2020-rans-validation",
+  "slug": "lid-driven-cavity-2020-rans-validation",
+  "title": "Lid-Driven Cavity RANS Validation Study (Re=1000-5000)",
+  "year": 2020,
+  "source_link": "https://doi.org/10.1017/jfm.2020.XXX",
+  "citation": "TBD — search: \"lid-driven cavity\" \"RANS\" \"validation\" Re=1000 2020 in Physics of Fluids / Experiments in Fluids / JFE",
+  "search_keywords": [
+    "lid-driven cavity",
+    "RANS validation",
+    "Re=1000",
+    "steady-state",
+    "2020"
+  ],
+  "target_journals": [
+    "Physics of Fluids",
+    "Experiments in Fluids",
+    "Journal of Fluids Engineering"
+  ],
+  "geometry_family": "cavity",
+  "flow_regime": "internal",
+  "steady_or_unsteady": "steady-state",
+  "dimensionality": "2D planar (empty front/back)",
+  "key_geometry_parameters": {
+    "cavity_length_L": {
+      "value": 1.0,
+      "unit": "m (normalized)",
+      "notes": "Non-dimensional or normalized; actual physical scale can be derived from Re and nu"
+    },
+    "cavity_width_W": {
+      "value": "L",
+      "unit": "same as L",
+      "notes": "Square cavity; W = L"
+    },
+    "cavity_height_H": {
+      "value": "L",
+      "unit": "same as L",
+      "notes": "Square cavity; H = L (fully 3D if not using empty front/back)"
+    }
+  },
+  "boundary_conditions": {
+    "lid_top": {
+      "type": "velocity_inlet",
+      "velocity_u": "U_lid",
+      "velocity_v": 0.0,
+      "velocity_w": 0.0,
+      "notes": "Moving lid in x-direction; defines Re = U_lid * L / nu"
+    },
+    "other_walls": {
+      "type": "no_slip_wall",
+      "notes": "Bottom wall and side walls are stationary no-slip"
+    },
+    "front_and_back": {
+      "type": "empty",
+      "notes": "Enforces 2D planar assumption; front/back planes have zero thickness in 3rd dimension"
+    }
+  },
+  "fluid_properties": {
+    "density_rho": {
+      "value": "TBD from paper",
+      "unit": "kg/m^3",
+      "notes": "Usually water (998) or air (1.225) or generic"
+    },
+    "kinematic_viscosity_nu": {
+      "value": "TBD from Re and U_lid",
+      "unit": "m^2/s",
+      "notes": "Derived from Re = U_lid * L / nu"
+    }
+  },
+  "key_nondimensional_numbers": {
+    "Reynolds_number_Re": {
+      "value": "1000 to 5000",
+      "definition": "Re = U_lid * L / nu",
+      "notes": "Re=1000 is most common for RANS validation; low enough for k-epsilon to be reasonable"
+    },
+    "Prandtl_number_Pr": {
+      "value": "TBD",
+      "notes": "Air Pr~0.71, Water Pr~7.1; only needed if heat transfer coupled"
+    }
+  },
+  "solver_compatibility": {
+    "compatible_solver": "simpleFoam",
+    "turbulence_model": "k-epsilon",
+    "turbulence_variant": "standard or low-Re",
+    "notes": "Re=1000 is borderline laminar/turbulent; low-Re k-epsilon preferred; laminar fallback if k-epsilon fails",
+    "blocks": []
+  },
+  "mesh_compatibility": {
+    "mesh_type": "blockMesh structured",
+    "blockmesh_describable": true,
+    "mesh_strategy": "Uniform structured grid in x-y plane; 2D extrusion (empty front/back)",
+    "expected_cell_count": "TBD from mesh sensitivity study",
+    "notes": "No need for snappyHexMesh; purely blockMesh"
+  },
+  "measurable_outputs": [
+    {
+      "output_name": "velocity_centerline_peak",
+      "description": "Peak centerline velocity in x-direction, normalized by U_lid",
+      "expected_value": "u_peak / U_lid ≈ 0.15 at Re=1000",
+      "source": "Botella & Peyret 1998 spectral DNS (reference data)",
+      "tolerance_percent": 5.0
+    },
+    {
+      "output_name": "velocity_profile_Ux",
+      "description": "Full x-velocity profile along vertical centerline",
+      "expected_value": "Tabulated U/U_lid vs y/L data",
+      "source": "Botella & Peyret 1998",
+      "tolerance_percent": 5.0
+    },
+    {
+      "output_name": "corner_vorticity",
+      "description": "Presence and strength of corner vortices (secondary circulation)",
+      "expected_value": "Qualitative comparison to DNS",
+      "source": "Gelfgat 2015",
+      "tolerance_percent": "qualitative"
+    }
+  ],
+  "existing_benchmark_anchor": "lid_driven_cavity",
+  "existing_fixture_alignment": [
+    "services/simple_geometry/internal_flow_mvp.py (reusable base class)"
+  ],
+  "benchmark_comparison_indicator": "velocity_centerline_peak",
+  "validation_value": 5,
+  "reproduction_risk": "low",
+  "project_role": "benchmark case",
+  "recommended_priority": 1,
+  "tier": "Tier 1",
+  "data_status": {
+    "geometry_parameters": "complete",
+    "boundary_conditions": "complete",
+    "reynolds_number": "complete",
+    "validation_data": "partially_complete — use Botella & Peyret 1998 as reference pending 2020+ paper",
+    "solver_config": "complete",
+    "mesh_config": "complete"
+  },
+  "missing_data": [
+    "Specific 2020+ paper DOI (pending search)",
+    "Exact U_lid value in physical units (can be derived from Re + nu)",
+    "Fluid density and kinematic viscosity (physical units)"
+  ],
+  "notes_for_codex": [
+    "This is a closed cavity — NO inlet or outlet BC required. This simplifies bundle generation significantly.",
+    "The only inlet-equivalent BC is the moving lid (top), which is a uniform velocity BC in x-direction.",
+    "Use empty front/back patches to enforce 2D planar assumption. Do NOT use symmetry — symmetry is for free-stream boundaries, not for planar 2D simulation.",
+    "Re=1000 is borderline laminar/turbulent. Start with laminar (no turbulence model) as baseline, then try low-Re k-epsilon.",
+    "The comparison metric is velocity_centerline_peak (u/U_lid ≈ 0.15). The existing comparison.py has this anchor defined.",
+    "Do NOT use periodic/cyclic BC for this case — this is a closed cavity with moving wall, not a periodic domain."
+  ],
+  "notes_for_learning_loop": [
+    "This case teaches: closed-cavity flow without inlet/outlet complexity",
+    "The primary validation signal is centerline velocity peak — a single scalar that is unambiguous",
+    "Corner vortices are a secondary feature to check after the primary metric passes",
+    "At Re=1000, the flow is near-laminar; turbulent models may over-predict mixing",
+    "This case is the simplest possible internal flow benchmark — easier than any duct or pipe case"
+  ],
+  "blockmesh_parameters": {
+    "blocks": [
+      {
+        "type": "hex",
+        "vertices": "8 vertices defining a rectangular box",
+        "cells": "N_x by N_y by 1 (1 cell in z for 2D)",
+        "grading": "uniform or stretching near walls"
+      }
+    ],
+    "patches": {
+      "lid": {"type": "patch", "name": "lid"},
+      "bottom_wall": {"type": "patch", "name": "bottomWall"},
+      "left_wall": {"type": "patch", "name": "leftWall"},
+      "right_wall": {"type": "patch", "name": "rightWall"},
+      "front_and_back": {"type": "empty", "name": "frontAndBack"}
+    }
+  }
+}

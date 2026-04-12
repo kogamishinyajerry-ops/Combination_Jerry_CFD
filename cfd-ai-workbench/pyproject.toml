@@ -50,7 +50,8 @@ dependencies = [
 
     # Visualization (for future use)
     "plotly>=5.18.0",
-    "pydantic>=2.5.0",
+    # Data persistence and vectors
+    "chromadb>=0.4.22",
 ]
 
 [project.optional-dependencies]

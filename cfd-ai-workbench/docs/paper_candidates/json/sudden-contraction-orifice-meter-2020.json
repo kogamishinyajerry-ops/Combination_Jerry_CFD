@@ -1,0 +1,206 @@
+{
+  "paper_id": "sudden-contraction-orifice-meter-2020",
+  "slug": "sudden-contraction-orifice-meter-2020",
+  "title": "Sudden Contraction / Orifice Meter Flow RANS Validation (Re ~ 1000)",
+  "year": 2020,
+  "source_link": "TBD — search: ASME / ISO 5167 orifice CFD validation 2020+",
+  "citation": "TBD — search: \"orifice meter\" \"CFD validation\" \"ISO 5167\" 2020 in Measurement Science and Technology / ASME JFE",
+  "search_keywords": [
+    "orifice meter",
+    "CFD validation",
+    "ISO 5167",
+    "sudden contraction",
+    "RANS",
+    "2020"
+  ],
+  "target_journals": [
+    "Measurement Science and Technology",
+    "ASME Journal of Fluids Engineering",
+    "Experiments in Fluids"
+  ],
+  "geometry_family": "sudden_contraction_orifice",
+  "flow_regime": "internal",
+  "steady_or_unsteady": "steady-state",
+  "dimensionality": "2D axisymmetric (or planar approximation)",
+  "key_geometry_parameters": {
+    "upstream_diameter_D1": {
+      "value": "TBD",
+      "unit": "m",
+      "notes": "Upstream pipe/duct diameter"
+    },
+    "downstream_diameter_D2": {
+      "value": "TBD",
+      "unit": "m",
+      "notes": "Downstream diameter; D2 < D1 for contraction"
+    },
+    "contraction_ratio_beta": {
+      "value": "D2 / D1",
+      "notes": "Usually 0.3–0.7; defines the severity of contraction"
+    },
+    "orifice_diameter_d": {
+      "value": "beta * D",
+      "notes": "For orifice meter: orifice plate hole diameter"
+    },
+    "upstream_length_L1": {
+      "value": ">= 10 * D1",
+      "unit": "m",
+      "notes": "Sufficient upstream length for fully developed profile"
+    },
+    "downstream_length_L2": {
+      "value": ">= 5 * D2",
+      "unit": "m",
+      "notes": "Sufficient downstream length"
+    }
+  },
+  "boundary_conditions": {
+    "inlet": {
+      "type": "velocity_inlet or fully_developed_profile",
+      "notes": "OPTIMAL: Use Blasius boundary layer profile if available. FALLBACK: uniform velocity U_mean. NOTE: fully_developed_profile requires longer upstream pipe section in geometry."
+    },
+    "outlet": {
+      "type": "pressure_outlet",
+      "notes": "Zero gauge pressure or specified back-pressure"
+    },
+    "pipe_walls": {
+      "type": "no_slip_wall",
+      "notes": "All interior pipe walls are no-slip"
+    },
+    "orifice_plate": {
+      "type": "no_slip_wall",
+      "notes": "For orifice meter: thin plate modeled as wall with hole; may require thin-geometry handling in blockMesh"
+    }
+  },
+  "fluid_properties": {
+    "density_rho": {
+      "value": "TBD from paper or standard (water 998, air 1.225)",
+      "unit": "kg/m^3"
+    },
+    "kinematic_viscosity_nu": {
+      "value": "TBD from Re and U_mean",
+      "unit": "m^2/s"
+    }
+  },
+  "key_nondimensional_numbers": {
+    "Reynolds_number_Re": {
+      "value": "~1000 to 10000 (laminar to transitional)",
+      "definition": "Re = U_mean * D_h / nu, based on hydraulic diameter",
+      "notes": "ISO 5167 typically covers Re > 5000 (turbulent); lower Re requires special handling"
+    },
+    "Beta_ratio": {
+      "value": "beta = d/D",
+      "notes": "Diameter ratio; primary design parameter for orifice meters"
+    },
+    "Discharge_coefficient_Cd": {
+      "value": "TBD from experiment",
+      "notes": "Primary output metric: measured vs predicted flow coefficient"
+    },
+    "Pressure_recovery_K": {
+      "value": "TBD",
+      "notes": "Local loss coefficient due to sudden contraction"
+    }
+  },
+  "solver_compatibility": {
+    "compatible_solver": "simpleFoam",
+    "turbulence_model": "k-epsilon (low-Re recommended for Re ~ 1000)",
+    "notes": "At Re ~ 1000, near-laminar; low-Re k-epsilon or laminar model preferred",
+    "blocks": [
+      "Inlet pipe section (straight, easy)",
+      "Contraction zone (sudden area change, requires care)",
+      "Outlet pipe section (straight, easy)"
+    ]
+  },
+  "mesh_compatibility": {
+    "mesh_type": "blockMesh structured",
+    "blockmesh_describable": true,
+    "mesh_strategy": "Structured hex in straight sections; contraction zone requires mesh refinement at the step",
+    "expected_cell_count": "TBD from mesh sensitivity study",
+    "notes": "Contraction step is a singular geometry feature — mesh refinement needed around the step corner"
+  },
+  "measurable_outputs": [
+    {
+      "output_name": "discharge_coefficient_Cd",
+      "description": "Flow coefficient: ratio of actual to theoretical mass flow rate",
+      "expected_value": "TBD from ISO 5167 or experiment",
+      "source": "ISO 5167-2:2003 or 2020+ revision; ASME MFSI validation data",
+      "tolerance_percent": 5.0
+    },
+    {
+      "output_name": "pressure_recovery_K",
+      "description": "Local loss coefficient across contraction",
+      "expected_value": "K = (p1 - p2) / (0.5 * rho * U_mean^2)",
+      "source": "Darcy-Weisbach or direct measurement",
+      "tolerance_percent": 10.0
+    },
+    {
+      "output_name": "velocity_field_near_contraction",
+      "description": "Velocity distribution immediately downstream of contraction",
+      "expected_value": "Core flow acceleration at contraction plane",
+      "source": "PIV or LDV data from validation paper",
+      "tolerance_percent": "qualitative + quantitative"
+    }
+  ],
+  "existing_benchmark_anchor": "none — new benchmark to be defined",
+  "existing_fixture_alignment": [
+    "services/simple_geometry/nozzle_mvp.py (参考结构，作为contraction物理的对照)"
+  ],
+  "benchmark_comparison_indicator": "discharge_coefficient_Cd",
+  "validation_value": 4,
+  "reproduction_risk": "medium",
+  "project_role": "benchmark case",
+  "recommended_priority": 2,
+  "tier": "Tier 1",
+  "data_status": {
+    "geometry_parameters": "partially_complete — contraction_ratio beta known but physical scales TBD",
+    "boundary_conditions": "partially_complete — fully_developed_profile BC is more complex than uniform inlet",
+    "reynolds_number": "complete",
+    "validation_data": "partially_complete — ISO 5167 is authoritative but specific 2020+ paper DOI TBD",
+    "solver_config": "complete",
+    "mesh_config": "partially_complete — contraction step mesh refinement strategy needed"
+  },
+  "missing_data": [
+    "Specific 2020+ DOI (pending search)",
+    "Physical scale (D1 in meters) — can be normalized or derived from Re",
+    "Fully-developed inlet profile specifics (Blasius parameters if needed)",
+    "Thin-orifice-plate geometry handling in blockMesh"
+  ],
+  "notes_for_codex": [
+    "This is complementary to nozzle: nozzle = accelerating flow (area decreases), sudden contraction = resistive flow (area decreases abruptly). Both involve area-ratio physics.",
+    "The primary metric is discharge_coefficient_Cd — this is an ISO-standardized metric with authoritative reference data.",
+    "The inlet BC is the main complexity: 'fully developed profile' is more complex than 'uniform inlet'. Options: (a) extend upstream pipe to 20D+ so flow naturally develops, or (b) inject Blasius profile directly.",
+    "For orifice meter: the orifice plate is a thin wall with a hole. In blockMesh, model as a thin annular region or as a step geometry. Thin-geometry modeling in blockMesh is non-trivial.",
+    "ISO 5167 provides authoritative Cd tables. If the specific 2020+ paper is not found, use ISO 5167-2 as the validation reference.",
+    "Watch for flow separation at the contraction corner — mesh refinement needed there."
+  ],
+  "notes_for_learning_loop": [
+    "This case teaches: area-ratio effects on flow resistance (vs. nozzle which teaches area-ratio effects on acceleration).",
+    "The Cd (discharge coefficient) is a global integral metric — different from field-based metrics like reattachment length.",
+    "Fully-developed inlet BC requires either a long upstream pipe or profile injection — this is a common CFD validation issue.",
+    "The orifice plate thin-geometry is a practical challenge in blockMesh — worth noting as a mesh-generation learning point."
+  ],
+  "blockmesh_parameters": {
+    "blocks": [
+      {
+        "type": "hex",
+        "region": "upstream_pipe",
+        "notes": "Straight circular pipe; structured mesh; length >= 10D1"
+      },
+      {
+        "type": "hex",
+        "region": "contraction_zone",
+        "notes": "Sudden area change; step geometry; needs refined cells at the corner"
+      },
+      {
+        "type": "hex",
+        "region": "downstream_pipe",
+        "notes": "Straight pipe; length >= 5D2"
+      }
+    ],
+    "patches": {
+      "inlet": {"type": "patch", "name": "inlet"},
+      "outlet": {"type": "patch", "name": "outlet"},
+      "pipe_wall": {"type": "patch", "name": "pipeWall"},
+      "orifice_plate": {"type": "patch", "name": "orificePlate"},
+      "axis": {"type": "empty", "name": "axis"}
+    }
+  }
+}

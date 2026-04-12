@@ -63,6 +63,8 @@ venv.bak/
 
 # Project specific
 workspace/
+.tmp/
+ov.conf
 *.db
 *.log
 logs/

@@ -1,0 +1,11 @@
+{
+  "case_name": "backward_facing_step",
+  "description": "2D backward-facing step with k-epsilon turbulence (Re=36000)",
+  "reference": "Armaly et al. (1983), J. Fluid Mech.",
+  "solver": "simpleFoam",
+  "turbulence_model": "kEpsilon",
+  "reynolds_number": 36000,
+  "step_height": 0.0127,
+  "expansion_ratio": 2.0,
+  "synthetic": true
+}

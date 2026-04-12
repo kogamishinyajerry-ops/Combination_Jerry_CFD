@@ -1,0 +1,97 @@
+{
+  "fixture_name": "backward_facing_step_benchmark",
+  "case_role": "benchmark_case",
+  "report_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007106/case_007106/artifacts/demo/backward_facing_step_benchmark_mvp_report.json",
+  "bundle_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_benchmarks/20260330_bfs_paper_aligned_benchmark/bundle",
+  "generated_case_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007106/case_007106/artifacts/case_generation/openfoam_case",
+  "benchmark_reference": {
+    "benchmark_id": "backward_facing_step_armaly_1983_re100",
+    "citation": "Backward Facing Step (Armaly 1983, Re=100)",
+    "description": "Low-Re laminar backward-facing-step benchmark anchor aligned to Armaly et al. 1983 geometry.",
+    "reference_url": "https://courses.washington.edu/me431/handouts/armaly-jfm-83.pdf",
+    "metadata": {
+      "regime": "laminar",
+      "reynolds_number": 100.0,
+      "reynolds_definition": "Re_h = U_in * h / nu",
+      "upstream_channel_height_m": 0.0052,
+      "downstream_channel_height_m": 0.0101,
+      "step_height_m": 0.0049,
+      "expansion_ratio": 1.9423076923076923,
+      "upstream_length_m": 0.2,
+      "benchmark_numeric_status": "pending_curation",
+      "note": "Metadata-only benchmark anchor. Numeric x_r/h and velocity-profile references must be curated separately before quantitative sign-off."
+    }
+  },
+  "alignment": {
+    "aligned_parameters": [
+      "laminar regime",
+      "step Reynolds number target",
+      "upstream channel height",
+      "downstream channel height",
+      "step height",
+      "upstream development length",
+      "2D empty front/back proxy"
+    ],
+    "alignment_status": "partial_paper_alignment",
+    "paper_conditions": {
+      "reynolds_definition": "Re_h = U_in * h / nu",
+      "target_reynolds_number": 100.0
+    },
+    "paper_geometry": {
+      "downstream_channel_height_m": 0.0101,
+      "expansion_ratio": 1.9423076923076923,
+      "step_height_m": 0.0049,
+      "upstream_channel_height_m": 0.0052,
+      "upstream_length_m": 0.2
+    },
+    "partially_aligned_parameters": [
+      "downstream length chosen to cover benchmark-oriented profile extraction and reattachment metrics",
+      "steady simpleFoam proxy replaces the exact paper numerics stack"
+    ],
+    "reference_id": "armaly_1983_re100",
+    "reference_url": "https://courses.washington.edu/me431/handouts/armaly-jfm-83.pdf",
+    "unresolved_parameters": [
+      "grid-convergence equivalence to the paper",
+      "paper curve digitization for like-for-like profile overlays"
+    ]
+  },
+  "current_case_definition": {
+    "solver": "simpleFoam",
+    "turbulence_model": "laminar",
+    "inlet_velocity_m_s": 0.30612244897959184,
+    "kinematic_viscosity_m2_s": 1.5e-05,
+    "density_kg_m3": 1.225,
+    "step_height_m": 0.0049,
+    "inlet_channel_height_m": 0.0052,
+    "total_channel_height_m": 0.0101,
+    "expansion_ratio": 1.9423076923076923,
+    "upstream_length_m": 0.2,
+    "downstream_length_m": 0.24,
+    "spanwise_width_m": 0.001,
+    "re_h": 100.0
+  },
+  "mesh_solver_qa": {
+    "mesh_validation_report": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/artifacts/case_7106/mesh_validation/mesh_validation_report.json",
+    "numerics_validation_report": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/artifacts/case_7106/numerics_validation/numerics_validation_report.json",
+    "physics_validation_report": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/artifacts/case_7106/physics_validation/physics_validation_report.json",
+    "checkmesh_log": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007106/case_007106/artifacts/case_generation/openfoam_case/log.checkMesh",
+    "solver_log": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007106/case_007106/artifacts/case_generation/openfoam_case/log.simpleFoam",
+    "qa_summary": {
+      "preflight_passed": true,
+      "mesh_validation_passed": true,
+      "numerics_can_proceed": true,
+      "physics_can_proceed": true,
+      "numerics_blocking_failures": 0,
+      "physics_blocking_failures": 0,
+      "intervention_generated": false
+    },
+    "mesh_cells": 7584,
+    "mass_imbalance_ratio": 4.962822805393403e-07
+  },
+  "numeric_comparison_layer_status": "partial_numeric_closure",
+  "numeric_comparison_artifacts": {
+    "reference_artifact_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/bfs_armaly_re100_reference.json",
+    "comparison_artifact_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/bfs_armaly_re100_comparison.json",
+    "board_artifact_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/bfs_benchmark_validation_board.png"
+  }
+}

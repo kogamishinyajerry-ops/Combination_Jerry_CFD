@@ -76,6 +76,56 @@ STEP_EVENT_MAPPING = {
         "completed": EventType.CASE_GEN_COMPLETED,
         "failed": EventType.CASE_GEN_FAILED,
     },
+    "preflight": {
+        "started": EventType.PREFLIGHT_STARTED,
+        "completed": EventType.PREFLIGHT_COMPLETED,
+        "failed": EventType.PREFLIGHT_FAILED,
+    },
+    "geometry_intake": {
+        "started": EventType.GEOMETRY_INTAKE_STARTED,
+        "completed": EventType.GEOMETRY_INTAKE_COMPLETED,
+        "failed": EventType.GEOMETRY_INTAKE_FAILED,
+    },
+    "mesh_validation": {
+        "started": EventType.MESH_VALIDATION_STARTED,
+        "completed": EventType.MESH_VALIDATION_COMPLETED,
+        "failed": EventType.MESH_VALIDATION_FAILED,
+    },
+    "numerics_validation": {
+        "started": EventType.NUMERICS_VALIDATION_STARTED,
+        "completed": EventType.NUMERICS_VALIDATION_COMPLETED,
+        "failed": EventType.NUMERICS_VALIDATION_FAILED,
+    },
+    "physics_validation": {
+        "started": EventType.PHYSICS_VALIDATION_STARTED,
+        "completed": EventType.PHYSICS_VALIDATION_COMPLETED,
+        "failed": EventType.PHYSICS_VALIDATION_FAILED,
+    },
+    "objective_validation": {
+        "started": EventType.OBJECTIVE_VALIDATION_STARTED,
+        "completed": EventType.OBJECTIVE_VALIDATION_COMPLETED,
+        "failed": EventType.OBJECTIVE_VALIDATION_FAILED,
+    },
+    "intervention": {
+        "started": EventType.INTERVENTION_STARTED,
+        "completed": EventType.INTERVENTION_COMPLETED,
+        "failed": EventType.INTERVENTION_FAILED,
+    },
+    "intervention_policy": {
+        "started": EventType.INTERVENTION_POLICY_STARTED,
+        "completed": EventType.INTERVENTION_POLICY_COMPLETED,
+        "failed": EventType.INTERVENTION_POLICY_FAILED,
+    },
+    "recovery_playbook_selector": {
+        "started": EventType.RECOVERY_PLAYBOOK_SELECTION_STARTED,
+        "completed": EventType.RECOVERY_PLAYBOOK_SELECTION_COMPLETED,
+        "failed": EventType.RECOVERY_PLAYBOOK_SELECTION_FAILED,
+    },
+    "operator_approval": {
+        "started": EventType.OPERATOR_APPROVAL_STARTED,
+        "completed": EventType.OPERATOR_APPROVAL_COMPLETED,
+        "failed": EventType.OPERATOR_APPROVAL_FAILED,
+    },
     "runner": {
         "started": EventType.RUN_STARTED,
         "completed": EventType.RUN_COMPLETED,

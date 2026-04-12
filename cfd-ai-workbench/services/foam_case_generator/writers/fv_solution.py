@@ -16,14 +16,17 @@ class FvSolutionWriter(BaseWriter):
     - Algorithm settings (SIMPLE/PISO/PIMPLE)
     - Relaxation factors
 
-    v1 supported:
+    v2 supported:
     - SIMPLE algorithm for steady-state
+    - PIMPLE algorithm for transient
     - GAMG for pressure
     - smoothSolver for velocity/turbulence
+    - omega solver for kOmegaSST
+    - nuTilda solver for SpalartAllmaras
 
-    v1 limitations:
-    - PISO/PIMPLE algorithms reserved
-    - Transient solver settings reserved
+    v2 enhancements:
+    - PIMPLE for transient cases with adaptive time stepping
+    - All turbulence model fields properly configured
     """
 
     # Default solver tolerances
@@ -32,6 +35,8 @@ class FvSolutionWriter(BaseWriter):
         "U": 1e-6,
         "k": 1e-6,
         "epsilon": 1e-6,
+        "omega": 1e-6,
+        "nuTilda": 1e-6,
     }
 
     # Default relaxation factors for SIMPLE
@@ -40,6 +45,8 @@ class FvSolutionWriter(BaseWriter):
         "U": 0.7,
         "k": 0.7,
         "epsilon": 0.7,
+        "omega": 0.7,
+        "nuTilda": 0.7,
     }
 
     # Default residual controls
@@ -48,6 +55,8 @@ class FvSolutionWriter(BaseWriter):
         "U": 1e-4,
         "k": 1e-4,
         "epsilon": 1e-4,
+        "omega": 1e-4,
+        "nuTilda": 1e-4,
     }
 
     def write_directory(self, ctx: CaseWriteContext) -> DirectoryWriteResult:
@@ -119,6 +128,8 @@ class FvSolutionWriter(BaseWriter):
 
         p_tol = solver_tolerances.get("p", self.DEFAULT_TOLERANCES["p"])
         u_tol = solver_tolerances.get("U", self.DEFAULT_TOLERANCES["U"])
+        omega_tol = solver_tolerances.get("omega", self.DEFAULT_TOLERANCES["omega"])
+        nu_tilda_tol = solver_tolerances.get("nuTilda", self.DEFAULT_TOLERANCES["nuTilda"])
 
         return f"""solvers
 {{
@@ -141,6 +152,15 @@ class FvSolutionWriter(BaseWriter):
         solver          smoothSolver;
         smoother        GaussSeidel;
         tolerance       {u_tol};
+        relTol          0.1;
+        nSweeps         1;
+    }}
+
+    "(omega|nuTilda)"
+    {{
+        solver          smoothSolver;
+        smoother        GaussSeidel;
+        tolerance       {omega_tol};
         relTol          0.1;
         nSweeps         1;
     }}
@@ -244,9 +264,9 @@ relaxationFactors
 
 class PisoFvSolutionWriter(FvSolutionWriter):
     """
-    Writer for PISO algorithm (reserved in v1).
+    Writer for PISO algorithm (v2).
 
-    TODO: Implement PISO for transient pimpleFoam cases
+    PISO is used for transient calculations without outer iterations.
     """
 
     def _format_algorithm(
@@ -255,44 +275,64 @@ class PisoFvSolutionWriter(FvSolutionWriter):
         solver: str,
         temporal_mode: str,
     ) -> str:
-        """Format PISO algorithm section (reserved)"""
+        """Format PISO algorithm section"""
         return """PISO
 {
-    // PISO algorithm is reserved in v1
-    // TODO: Implement PISO for transient cases
-    //
-    // PISO (Pressure Implicit with Splitting of Operators):
-    //   - Designed for transient calculations
-    //   - Multiple pressure correctors per time step
-    //   - No under-relaxation needed
-    //
-    // Parameters to implement:
-    //   nCorrectors: Number of pressure correctors
-    //   nNonOrthogonalCorrectors: For non-orthogonal meshes
-    //
-    // For now, using SIMPLE fallback
-
     nCorrectors     2;
     nNonOrthogonalCorrectors 0;
     pRefCell        0;
     pRefValue       0;
-}
+}"""
 
-// Fallback to SIMPLE for v1
-SIMPLE
-{
-    nNonOrthogonalCorrectors 0;
+
+class PimpleFvSolutionWriter(FvSolutionWriter):
+    """
+    Writer for PIMPLE algorithm (v2).
+
+    PIMPLE combines SIMPLE and PISO for transient calculations with
+    outer loop iterations for better convergence per time step.
+    """
+
+    def _format_algorithm(
+        self,
+        numerical_settings: Dict[str, Any],
+        solver: str,
+        temporal_mode: str,
+    ) -> str:
+        """Format PIMPLE algorithm section for transient cases"""
+        n_correctors = numerical_settings.get("nCorrectors", 2)
+        n_non_orthogonal = numerical_settings.get("nNonOrthogonalCorrectors", 0)
+        rel_ult = numerical_settings.get("relaxation_ult", 0.2)
+
+        return f"""PIMPLE
+{{
+    nCorrectors     {n_correctors};
+    nNonOrthogonalCorrectors {n_non_orthogonal};
     pRefCell        0;
     pRefValue       0;
-}
+
+    residualControl
+    {{
+        U               1e-4;
+        p               1e-4;
+    }}
+}}
 
 relaxationFactors
-{
-    p               0.3;
-    U               0.7;
-    k               0.7;
-    epsilon         0.7;
-}"""
+{{
+    fields
+    {{
+        p               0.3;
+    }}
+    equations
+    {{
+        U               0.7;
+        k               0.7;
+        epsilon         0.7;
+        omega           0.7;
+        nuTilda         0.7;
+    }}
+}}"""
 
 
 class AggressiveFvSolutionWriter(FvSolutionWriter):
@@ -322,7 +362,7 @@ class AggressiveFvSolutionWriter(FvSolutionWriter):
         mergeLevels     1;
     }
 
-    "(U|k|epsilon)"
+    "(U|k|epsilon|omega|nuTilda)"
     {
         solver          smoothSolver;
         smoother        GaussSeidel;
@@ -361,7 +401,7 @@ class ConservativeFvSolutionWriter(FvSolutionWriter):
         mergeLevels     1;
     }
 
-    "(U|k|epsilon)"
+    "(U|k|epsilon|omega|nuTilda)"
     {
         solver          smoothSolver;
         smoother        GaussSeidel;

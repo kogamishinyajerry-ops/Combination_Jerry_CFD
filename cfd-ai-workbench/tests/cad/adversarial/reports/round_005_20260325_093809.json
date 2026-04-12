@@ -1,0 +1,104 @@
+{
+  "round": 5,
+  "challenges_tested": 10,
+  "challenges_passed": 4,
+  "challenges_failed": 4,
+  "details": [
+    {
+      "challenge": "self_intersecting_surface",
+      "difficulty": "hard",
+      "status": "passed",
+      "processing_time": 3.814697265625e-05,
+      "actions_taken": [
+        "no_self_intersection"
+      ],
+      "remaining_issues": []
+    },
+    {
+      "challenge": "non_manifold_edges",
+      "difficulty": "hard",
+      "status": "failed",
+      "processing_time": 0.0001010894775390625,
+      "actions_taken": [],
+      "remaining_issues": [
+        "__init__(): incompatible constructor arguments. The following argument types are supported:\n    1. OCP.TopExp.TopExp_Explorer()\n    2. OCP.TopExp.TopExp_Explorer(S: OCP.TopoDS.TopoDS_Shape, ToFind: OCP.TopAbs.TopAbs_ShapeEnum, ToAvoid: OCP.TopAbs.TopAbs_ShapeEnum = <TopAbs_ShapeEnum.TopAbs_SHAPE: 8>)\n\nInvoked with: <cadquery.occ_impl.shapes.Compound object at 0x115ffd4f0>, <TopAbs_ShapeEnum.TopAbs_FACE: 4>"
+      ]
+    },
+    {
+      "challenge": "free_edges_wire",
+      "difficulty": "medium",
+      "status": "failed",
+      "processing_time": 2.5033950805664062e-05,
+      "actions_taken": [],
+      "remaining_issues": [
+        "__init__(): incompatible constructor arguments. The following argument types are supported:\n    1. OCP.TopExp.TopExp_Explorer()\n    2. OCP.TopExp.TopExp_Explorer(S: OCP.TopoDS.TopoDS_Shape, ToFind: OCP.TopAbs.TopAbs_ShapeEnum, ToAvoid: OCP.TopAbs.TopAbs_ShapeEnum = <TopAbs_ShapeEnum.TopAbs_SHAPE: 8>)\n\nInvoked with: <cadquery.occ_impl.shapes.Solid object at 0x116002e80>, <TopAbs_ShapeEnum.TopAbs_FACE: 4>"
+      ]
+    },
+    {
+      "challenge": "degenerate_faces",
+      "difficulty": "medium",
+      "status": "failed",
+      "processing_time": 1.4781951904296875e-05,
+      "actions_taken": [],
+      "remaining_issues": [
+        "cannot import name 'brepgprop_LinearProperties' from 'OCP.BRepGProp' (unknown location)"
+      ]
+    },
+    {
+      "challenge": "tiny_features",
+      "difficulty": "expert",
+      "status": "passed",
+      "processing_time": 0.0,
+      "actions_taken": [
+        "no_tiny_features"
+      ],
+      "remaining_issues": []
+    },
+    {
+      "challenge": "slender_geometry",
+      "difficulty": "hard",
+      "status": "failed",
+      "processing_time": 2.9325485229492188e-05,
+      "actions_taken": [
+        "aspect_ratio_1000.0_exceeds_limit"
+      ],
+      "remaining_issues": [
+        "slender_simplification_needed"
+      ]
+    },
+    {
+      "challenge": "tolerance_mismatch",
+      "difficulty": "medium",
+      "status": "passed",
+      "processing_time": 6.508827209472656e-05,
+      "actions_taken": [
+        "no_tolerances_detected"
+      ],
+      "remaining_issues": []
+    },
+    {
+      "challenge": "multiple_solids",
+      "difficulty": "easy",
+      "status": "passed",
+      "processing_time": 0.0,
+      "actions_taken": [
+        "handled_3_solids"
+      ],
+      "remaining_issues": []
+    },
+    {
+      "challenge": "corrupted_header",
+      "status": "skip",
+      "reason": "generation_failed"
+    },
+    {
+      "challenge": "incomplete_data",
+      "status": "skip",
+      "reason": "generation_failed"
+    }
+  ],
+  "start_time": 1774402689.7492611,
+  "end_time": 1774402689.903966,
+  "duration": 0.15470480918884277,
+  "success_rate": 40.0
+}

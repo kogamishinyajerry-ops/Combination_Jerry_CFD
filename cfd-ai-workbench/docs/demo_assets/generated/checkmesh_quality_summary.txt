@@ -1,0 +1,22 @@
+Fixture                      Cells  Patches    Aspect    NonOrth   MeshOK
+------------------------------------------------------------------------------
+straight_pipe                 2560        3    50.000      0.000     True
+elbow_duct                    9640        3     2.333      0.000     True
+nozzle                       16464        3    78.673      2.592     True
+backward_facing_step         27136        3     6.613      0.000     True
+simple_bluff_body             3776        6     1.917      0.000     True
+simple_airfoil_extrusion     11144        6     8.202      0.000     True
+
+Representative log excerpts:
+[straight_pipe]
+  cells:            2560
+  boundary patches: 3
+  Max aspect ratio = 50 OK.
+  Mesh non-orthogonality Max: 0 average: 0
+  Mesh OK.
+[elbow_duct]
+  cells:            9640
+  boundary patches: 3
+  Max aspect ratio = 2.33333 OK.
+  Mesh non-orthogonality Max: 0 average: 0
+  Mesh OK.

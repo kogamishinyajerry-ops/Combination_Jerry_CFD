@@ -1,4 +1,4 @@
-"""Fields Writer - Generates 0/ directory field files (U, p, k, epsilon, nut)"""
+"""Fields Writer - Generates 0/ directory field files (U, p, k, epsilon, nut, omega, nuTilda)"""
 
 from typing import Dict, Any, List, Optional, Set
 from pathlib import Path
@@ -12,20 +12,18 @@ class FieldsWriter(BaseWriter):
     """
     Writer for 0/ directory containing initial field files.
 
-    v1 supported fields:
+    v2 supported fields:
     - U: velocity [0 1 -1 0 0 0 0] (volVectorField)
     - p: pressure [0 2 -2 0 0 0 0] (volScalarField) - kinematic pressure
-    - k: turbulent kinetic energy [0 2 -2 0 0 0 0] (volScalarField)
-    - epsilon: dissipation rate [0 2 -3 0 0 0 0] (volScalarField)
-    - nut: eddy viscosity [0 2 -1 0 0 0 0] (volScalarField)
-
-    v1 limitations:
-    - Only kEpsilon turbulence model fully supported
-    - kOmegaSST fields (omega) reserved for future
-    - SpalartAllmaras fields (nuTilda) reserved for future
+    - k: turbulent kinetic energy [0 2 -2 0 0 0 0] (volScalarField) - kEpsilon, kOmegaSST, LES
+    - epsilon: dissipation rate [0 2 -3 0 0 0 0] (volScalarField) - kEpsilon
+    - omega: specific dissipation rate [0 0 -1 0 0 0 0] (volScalarField) - kOmegaSST
+    - nut: eddy viscosity [0 2 -1 0 0 0 0] (volScalarField) - all RANS models
+    - nuTilda: modified viscosity [0 2 -1 0 0 0 0] (volScalarField) - SpalartAllmaras
+    - nuSgs: sub-grid scale viscosity [0 2 -1 0 0 0 0] (volScalarField) - LES
     """
 
-    # Field specifications for v1
+    # Field specifications for v2
     FIELD_SPECS = {
         "U": {
             "field_class": "volVectorField",
@@ -47,7 +45,22 @@ class FieldsWriter(BaseWriter):
             "dimensions": [0, 2, -3, 0, 0, 0, 0],
             "default_internal": 0.01,
         },
+        "omega": {
+            "field_class": "volScalarField",
+            "dimensions": [0, 0, -1, 0, 0, 0, 0],
+            "default_internal": 0.1,
+        },
         "nut": {
+            "field_class": "volScalarField",
+            "dimensions": [0, 2, -1, 0, 0, 0, 0],
+            "default_internal": 0.0,
+        },
+        "nuTilda": {
+            "field_class": "volScalarField",
+            "dimensions": [0, 2, -1, 0, 0, 0, 0],
+            "default_internal": 0.0,
+        },
+        "nuSgs": {
             "field_class": "volScalarField",
             "dimensions": [0, 2, -1, 0, 0, 0, 0],
             "default_internal": 0.0,
@@ -124,16 +137,20 @@ class FieldsWriter(BaseWriter):
 
         # Add turbulence fields based on model
         if turbulence_model == "kEpsilon":
+            # Standard k-epsilon model: k, epsilon, nut
             fields.update({"k", "epsilon", "nut"})
         elif turbulence_model == "kOmegaSST":
-            # v1: kOmegaSST reserved
-            fields.update({"nut"})  # Only nut in v1, omega reserved
-        elif turbulence_model == "SpalartAllmaras":
-            # v1: SpalartAllmaras reserved
-            fields.update({"nut"})  # Only nut in v1, nuTilda reserved
+            # k-omega SST model: k, omega, nut
+            fields.update({"k", "omega", "nut"})
+        elif turbulence_model in ("SpalartAllmaras", "SpalartAllmaras_reserved"):
+            # Spalart-Allmaras model: nuTilda, nut
+            fields.update({"nuTilda", "nut"})
+        elif turbulence_model in ("Smagorinsky", "LES_SMAGORINSKY", "dynamicKEqn", "LES_DYNAMIC_K_EQN", "kEqn", "LES_K_EQN"):
+            # LES models: no k/epsilon, use nuSgs
+            fields.update({"nut", "nuSgs"})
         elif turbulence_model == "laminar":
-            # v1: laminar reserved
-            fields.update({"nut"})
+            # Laminar flow: no turbulence fields
+            pass
 
         return fields
 
@@ -172,7 +189,7 @@ class FieldsWriter(BaseWriter):
         lines.append("")
 
         # Internal field
-        internal_value = spec["default_internal"]
+        internal_value = self._resolve_internal_field_value(ctx, field_name, spec["default_internal"])
         if isinstance(internal_value, list):
             lines.append(f"internalField uniform {self._format_vector(internal_value)};")
         else:
@@ -216,8 +233,19 @@ class FieldsWriter(BaseWriter):
             lines.append(f"    {patch_name}")
             lines.append("    {")
 
+            patch_role_enum = None
+            try:
+                patch_role_enum = BoundaryRole(patch_role)
+            except ValueError:
+                patch_role_enum = None
+
+            use_explicit_bc = patch_name in patch_bcs and patch_role_enum not in {
+                BoundaryRole.SYMMETRY,
+                BoundaryRole.EMPTY,
+            }
+
             # Check if we have explicit BC from case_plan
-            if patch_name in patch_bcs:
+            if use_explicit_bc:
                 bc_data = patch_bcs[patch_name]
                 bc_type_str = bc_data.get("bc_type", "zeroGradient")
                 bc_value = bc_data.get("value")
@@ -245,6 +273,32 @@ class FieldsWriter(BaseWriter):
 
         lines.append("}")
         return "\n".join(lines)
+
+    def _resolve_internal_field_value(
+        self,
+        ctx: CaseWriteContext,
+        field_name: str,
+        default_value: Any,
+    ) -> Any:
+        """Prefer geometry-intake initial field priors over writer defaults."""
+        geometry_inputs = ctx.case_plan.get("geometry_planning_inputs") or {}
+        priors_artifact = geometry_inputs.get("initial_field_priors") or {}
+        priors = priors_artifact.get("priors", [])
+
+        for prior in priors:
+            if prior.get("field_name") != field_name:
+                continue
+            if prior.get("region_selector") != "internalField":
+                continue
+
+            vector_value = prior.get("vector_value")
+            scalar_value = prior.get("scalar_value")
+            if self._is_vector_field(field_name) and vector_value is not None:
+                return vector_value
+            if (not self._is_vector_field(field_name)) and scalar_value is not None:
+                return scalar_value
+
+        return default_value
 
     def _format_bc_value(self, value: Any, field_name: str = "") -> str:
         """

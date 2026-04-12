@@ -1,0 +1,117 @@
+{
+  "reference_mode": "partial_like_for_like_closure",
+  "screening_criteria": {
+    "regime": "laminar or physically equivalent low-Re laminar BFS",
+    "reynolds_alignment": "same order of magnitude with explainable definition",
+    "geometry_alignment": "no obvious expansion-ratio or channel-ratio mismatch",
+    "metric_alignment": "x_r/h and velocity-profile stations must map cleanly to the current case"
+  },
+  "current_case_context": {
+    "regime": "laminar",
+    "re_h": 213.33333333333334,
+    "expansion_ratio": 1.5,
+    "step_height_ratio": 0.33333333333333337
+  },
+  "candidate_sources": [
+    {
+      "source_id": "watanabe_nakamura_endo_1992",
+      "citation": "H. Watanabe, S. Nakamura, H. Endo (1992), \"Effects of Boundary Conditions and Discretization on FEM Analysis of Flow Past a Backward-Facing Step\"",
+      "reference_url": "https://cir.nii.ac.jp/crid/1390001205895736448",
+      "source_type": "primary_abstract",
+      "regime": "laminar, 2D, steady",
+      "reynolds_numbers": [
+        100,
+        333
+      ],
+      "expansion_ratio": 1.5,
+      "matching_assessment": "screened_in_partial",
+      "matching_note": "Closest screened-in source found in current scope: same expansion ratio 1.5, low-Re laminar regime, and Reynolds numbers that bracket the current Re_h\u2248213. Exact x_r/h and velocity-profile values were not extractable from the accessible source text."
+    },
+    {
+      "source_id": "armaly_durst_pereira_schonung_1983",
+      "citation": "B. F. Armaly, F. Durst, J. C. F. Pereira, B. Schonung (1983), \"Experimental and theoretical investigation of backward-facing step flow\"",
+      "reference_url": "https://courses.washington.edu/me431/handouts/armaly-jfm-83.pdf",
+      "source_type": "primary_paper",
+      "regime": "laminar / transitional / turbulent",
+      "reynolds_numbers": [
+        100,
+        389
+      ],
+      "expansion_ratio_note": "1 : 1.94 downstream-to-upstream channel expansion ratio",
+      "matching_assessment": "screened_out_geometry_mismatch",
+      "matching_note": "High-quality low-Re laminar BFS source with reattachment and velocity-profile data, but not like-for-like enough for numeric backing because the expansion ratio is 1:1.94 instead of the current 1:1.5."
+    },
+    {
+      "source_id": "local_benchmark_suite_bfs",
+      "citation": "In-repo generic BFS preset in core/benchmark/comparison.py",
+      "reference_url": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/core/benchmark/comparison.py",
+      "source_type": "in_repo_helper",
+      "regime": "turbulence-model validation",
+      "reynolds_numbers": [
+        41000
+      ],
+      "expected_metric": "x_r/H\u22487.0",
+      "matching_assessment": "screened_out_turbulent_mismatch",
+      "matching_note": "Useful as a reminder that a generic BFS preset exists in-repo, but not usable for the current low-Re laminar proxy because it targets a high-Re turbulent validation context."
+    }
+  ],
+  "screening_summary": {
+    "truly_like_for_like_reference_count": 0,
+    "screened_in_partial_source": {
+      "source_id": "watanabe_nakamura_endo_1992",
+      "short_label": "Watanabe et al. 1992",
+      "reference_url": "https://cir.nii.ac.jp/crid/1390001205895736448",
+      "source_type": "primary_abstract",
+      "regime": "laminar",
+      "expansion_ratio": 1.5,
+      "re_bracket": [
+        100,
+        333
+      ],
+      "re_bracket_label": "100 / 333",
+      "screening_status": "screened_in_partial",
+      "screening_note": "Same expansion ratio 1.5 and low-Re laminar regime. Reynolds numbers bracket the current Re_h\u2248213, but exact x_r/h and velocity-profile values are not extractable from the accessible source text in current scope."
+    },
+    "screened_out_sources": [
+      {
+        "source_id": "armaly_durst_pereira_schonung_1983",
+        "short_label": "Armaly et al. 1983",
+        "reference_url": "https://courses.washington.edu/me431/handouts/armaly-jfm-83.pdf",
+        "screening_status": "rejected_geometry_mismatch",
+        "screening_note": "Strong low-Re laminar BFS source with reattachment and velocity-profile data, but not like-for-like enough for numeric backing because the expansion ratio is 1:1.94 rather than the current 1:1.5."
+      },
+      {
+        "source_id": "local_benchmark_suite_bfs",
+        "short_label": "In-repo high-Re BFS preset",
+        "reference_url": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/core/benchmark/comparison.py",
+        "screening_status": "rejected_turbulent_mismatch",
+        "screening_note": "The in-repo BFS helper targets a high-Re turbulent validation context and cannot be used to back the current low-Re laminar proxy case."
+      }
+    ],
+    "closure_status": "partial"
+  },
+  "reference_entries": [
+    {
+      "metric_key": "x_r_over_h",
+      "metric_label": "Reattachment length x_r/h",
+      "current_metric_display": "4.18 (proxy)",
+      "reference_status": "reference_unavailable",
+      "reference_display": "reference_unavailable | Watanabe 1992 same ER=1.5, Re=100/333; exact x_r/h not extracted.",
+      "comparison_status": "partial_source_only",
+      "comparison_note": "Current proxy is real; like-for-like source is identified, but no vetted numeric x_r/h is filled yet.",
+      "source_note": "Same expansion ratio 1.5 and low-Re laminar regime. Reynolds numbers bracket the current Re_h\u2248213, but exact x_r/h and velocity-profile values are not extractable from the accessible source text in current scope.",
+      "source_url": "https://cir.nii.ac.jp/crid/1390001205895736448"
+    },
+    {
+      "metric_key": "velocity_profiles",
+      "metric_label": "Representative velocity profiles",
+      "current_metric_display": "Current U/U_in at x/h\u22481.1, x/h\u22483.9, x/h\u22488.1",
+      "reference_status": "reference_unavailable",
+      "reference_display": "reference_unavailable | Watanabe 1992 same ER=1.5, Re=100/333; no vetted profile curves curated.",
+      "comparison_status": "partial_source_only",
+      "comparison_note": "Current profiles are ready, but exact like-for-like overlay curves remain unavailable in current scope.",
+      "source_note": "Same expansion ratio 1.5 and low-Re laminar regime. Reynolds numbers bracket the current Re_h\u2248213, but exact x_r/h and velocity-profile values are not extractable from the accessible source text in current scope.",
+      "source_url": "https://cir.nii.ac.jp/crid/1390001205895736448"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFD Project Supporting Case Gallery</title>
+  <style>
+    :root { --bg:#07111f; --panel:#0f1b30; --card:#13233d; --line:#274568; --text:#e8eefb; --muted:#9cb1d0; --accent:#60a5fa; --good:#22c55e; --warn:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif; background:linear-gradient(160deg,#07111f 0%,#081726 55%,#0d1729 100%); color:var(--text); }
+    .shell { max-width:1600px; margin:0 auto; padding:28px; }
+    h1 { margin:0 0 10px; font-size:42px; }
+    .lead { color:var(--muted); font-size:18px; margin:0 0 24px; max-width:980px; }
+    .section { background:rgba(10,20,39,.92); border:1px solid var(--line); border-radius:24px; padding:22px; margin-bottom:22px; }
+    .section h2 { margin:0 0 14px; font-size:28px; }
+    .primary-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .support-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .primary-card,.support-card { background:rgba(15,27,48,.92); border:1px solid var(--line); border-radius:22px; overflow:hidden; }
+    .primary-card img,.support-card img { width:100%; display:block; background:#0b1220; }
+    .primary-copy,.support-copy { padding:18px; }
+    .tag { display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(96,165,250,.15); color:#93c5fd; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+    .tag.support { background:rgba(245,158,11,.15); color:#fcd34d; }
+    h3 { margin:10px 0 6px; font-size:24px; }
+    .role { margin:0 0 10px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-size:12px; }
+    .support-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    .chips { display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+    .chip { padding:5px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+    .passed,.deliverable { background:rgba(34,197,94,.18); color:#86efac; }
+    .warning { background:rgba(245,158,11,.18); color:#fcd34d; }
+    .failed,.hold { background:rgba(239,68,68,.18); color:#fca5a5; }
+    @media (max-width:1100px) { .primary-grid,.support-grid { grid-template-columns:1fr; } .support-top { flex-direction:column; } .chips { align-items:flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <h1>6-Case Demo Structure</h1>
+    <p class="lead">Two primary cases carry the main stage. Four supporting cases broaden the physical evidence surface without competing for the same narrative depth.</p>
+
+    <section class="section">
+      <h2>Primary Cases</h2>
+      <div class="primary-grid">
+        <article class="primary-card">
+          <img src="demo_assets/generated/internal_flow_feature_panel.png" alt="Backward-Facing Step" />
+          <div class="primary-copy">
+            <span class="tag">Primary Case</span>
+            <h3>Backward-Facing Step</h3>
+            <p class="role">Primary internal-flow case</p>
+            <p>Separation, low-speed pocket, and redevelopment are visible in one MVP internal-flow image.</p>
+          </div>
+        </article>
+        
+        <article class="primary-card">
+          <img src="demo_assets/generated/external_flow_wake_panel.png" alt="Simple Bluff Body" />
+          <div class="primary-copy">
+            <span class="tag">Primary Case</span>
+            <h3>Simple Bluff Body</h3>
+            <p class="role">Primary external-flow case</p>
+            <p>Wake deficit and outer-domain contrast make the external-flow branch legible on stage.</p>
+          </div>
+        </article>
+        </div>
+    </section>
+
+    <section class="section">
+      <h2>Supporting Cases</h2>
+      <div class="support-grid">
+        <article class="support-card">
+          <img src="demo_assets/generated/supporting_case_straight_pipe.png" alt="Straight Pipe" />
+          <div class="support-copy">
+            <div class="support-top">
+              <div>
+                <span class="tag support">Supporting Case</span>
+                <h3>Straight Pipe</h3>
+                <p class="role">Reference internal-flow baseline</p>
+              </div>
+              <div class="chips">
+                <span class="chip passed">Mesh PASS</span>
+                <span class="chip passed">Numerics PASS</span>
+                <span class="chip warning">Physics WARN</span>
+              </div>
+            </div>
+            <p><strong>Question:</strong> What does the most stable internal-flow baseline look like?</p>
+            <p>Shows a steady axial core and wall-driven velocity gradient without geometric disturbance.</p>
+          </div>
+        </article>
+        
+        <article class="support-card">
+          <img src="demo_assets/generated/supporting_case_elbow_duct.png" alt="Elbow Duct" />
+          <div class="support-copy">
+            <div class="support-top">
+              <div>
+                <span class="tag support">Supporting Case</span>
+                <h3>Elbow Duct</h3>
+                <p class="role">Turning-flow supporting case</p>
+              </div>
+              <div class="chips">
+                <span class="chip passed">Mesh PASS</span>
+                <span class="chip passed">Numerics PASS</span>
+                <span class="chip warning">Physics WARN</span>
+              </div>
+            </div>
+            <p><strong>Question:</strong> What changes when the internal flow must turn?</p>
+            <p>Shows curved-duct redistribution and nonuniform speed after a geometric turn.</p>
+          </div>
+        </article>
+        
+        <article class="support-card">
+          <img src="demo_assets/generated/supporting_case_nozzle.png" alt="Nozzle" />
+          <div class="support-copy">
+            <div class="support-top">
+              <div>
+                <span class="tag support">Supporting Case</span>
+                <h3>Nozzle</h3>
+                <p class="role">Acceleration-flow supporting case</p>
+              </div>
+              <div class="chips">
+                <span class="chip passed">Mesh PASS</span>
+                <span class="chip passed">Numerics PASS</span>
+                <span class="chip warning">Physics WARN</span>
+              </div>
+            </div>
+            <p><strong>Question:</strong> How do contraction and acceleration appear in the MVP pipeline?</p>
+            <p>Shows contraction-driven acceleration and downstream higher-speed core formation.</p>
+          </div>
+        </article>
+        
+        <article class="support-card">
+          <img src="demo_assets/generated/supporting_case_simple_airfoil_extrusion.png" alt="Simple Airfoil Extrusion" />
+          <div class="support-copy">
+            <div class="support-top">
+              <div>
+                <span class="tag support">Supporting Case</span>
+                <h3>Simple Airfoil Extrusion</h3>
+                <p class="role">Airfoil-like external-flow support</p>
+              </div>
+              <div class="chips">
+                <span class="chip passed">Mesh PASS</span>
+                <span class="chip passed">Numerics PASS</span>
+                <span class="chip warning">Physics WARN</span>
+              </div>
+            </div>
+            <p><strong>Question:</strong> Why is this a more aviation-adjacent external-flow support case?</p>
+            <p>Shows outer-domain flow around an airfoil-like body, complementing the bluff-body wake case with closer aircraft semantics.</p>
+          </div>
+        </article>
+        </div>
+    </section>
+  </div>
+</body>
+</html>

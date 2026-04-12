@@ -1,0 +1,108 @@
+{
+  "round": 2,
+  "challenges_tested": 10,
+  "challenges_passed": 6,
+  "challenges_failed": 2,
+  "details": [
+    {
+      "challenge": "self_intersecting_surface",
+      "difficulty": "hard",
+      "status": "passed",
+      "processing_time": 5.1975250244140625e-05,
+      "actions_taken": [
+        "no_self_intersection"
+      ],
+      "remaining_issues": []
+    },
+    {
+      "challenge": "non_manifold_edges",
+      "difficulty": "hard",
+      "status": "passed",
+      "processing_time": 0.0002377033233642578,
+      "actions_taken": [
+        "added_10_faces_to_sewer",
+        "sewing_successful"
+      ],
+      "remaining_issues": []
+    },
+    {
+      "challenge": "free_edges_wire",
+      "difficulty": "medium",
+      "status": "passed",
+      "processing_time": 0.00015687942504882812,
+      "actions_taken": [
+        "sewed_with_tolerance_0.001"
+      ],
+      "remaining_issues": []
+    },
+    {
+      "challenge": "degenerate_faces",
+      "difficulty": "medium",
+      "status": "failed",
+      "processing_time": 6.699562072753906e-05,
+      "actions_taken": [
+        "found_33_degenerate_faces",
+        "would_remove_33_faces"
+      ],
+      "remaining_issues": [
+        "33_degenerate_faces"
+      ]
+    },
+    {
+      "challenge": "tiny_features",
+      "difficulty": "expert",
+      "status": "passed",
+      "processing_time": 9.5367431640625e-07,
+      "actions_taken": [
+        "no_tiny_features"
+      ],
+      "remaining_issues": []
+    },
+    {
+      "challenge": "slender_geometry",
+      "difficulty": "hard",
+      "status": "failed",
+      "processing_time": 3.1948089599609375e-05,
+      "actions_taken": [
+        "aspect_ratio_1000.0_exceeds_limit"
+      ],
+      "remaining_issues": [
+        "slender_simplification_needed"
+      ]
+    },
+    {
+      "challenge": "tolerance_mismatch",
+      "difficulty": "medium",
+      "status": "passed",
+      "processing_time": 6.198883056640625e-05,
+      "actions_taken": [
+        "no_tolerances_detected"
+      ],
+      "remaining_issues": []
+    },
+    {
+      "challenge": "multiple_solids",
+      "difficulty": "easy",
+      "status": "passed",
+      "processing_time": 9.5367431640625e-07,
+      "actions_taken": [
+        "handled_3_solids"
+      ],
+      "remaining_issues": []
+    },
+    {
+      "challenge": "corrupted_header",
+      "status": "skip",
+      "reason": "generation_failed"
+    },
+    {
+      "challenge": "incomplete_data",
+      "status": "skip",
+      "reason": "generation_failed"
+    }
+  ],
+  "start_time": 1774402768.334332,
+  "end_time": 1774402768.494453,
+  "duration": 0.16012096405029297,
+  "success_rate": 60.0
+}

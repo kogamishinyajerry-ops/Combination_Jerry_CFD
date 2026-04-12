@@ -1,6 +1,7 @@
-﻿"""Case Planner Configuration."""
-
 from __future__ import annotations
+
+"""Case Planner Configuration."""
+
 
 from pathlib import Path
 from typing import Any
@@ -41,16 +42,40 @@ class TemplateConfig(BaseModel):
 
 
 class UserInputOverrides(BaseModel):
-    case_type: CaseType | None = None
-    solver: SolverType | None = None
-    turbulence_model: TurbulenceModel | None = None
-    physical_properties: PhysicalProperties | None = None
-    inlet_velocity: float | None = None
-    outlet_pressure: float | None = None
-    end_time: float | None = None
-    write_interval: float | None = None
-    max_iterations: int | None = None
-    notes: str | None = None
+    # General overrides
+    case_type_hint: Optional[CaseType] = Field(
+        default=None,
+        description="Explicitly force a case type (e.g. simpleFoam), overriding autodetect.",
+    )
+    velocity_override: Optional[Tuple[float, float, float]] = Field(
+        default=None,
+        description="Override main stream velocity vector for initialization (e.g. inlet velocity).",
+    )
+    solver: Optional[SolverType] = None
+    turbulence_model: Optional[TurbulenceModel] = None
+    physical_properties: Optional[PhysicalProperties] = None
+    boundary_conditions: Optional[Dict[str, BoundaryCondition]] = None
+
+    # Meshing overrides
+    mesh_base_size: Optional[float] = Field(
+        default=None,
+        description="Base mesh size for the domain.",
+    )
+    wall_refinement_level: Optional[int] = Field(
+        default=None,
+        description="Levels of refinement near walls.",
+    )
+    feature_refinement_level: Optional[int] = Field(
+        default=None,
+        description="Levels of refinement near sharp edges/features.",
+    )
+    inlet_velocity: Optional[float] = None
+    lid_velocity: Optional[float] = None
+    outlet_pressure: Optional[float] = None
+    end_time: Optional[float] = None
+    write_interval: Optional[float] = None
+    max_iterations: Optional[int] = None
+    notes: Optional[str] = None
 
 
 def create_default_physical_properties(fluid_type: str = "air") -> PhysicalProperties:

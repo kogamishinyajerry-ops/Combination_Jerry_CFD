@@ -71,12 +71,12 @@ kEpsilon:
       nut:
         type: "symmetry"
 
-# Turbulence model: kOmegaSST (reserved in v1)
+# Turbulence model: kOmegaSST (fully supported in v2)
 kOmegaSST:
   model_name: "kOmegaSST"
   openfoam_class: "RASModel"
-  description: "Menter's k-omega SST turbulence model"
-  v1_status: "reserved"
+  description: "Menter's k-omega SST turbulence model - better near-wall treatment"
+  v2_status: "supported"
 
   # Required field files
   fields:
@@ -98,18 +98,59 @@ kOmegaSST:
       default_internal_value: 0.0
       wall_function: "nutkWallFunction"
 
-  v1_notes:
-    - "kOmegaSST is reserved in v1"
-    - "Requires omega field instead of epsilon"
-    - "Wall treatment differs from kEpsilon"
-    - "TODO: Implement proper boundary condition mapping for kOmegaSST"
+  # Boundary condition defaults for kOmegaSST
+  boundary_defaults:
+    inlet:
+      k:
+        type: "fixedValue"
+        value: 0.1
+      omega:
+        type: "fixedValue"
+        value: 1.0
+      nut:
+        type: "calculated"
+        value: 0.0
 
-# Turbulence model: laminar (reserved in v1)
+    outlet:
+      k:
+        type: "zeroGradient"
+      omega:
+        type: "zeroGradient"
+      nut:
+        type: "calculated"
+        value: 0.0
+
+    wall:
+      k:
+        type: "kqRWallFunction"
+        value: 0.0
+      omega:
+        type: "omegaWallFunction"
+        value: 0.1
+      nut:
+        type: "nutkWallFunction"
+        value: 0.0
+
+    symmetry:
+      k:
+        type: "symmetry"
+      omega:
+        type: "symmetry"
+      nut:
+        type: "symmetry"
+
+  v2_notes:
+    - "kOmegaSST is fully supported in v2"
+    - "Uses omega instead of epsilon for better near-wall modeling"
+    - "Blends k-omega (near-wall) and k-epsilon (free-stream)"
+    - "Recommended for external aerodynamic flows"
+
+# Turbulence model: laminar (fully supported in v2)
 laminar:
   model_name: "laminar"
   openfoam_class: "laminar"
   description: "Laminar flow (no turbulence model)"
-  v1_status: "reserved"
+  v2_status: "supported"
 
   fields:
     - name: "nut"
@@ -117,34 +158,137 @@ laminar:
       dimensions: [0, 2, -1, 0, 0, 0, 0]
       default_internal_value: 0.0
 
-  v1_notes:
-    - "Laminar flow is reserved in v1"
+  v2_notes:
+    - "Laminar flow is fully supported in v2"
     - "No k, epsilon, or omega fields needed"
     - "Only nut field required (set to 0)"
 
-# Turbulence model: SpalartAllmaras (reserved in v1)
+# Turbulence model: SpalartAllmaras (fully supported in v2)
 SpalartAllmaras:
   model_name: "SpalartAllmaras"
   openfoam_class: "RASModel"
   description: "Spalart-Allmaras one-equation turbulence model"
-  v1_status: "reserved"
+  v2_status: "supported"
 
   fields:
     - name: "nuTilda"
       class: "volScalarField"
       dimensions: [0, 2, -1, 0, 0, 0, 0]
       default_internal_value: 0.0
+      wall_function: "nutUSpalartAllmarasWallFunction"
 
     - name: "nut"
       class: "volScalarField"
       dimensions: [0, 2, -1, 0, 0, 0, 0]
       default_internal_value: 0.0
 
-  v1_notes:
-    - "SpalartAllmaras is reserved in v1"
+  # Boundary condition defaults for SpalartAllmaras
+  boundary_defaults:
+    inlet:
+      nuTilda:
+        type: "fixedValue"
+        value: 0.0
+      nut:
+        type: "calculated"
+        value: 0.0
+
+    outlet:
+      nuTilda:
+        type: "zeroGradient"
+      nut:
+        type: "calculated"
+        value: 0.0
+
+    wall:
+      nuTilda:
+        type: "nutUSpalartAllmarasWallFunction"
+        value: 0.0
+      nut:
+        type: "nutUSpalartAllmarasWallFunction"
+        value: 0.0
+
+    symmetry:
+      nuTilda:
+        type: "symmetry"
+      nut:
+        type: "symmetry"
+
+  v2_notes:
+    - "SpalartAllmaras is fully supported in v2"
     - "Single-equation model, requires nuTilda field"
-    - "Commonly used for aerodynamics"
-    - "TODO: Implement nuTilda boundary conditions"
+    - "Commonly used for aerodynamics and external flows"
+    - "Good for flows with mild separation"
+
+# LES models (Large Eddy Simulation) - fully supported in v2
+Smagorinsky:
+  model_name: "Smagorinsky"
+  openfoam_class: "LESModel"
+  description: "Smagorinsky sub-grid scale model"
+  v2_status: "supported"
+
+  fields:
+    - name: "nuSgs"
+      class: "volScalarField"
+      dimensions: [0, 2, -1, 0, 0, 0, 0]
+      default_internal_value: 0.0
+
+    - name: "nut"
+      class: "volScalarField"
+      dimensions: [0, 2, -1, 0, 0, 0, 0]
+      default_internal_value: 0.0
+
+  coefficients:
+    ce: 1.05
+    ck: 0.07
+
+  v2_notes:
+    - "Smagorinsky is a basic LES SGS model"
+    - "Requires coefficient file in constant/ directory"
+    - "Best for equilibrium flows"
+
+kEqn:
+  model_name: "kEqn"
+  openfoam_class: "LESModel"
+  description: "One-equation SGS model"
+  v2_status: "supported"
+
+  fields:
+    - name: "nuSgs"
+      class: "volScalarField"
+      dimensions: [0, 2, -1, 0, 0, 0, 0]
+      default_internal_value: 0.0
+
+    - name: "nut"
+      class: "volScalarField"
+      dimensions: [0, 2, -1, 0, 0, 0, 0]
+      default_internal_value: 0.0
+
+  v2_notes:
+    - "kEqn solves transport equation for k SGS"
+    - "More accurate than Smagorinsky for non-equilibrium flows"
+    - "Requires k field (turbulent kinetic energy)"
+
+dynamicKEqn:
+  model_name: "dynamicKEqn"
+  openfoam_class: "LESModel"
+  description: "Dynamic kinetic energy SGS model"
+  v2_status: "supported"
+
+  fields:
+    - name: "nuSgs"
+      class: "volScalarField"
+      dimensions: [0, 2, -1, 0, 0, 0, 0]
+      default_internal_value: 0.0
+
+    - name: "nut"
+      class: "volScalarField"
+      dimensions: [0, 2, -1, 0, 0, 0, 0]
+      default_internal_value: 0.0
+
+  v2_notes:
+    - "dynamicKEqn dynamically computes model coefficients"
+    - "Most accurate of the basic LES models"
+    - "Suitable for flows with varying turbulence"
 
 # Common constants
 constants:

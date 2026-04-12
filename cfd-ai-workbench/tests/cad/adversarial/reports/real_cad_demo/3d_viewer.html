@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAD 模型 3D 查看器</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        #container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+        }
+        .viewer {
+            flex: 1;
+            position: relative;
+        }
+        .sidebar {
+            width: 320px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        .panel {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .panel-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-label { color: #aaa; }
+        .stat-value { font-weight: bold; }
+        .stat-value.bad { color: #e74c3c; }
+        .stat-value.good { color: #2ecc71; }
+        .btn {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            width: 100%;
+            margin: 5px 0;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.02);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+        }
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .view-toggle button {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .view-toggle button.active {
+            background: #667eea;
+            border-color: #667eea;
+        }
+        .info-box {
+            background: rgba(46, 204, 113, 0.2);
+            border-left: 3px solid #2ecc71;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .warning-box {
+            background: rgba(241, 196, 15, 0.2);
+            border-left: 3px solid #f1c40f;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .error-box {
+            background: rgba(231, 76, 60, 0.2);
+            border-left: 3px solid #e74c3c;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 15px 25px;
+            border-radius: 50px;
+        }
+        .control-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .control-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* 加载状态样式 */
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .loading-text {
+            color: white;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        .progress-bar {
+            width: 200px;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+
+        /* 模型统计卡片 */
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 8px 0;
+            text-align: center;
+        }
+        .stat-card-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-card-label {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 4px;
+        }
+
+        /* 模型尺寸可视化 */
+        .dimension-bar {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 12px;
+        }
+        .dimension-label {
+            width: 30px;
+            color: #aaa;
+        }
+        .dimension-track {
+            flex: 1;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            margin: 0 10px;
+            overflow: hidden;
+        }
+        .dimension-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+        .dimension-value {
+            width: 50px;
+            text-align: right;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div class="viewer" id="viewer">
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="loading-spinner"></div>
+                <div class="loading-text" id="loadingText">正在加载模型...</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+            <!-- Three.js canvas 将在这里 -->
+        </div>
+        <div class="sidebar">
+            <h1>CAD 模型查看器</h1>
+            <p class="subtitle">实时 3D 可视化</p>
+
+            <div class="view-toggle">
+                <button id="btn-before" class="active" onclick="loadModel('before')">修复前</button>
+                <button id="btn-after" onclick="loadModel('after')">修复后</button>
+            </div>
+
+            <div class="panel" id="info-panel">
+                <div class="panel-title">模型信息</div>
+                <div id="model-info-content">
+                    <div class="stat-card">
+                        <div class="stat-card-value" id="stat-triangles">-</div>
+                        <div class="stat-card-label">三角形面</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-value" id="stat-vertices">-</div>
+                        <div class="stat-card-label">顶点数</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" id="size-panel">
+                <div class="panel-title">模型尺寸 (mm)</div>
+                <div class="dimension-bar">
+                    <span class="dimension-label">X</span>
+                    <div class="dimension-track"><div class="dimension-fill" id="dim-x" style="width: 0%"></div></div>
+                    <span class="dimension-value" id="val-x">-</span>
+                </div>
+                <div class="dimension-bar">
+                    <span class="dimension-label">Y</span>
+                    <div class="dimension-track"><div class="dimension-fill" id="dim-y" style="width: 0%"></div></div>
+                    <span class="dimension-value" id="val-y">-</span>
+                </div>
+                <div class="dimension-bar">
+                    <span class="dimension-label">Z</span>
+                    <div class="dimension-track"><div class="dimension-fill" id="dim-z" style="width: 0%"></div></div>
+                    <span class="dimension-value" id="val-z">-</span>
+                </div>
+            </div>
+
+            <div class="panel" id="quality-panel">
+                <div class="panel-title">质量评估</div>
+                <div id="quality-content">
+                    <!-- 动态内容 -->
+                </div>
+            </div>
+
+            <button class="btn" onclick="toggleWireframe()">线框模式</button>
+            <button class="btn btn-secondary" onclick="toggleAutoRotate()">自动旋转</button>
+            <button class="btn btn-secondary" onclick="resetCamera()">重置视图</button>
+
+            <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid #333;">
+                <p style="color: #666; font-size: 12px;">
+                    滚轮: 缩放 | 左键: 旋转 | 右键: 平移
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+
+    <script>
+        let scene, camera, renderer, controls, currentMesh;
+        let wireframeMode = false;
+        let autoRotate = false;
+        let currentModel = 'before';
+
+        const models = {
+            before: {
+                name: "修复前模型",
+                stlFile: 'models/before_defect.stl',
+                color: 0xe74c3c,
+                issues: ["自相交", "拓扑错误", "无法网格化"],
+                quality: 40,
+                grade: "D"
+            },
+            after: {
+                name: "修复后模型",
+                stlFile: 'models/after_fixed.stl',
+                color: 0x2ecc71,
+                issues: [],
+                quality: 89,
+                grade: "B"
+            }
+        };
+
+        // 显示/隐藏加载状态
+        function showLoading(show, text = "正在加载模型...") {
+            const overlay = document.getElementById('loadingOverlay');
+            const loadingText = document.getElementById('loadingText');
+            loadingText.textContent = text;
+            overlay.style.display = show ? 'flex' : 'none';
+        }
+
+        // 更新进度条
+        function updateProgress(progress) {
+            const fill = document.getElementById('progressFill');
+            fill.style.width = progress + '%';
+        }
+
+        function init() {
+            const viewer = document.getElementById('viewer');
+
+            // 场景
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a2e);
+
+            // 相机
+            camera = new THREE.PerspectiveCamera(60, viewer.clientWidth / viewer.clientHeight, 0.1, 1000);
+            camera.position.set(15, 12, 15);
+
+            // 渲染器
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(viewer.clientWidth, viewer.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            viewer.appendChild(renderer.domElement);
+
+            // 控制器
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.autoRotate = false;
+
+            // 灯光
+            const ambientLight = new THREE.AmbientLight(0x404040, 2);
+            scene.add(ambientLight);
+
+            const mainLight = new THREE.DirectionalLight(0xffffff, 1.5);
+            mainLight.position.set(10, 20, 10);
+            scene.add(mainLight);
+
+            const fillLight = new THREE.DirectionalLight(0x667eea, 0.5);
+            fillLight.position.set(-10, 0, -10);
+            scene.add(fillLight);
+
+            const rimLight = new THREE.DirectionalLight(0xffffff, 0.5);
+            rimLight.position.set(0, -10, 0);
+            scene.add(rimLight);
+
+            // 网格辅助
+            const grid = new THREE.GridHelper(30, 30, 0x444444, 0x333333);
+            scene.add(grid);
+
+            // 坐标轴
+            const axesHelper = new THREE.AxesHelper(5);
+            scene.add(axesHelper);
+
+            // 窗口大小
+            window.addEventListener('resize', onWindowResize);
+
+            // 动画
+            animate();
+
+            // 加载默认模型
+            loadModel('before');
+        }
+
+        function loadSTL(url, color, onSuccess, onError) {
+            const loader = new THREE.STLLoader();
+
+            // 使用 XMLHttpRequest 获取进度
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.responseType = 'arraybuffer';
+
+            xhr.onprogress = function(event) {
+                if (event.lengthComputable) {
+                    const progress = (event.loaded / event.total) * 100;
+                    updateProgress(progress);
+                }
+            };
+
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    try {
+                        const data = xhr.response;
+                        const geometry = loader.parse(data);
+
+                        // 计算法线
+                        geometry.computeVertexNormals();
+
+                        const material = new THREE.MeshPhongMaterial({
+                            color: color,
+                            wireframe: wireframeMode,
+                            flatShading: false,
+                            shininess: 80,
+                            specular: 0x444444,
+                            side: THREE.DoubleSide
+                        });
+
+                        if (currentMesh) {
+                            scene.remove(currentMesh);
+                            currentMesh.geometry.dispose();
+                            currentMesh.material.dispose();
+                        }
+
+                        currentMesh = new THREE.Mesh(geometry, material);
+                        scene.add(currentMesh);
+
+                        // 获取模型边界信息
+                        const box = new THREE.Box3().setFromObject(currentMesh);
+                        const center = box.getCenter(new THREE.Vector3());
+                        const size = box.getSize(new THREE.Vector3());
+                        const maxDim = Math.max(size.x, size.y, size.z);
+
+                        // 居中模型
+                        currentMesh.position.x = -center.x;
+                        currentMesh.position.y = -box.min.y; // 放置在网格上
+                        currentMesh.position.z = -center.z;
+
+                        // 更新相机位置
+                        controls.target.set(0, size.y / 2, 0);
+                        camera.position.set(
+                            maxDim * 2,
+                            maxDim * 1.5,
+                            maxDim * 2
+                        );
+                        camera.updateProjectionMatrix();
+                        controls.update();
+
+                        // 计算模型信息
+                        const modelInfo = {
+                            triangles: geometry.index ? geometry.index.count / 3 : geometry.attributes.position.count / 3,
+                            vertices: geometry.attributes.position.count,
+                            size: size,
+                            volume: calculateVolume(geometry)
+                        };
+
+                        onSuccess(modelInfo);
+                    } catch (error) {
+                        console.error('STL解析错误:', error);
+                        onError('模型解析失败: ' + error.message);
+                    }
+                } else {
+                    onError('加载失败: HTTP ' + xhr.status);
+                }
+            };
+
+            xhr.onerror = function() {
+                onError('网络错误: 无法加载文件');
+            };
+
+            xhr.send();
+        }
+
+        // 计算模型体积
+        function calculateVolume(geometry) {
+            let volume = 0;
+            const positions = geometry.attributes.position;
+            const faces = positions.count / 3;
+
+            for (let i = 0; i < faces; i++) {
+                const ax = positions.getX(i * 3);
+                const ay = positions.getY(i * 3);
+                const az = positions.getZ(i * 3);
+                const bx = positions.getX(i * 3 + 1);
+                const by = positions.getY(i * 3 + 1);
+                const bz = positions.getZ(i * 3 + 1);
+                const cx = positions.getX(i * 3 + 2);
+                const cy = positions.getY(i * 3 + 2);
+                const cz = positions.getZ(i * 3 + 2);
+
+                volume += (
+                    ax * (by * cz - bz * cy) +
+                    bx * (bz * cy - by * cz) +
+                    cx * (by * az - bz * ay)
+                ) / 6;
+            }
+
+            return Math.abs(volume);
+        }
+
+        function loadModel(type) {
+            currentModel = type;
+
+            // 更新按钮状态
+            document.getElementById('btn-before').classList.toggle('active', type === 'before');
+            document.getElementById('btn-after').classList.toggle('active', type === 'after');
+
+            const model = models[type];
+
+            // 显示加载状态
+            showLoading(true, '正在加载 ' + model.name + '...');
+            updateProgress(0);
+
+            // 禁用按钮
+            document.getElementById('btn-before').disabled = true;
+            document.getElementById('btn-after').disabled = true;
+
+            loadSTL(
+                model.stlFile,
+                model.color,
+                function(modelInfo) {
+                    // 加载成功
+                    showLoading(false);
+                    updateProgress(100);
+
+                    // 更新模型信息面板
+                    updateModelInfo(modelInfo, model);
+
+                    // 更新质量面板
+                    updateQualityPanel(model);
+
+                    // 启用按钮
+                    document.getElementById('btn-before').disabled = false;
+                    document.getElementById('btn-after').disabled = false;
+                },
+                function(error) {
+                    // 加载失败
+                    showLoading(false);
+
+                    // 显示错误信息
+                    const infoContent = document.getElementById('model-info-content');
+                    infoContent.innerHTML = `<div class="error-box">加载失败: ${error}<br>文件路径: ${model.stlFile}</div>`;
+
+                    const qualityContent = document.getElementById('quality-content');
+                    qualityContent.innerHTML = `<div class="error-box">请确保文件存在并且可以访问</div>`;
+
+                    console.error('模型加载错误:', error);
+
+                    // 启用按钮
+                    document.getElementById('btn-before').disabled = false;
+                    document.getElementById('btn-after').disabled = false;
+                }
+            );
+        }
+
+        function updateModelInfo(modelInfo, model) {
+            const infoContent = document.getElementById('model-info-content');
+
+            // 更新三角形和顶点数
+            document.getElementById('stat-triangles').textContent = modelInfo.triangles.toLocaleString();
+            document.getElementById('stat-vertices').textContent = modelInfo.vertices.toLocaleString();
+
+            // 更新尺寸显示
+            const maxSize = Math.max(modelInfo.size.x, modelInfo.size.y, modelInfo.size.z);
+
+            document.getElementById('val-x').textContent = modelInfo.size.x.toFixed(2);
+            document.getElementById('dim-x').style.width = (modelInfo.size.x / maxSize * 100) + '%';
+
+            document.getElementById('val-y').textContent = modelInfo.size.y.toFixed(2);
+            document.getElementById('dim-y').style.width = (modelInfo.size.y / maxSize * 100) + '%';
+
+            document.getElementById('val-z').textContent = modelInfo.size.z.toFixed(2);
+            document.getElementById('dim-z').style.width = (modelInfo.size.z / maxSize * 100) + '%';
+
+            // 添加模型名称
+            infoContent.innerHTML = `
+                <div class="stat-row">
+                    <span class="stat-label">名称</span>
+                    <span class="stat-value" style="color: #${model.color.toString(16).padStart(6, '0')}">${model.name}</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-value">${modelInfo.triangles.toLocaleString()}</div>
+                    <div class="stat-card-label">三角形面</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-value">${modelInfo.vertices.toLocaleString()}</div>
+                    <div class="stat-card-label">顶点数</div>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">体积</span>
+                    <span class="stat-value">${modelInfo.volume.toFixed(2)} mm³</span>
+                </div>
+            `;
+        }
+
+        function updateQualityPanel(model) {
+            const qualityContent = document.getElementById('quality-content');
+
+            // 质量评估
+            let qualityHTML = `
+                <div class="stat-row">
+                    <span class="stat-label">质量得分</span>
+                    <span class="stat-value ${model.quality >= 70 ? 'good' : 'bad'}">${model.quality}/100</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">质量等级</span>
+                    <span class="stat-value ${model.grade === 'A' || model.grade === 'B' ? 'good' : 'bad'}">${model.grade}</span>
+                </div>
+            `;
+
+            // 质量进度条
+            const qualityColor = model.quality >= 70 ? '#2ecc71' : model.quality >= 50 ? '#f1c40f' : '#e74c3c';
+            qualityHTML += `
+                <div style="margin: 15px 0;">
+                    <div class="progress-bar" style="width: 100%; height: 10px; background: rgba(255,255,255,0.1);">
+                        <div class="progress-fill" style="width: ${model.quality}%; background: ${qualityColor};"></div>
+                    </div>
+                </div>
+            `;
+
+            // 问题列表
+            if (model.issues.length > 0) {
+                qualityHTML += `<div style="margin-top: 15px;">`;
+                for (const issue of model.issues) {
+                    qualityHTML += `<div class="error-box">✗ ${issue}</div>`;
+                }
+                qualityHTML += `</div>`;
+            } else {
+                qualityHTML += `<div class="info-box" style="margin-top: 15px;">✓ 无已知问题</div>`;
+            }
+
+            qualityContent.innerHTML = qualityHTML;
+        }
+
+        function onWindowResize() {
+            const viewer = document.getElementById('viewer');
+            camera.aspect = viewer.clientWidth / viewer.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(viewer.clientWidth, viewer.clientHeight);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (autoRotate && currentMesh) {
+                currentMesh.rotation.y += 0.005;
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        function toggleWireframe() {
+            wireframeMode = !wireframeMode;
+            if (currentMesh) {
+                currentMesh.material.wireframe = wireframeMode;
+            }
+        }
+
+        function toggleAutoRotate() {
+            autoRotate = !autoRotate;
+            controls.autoRotate = autoRotate;
+        }
+
+        function resetCamera() {
+            if (currentMesh) {
+                const box = new THREE.Box3().setFromObject(currentMesh);
+                const size = box.getSize(new THREE.Vector3());
+                const maxDim = Math.max(size.x, size.y, size.z);
+
+                controls.target.set(0, size.y / 2, 0);
+                camera.position.set(
+                    maxDim * 2,
+                    maxDim * 1.5,
+                    maxDim * 2
+                );
+                currentMesh.rotation.y = 0;
+                controls.update();
+            }
+        }
+
+        // 初始化
+        init();
+    </script>
+</body>
+</html>

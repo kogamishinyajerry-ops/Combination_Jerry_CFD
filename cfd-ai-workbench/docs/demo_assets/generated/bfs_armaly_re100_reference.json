@@ -1,0 +1,72 @@
+{
+  "reference_id": "armaly_1983_re100",
+  "fixture_name": "backward_facing_step_benchmark",
+  "case_role": "benchmark_case",
+  "citation": "B. F. Armaly, F. Durst, J. C. F. Pereira, B. Schonung (1983), Experimental and theoretical investigation of backward-facing step flow, Journal of Fluid Mechanics 127, 473-496.",
+  "reference_url": "https://courses.washington.edu/me431/handouts/armaly-jfm-83.pdf",
+  "reference_scope": {
+    "regime": "laminar",
+    "target_re_h": 100.0,
+    "expansion_ratio": 1.9423076923076923,
+    "step_height_symbol_note": "The paper uses S for step height; this comparison maps S directly to the current case h.",
+    "comparison_role": "paper_aligned_numeric_reference_layer"
+  },
+  "reference_entries": {
+    "x_r_over_h": {
+      "status": "real_digitized_primary_source",
+      "metric_label": "Primary reattachment length x_r/h",
+      "value": 3.006,
+      "estimated_uncertainty": 0.1,
+      "figure": "Figure 14",
+      "printed_page": 490,
+      "extraction_method": "Measured-series point digitized from the Armaly 1983 primary paper after rendering the PDF page at 200 dpi and calibrating the plot axes to Re x 10^-2 (horizontal) and x3/S (vertical).",
+      "digitization_details": {
+        "render_resolution_dpi": 200,
+        "digitized_point_pixel": {
+          "x": 153.0,
+          "y": 505.0
+        },
+        "calibration_axes": {
+          "re_times_1e_minus_2": [
+            0.0,
+            9.0
+          ],
+          "x3_over_s": [
+            0.0,
+            14.0
+          ]
+        },
+        "note": "Digitized measured point at Re=100. Conservative uncertainty keeps this as a benchmark reference, not a sign-off metric."
+      }
+    },
+    "velocity_profile_stations": {
+      "status": "real_primary_source_station_list",
+      "figure": "Figure 15",
+      "printed_page": 491,
+      "station_symbol_note": "The paper labels stations as x/S. In this benchmark case S maps directly to h.",
+      "stations_x_over_h": [
+        0.0,
+        2.55,
+        3.06,
+        3.57,
+        4.18,
+        4.8,
+        5.41,
+        6.12,
+        7.76,
+        12.04,
+        16.33,
+        20.92,
+        30.31,
+        44.9
+      ],
+      "curve_digitization_status": "digitization_pending",
+      "extraction_method": "Station labels read directly from Figure 15 in the Armaly 1983 primary paper and visually verified against the rendered page."
+    }
+  },
+  "source_notes": [
+    "This reference layer only curates what is directly traceable in Armaly 1983 for Re=100.",
+    "Numeric overlay curves for Figure 15 are intentionally left pending until they are digitized and quality-checked."
+  ],
+  "closure_status": "partial_numeric_closure"
+}

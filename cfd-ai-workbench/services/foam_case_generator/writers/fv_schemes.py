@@ -141,26 +141,24 @@ class FvSchemesWriter(BaseWriter):
 
     def _format_div_schemes(self, numerical_settings: Dict[str, Any]) -> str:
         """Format divSchemes section"""
-        div_scheme = numerical_settings.get(
-            "div_schemes_profile",
-            self.DEFAULT_SCHEMES["div"]
-        )
-
-        # Get turbulence model to determine which div schemes to include
-        # For v1, we always use basic schemes
-        lines = [
-            "divSchemes",
-            "{",
-            f"    div(phi,U)  {div_scheme};",
-        ]
-
-        # Add turbulence divergence schemes
-        lines.append(f"    div(phi,k)  {div_scheme};")
-        lines.append(f"    div(phi,epsilon)  {div_scheme};")
-
-        lines.append("}")
-
-        return "\n".join(lines)
+        profile = str(numerical_settings.get("div_schemes_profile", "")).strip().lower()
+        if profile == "upwind":
+            return """divSchemes
+{
+    default     none;
+    div(phi,U)  bounded Gauss upwind;
+    div(phi,k)  bounded Gauss upwind;
+    div(phi,epsilon)  bounded Gauss upwind;
+    div((nuEff*dev2(T(grad(U))))) Gauss linear;
+}"""
+        return """divSchemes
+{
+    default     none;
+    div(phi,U)  bounded Gauss linearUpwind grad(U);
+    div(phi,k)  bounded Gauss limitedLinear 1;
+    div(phi,epsilon)  bounded Gauss limitedLinear 1;
+    div((nuEff*dev2(T(grad(U))))) Gauss linear;
+}"""
 
     def _format_laplacian_schemes(self, numerical_settings: Dict[str, Any]) -> str:
         """Format laplacianSchemes section"""
@@ -171,7 +169,9 @@ class FvSchemesWriter(BaseWriter):
 
         return f"""laplacianSchemes
 {{
+    default         {laplacian_scheme};
     laplacian(nu,U) {laplacian_scheme};
+    laplacian(nuEff,U) {laplacian_scheme};
     laplacian((1|A(U)),p) {laplacian_scheme};
     laplacian(DkEff,k) {laplacian_scheme};
     laplacian(DepsilonEff,epsilon) {laplacian_scheme};

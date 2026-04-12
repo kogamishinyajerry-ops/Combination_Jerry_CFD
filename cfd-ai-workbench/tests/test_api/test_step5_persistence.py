@@ -32,6 +32,7 @@ def test_case_plan_roundtrip(tmp_path, monkeypatch):
     )
     paths = {
         "case_plan": tmp_path / "case_plan.json",
+        "case_manifest": tmp_path / "case_manifest.json",
         "boundary_mapping_report": tmp_path / "boundary_mapping_report.json",
         "solver_readiness": tmp_path / "solver_readiness.json",
         "case_generation_report": tmp_path / "case_generation_report.json",
@@ -59,6 +60,7 @@ def test_case_generation_report_roundtrip(tmp_path, monkeypatch):
     )
     paths = {
         "case_plan": tmp_path / "case_plan.json",
+        "case_manifest": tmp_path / "case_manifest.json",
         "boundary_mapping_report": tmp_path / "boundary_mapping_report.json",
         "solver_readiness": tmp_path / "solver_readiness.json",
         "case_generation_report": tmp_path / "case_generation_report.json",

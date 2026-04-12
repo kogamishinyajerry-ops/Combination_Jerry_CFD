@@ -1,0 +1,27 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+actuationDisk1
+{
+    type            actuationDiskSource;
+    active          true;
+    selectionMode   cellSet;
+    cellSet         fanCells; // Needs topoSet to define
+
+    actuationDiskSourceCoeffs
+    {
+        fieldNames      (U);
+        diskDir         (0 -1 0);
+        Cp              0.5;
+        Ct              0.5;
+        diskArea        0.1256; // Pi * r^2 = 3.14 * 0.2^2 (D=400mm)
+        upwardDistance  0.1; // ignore, used for monitoring
+    }
+}

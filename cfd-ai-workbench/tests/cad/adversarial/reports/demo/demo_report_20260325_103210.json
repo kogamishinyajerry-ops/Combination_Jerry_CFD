@@ -1,0 +1,167 @@
+{
+  "title": "CAD 处理演示报告",
+  "date": "2026-03-25 10:32:10",
+  "challenge_name": "self_intersecting_surface",
+  "challenge_difficulty": "hard",
+  "total_duration_ms": 1641.91,
+  "total_duration_s": 1.64,
+  "final_success": true,
+  "total_steps": 8,
+  "successful_steps": 6,
+  "steps": [
+    {
+      "stage": "初始化",
+      "step_number": 1,
+      "title": "模块加载",
+      "description": "成功加载所有 CAD 处理模块",
+      "timestamp": "10:32:09.142",
+      "duration_ms": 0.06,
+      "status": "success",
+      "details": {
+        "modules": [
+          "test_cases",
+          "defenses",
+          "diagnostics",
+          "quality"
+        ]
+      },
+      "metrics": {}
+    },
+    {
+      "stage": "挑战生成",
+      "step_number": 2,
+      "title": "挑战选择",
+      "description": "选择挑战: self_intersecting_surface",
+      "timestamp": "10:32:09.142",
+      "duration_ms": 0.13,
+      "status": "success",
+      "details": {
+        "挑战名称": "self_intersecting_surface",
+        "难度级别": "hard",
+        "类别": "geometry_defect",
+        "预期问题": [
+          "self_intersection",
+          "non_manifold"
+        ]
+      },
+      "metrics": {}
+    },
+    {
+      "stage": "挑战生成",
+      "step_number": 3,
+      "title": "几何生成",
+      "description": "成功生成 self_intersecting_surface 几何",
+      "timestamp": "10:32:10.784",
+      "duration_ms": 1641.73,
+      "status": "success",
+      "details": {
+        "生成方法": "CadQuery 几何构建",
+        "包含元素": "单个形状"
+      },
+      "metrics": {
+        "生成时间_ms": 1641.56,
+        "几何复杂度": 50
+      }
+    },
+    {
+      "stage": "诊断分析",
+      "step_number": 4,
+      "title": "诊断分析",
+      "description": "检测到 3 个问题",
+      "timestamp": "10:32:10.784",
+      "duration_ms": 1641.77,
+      "status": "warning",
+      "details": {
+        "拓扑问题": true,
+        "几何问题": true,
+        "检测到的问题": [
+          "self_intersection_detected"
+        ]
+      },
+      "metrics": {
+        "诊断耗时_ms": 0.01,
+        "诊断深度": "COMPREHENSIVE"
+      }
+    },
+    {
+      "stage": "质量评估",
+      "step_number": 5,
+      "title": "质量评估",
+      "description": "初始质量等级: D (得分: 40.0)",
+      "timestamp": "10:32:10.784",
+      "duration_ms": 1641.79,
+      "status": "warning",
+      "details": {
+        "拓扑完整性": 45.0,
+        "几何连续性": 50.0,
+        "网格就绪性": 30.0
+      },
+      "metrics": {
+        "综合得分": 40.0,
+        "质量等级": "D",
+        "评估耗时_ms": 0.0
+      }
+    },
+    {
+      "stage": "防御应用",
+      "step_number": 6,
+      "title": "防御应用",
+      "description": "应用防御策略: no_self_intersection",
+      "timestamp": "10:32:10.784",
+      "duration_ms": 1641.86,
+      "status": "success",
+      "details": {
+        "执行动作": [
+          "no_self_intersection"
+        ],
+        "剩余问题": []
+      },
+      "metrics": {
+        "处理耗时_ms": 0.03,
+        "总耗时_ms": 0.05,
+        "防御成功": true
+      }
+    },
+    {
+      "stage": "结果验证",
+      "step_number": 7,
+      "title": "结果验证",
+      "description": "最终质量等级: B (提升 +49.0 分)",
+      "timestamp": "10:32:10.784",
+      "duration_ms": 1641.88,
+      "status": "success",
+      "details": {
+        "拓扑完整性": 95.0,
+        "几何连续性": 90.0,
+        "网格就绪性": 85.0
+      },
+      "metrics": {
+        "最终得分": 89.0,
+        "质量等级": "B",
+        "得分提升": 49.0,
+        "提升比例": "122.5%",
+        "验证耗时_ms": 0.0
+      }
+    },
+    {
+      "stage": "完成",
+      "step_number": 8,
+      "title": "处理完成",
+      "description": "处理流程已完成。\n• 总步骤数: 7\n• 成功步骤: 5\n• 警告步骤: 2\n• 失败步骤: 0\n• 总耗时: 1.64 秒\n• 最终状态: 成功",
+      "timestamp": "10:32:10.784",
+      "duration_ms": 1641.9,
+      "status": "success",
+      "details": {
+        "总步骤": 7,
+        "成功": 5,
+        "警告": 2,
+        "失败": 0
+      },
+      "metrics": {
+        "总耗时_ms": 1641.89,
+        "平均每步_ms": 234.56
+      }
+    }
+  ],
+  "summary": "处理流程已完成。\n• 总步骤数: 7\n• 成功步骤: 5\n• 警告步骤: 2\n• 失败步骤: 0\n• 总耗时: 1.64 秒\n• 最终状态: 成功"
+}

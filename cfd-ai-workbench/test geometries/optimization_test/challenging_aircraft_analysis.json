@@ -1,0 +1,28 @@
+{
+  "file": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/test geometries/optimization_test/challenging_aircraft.step",
+  "metrics": {
+    "topology": {
+      "solid_count": 59,
+      "face_count": 376,
+      "edge_count": 1540,
+      "vertex_count": 3080
+    },
+    "surfaces": {
+      "Plane": 0,
+      "Cylinder": 0,
+      "Sphere": 0,
+      "Cone": 0,
+      "Torus": 0,
+      "BezierSurface": 0,
+      "BSplineSurface": 0,
+      "Other": 0
+    },
+    "mass_properties": {
+      "area": 119.98151848787663,
+      "volume": 40.63988507166323
+    },
+    "complex_faces": 0,
+    "high_complexity_faces": 0,
+    "most_complex_faces": []
+  }
+}

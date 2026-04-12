@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFD-AI Workbench 项目立项汇报</title>
+  <style>
+    :root {
+      --bg: #09111f;
+      --bg-soft: #0f1a2e;
+      --paper: #f6f8fc;
+      --card: rgba(255, 255, 255, 0.08);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #eef4ff;
+      --muted: #b8c6e3;
+      --ink: #13233d;
+      --accent: #6cb6ff;
+      --accent-2: #8fd3c1;
+      --gold: #ffd479;
+      --good: #53d18d;
+      --warn: #ffb44d;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(108, 182, 255, 0.18), transparent 30%),
+        radial-gradient(circle at 88% 14%, rgba(143, 211, 193, 0.14), transparent 28%),
+        linear-gradient(160deg, #08111e 0%, #0c1730 55%, #101d3b 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    .deck {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 44px 56px 86px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 18px;
+      opacity: 0;
+      transform: translateX(36px) scale(0.985);
+      pointer-events: none;
+      transition: opacity 240ms ease, transform 240ms ease;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(108, 182, 255, 0.12);
+    }
+    h1, h2 {
+      margin: 0;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: 54px; max-width: 1100px; }
+    h2 { font-size: 42px; max-width: 1100px; }
+    .subtitle, .question {
+      max-width: 1040px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.6;
+    }
+    .question strong { color: var(--text); }
+    .content {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: start;
+      min-height: 0;
+    }
+    .content.single {
+      grid-template-columns: 1fr;
+    }
+    .panel {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .panel p {
+      margin: 0;
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .bullets {
+      margin: 0;
+      padding-left: 24px;
+      display: grid;
+      gap: 12px;
+      font-size: 22px;
+      line-height: 1.5;
+    }
+    .bullets li::marker { color: var(--accent); }
+    .mini {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .kpi-grid, .roadmap, .quad-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    .roadmap { grid-template-columns: repeat(3, 1fr); }
+    .quad-grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi, .roadmap-card, .mini-card {
+      padding: 18px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .kpi small, .roadmap-card small {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .kpi strong {
+      display: block;
+      font-size: 34px;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+    .kpi span, .roadmap-card p, .mini-card p {
+      display: block;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .roadmap-card h3, .mini-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+    .mini-card ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      font-size: 17px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .logic {
+      display: grid;
+      gap: 14px;
+    }
+    .logic-step {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .logic-step .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 14px;
+      background: rgba(108, 182, 255, 0.12);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 22px;
+    }
+    .logic-step h4 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    .logic-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    .quote {
+      align-self: end;
+      margin-top: 10px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      border-left: 4px solid var(--gold);
+      background: rgba(255, 212, 121, 0.10);
+      color: #fff5d7;
+      font-size: 22px;
+      line-height: 1.5;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .footer strong { color: var(--text); }
+    .progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 260px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 220ms ease;
+    }
+    .controls {
+      position: fixed;
+      right: 24px;
+      bottom: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    .controls button {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(15, 26, 46, 0.88);
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .controls button:hover { background: rgba(22, 38, 66, 0.96); }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .pill.good { color: var(--good); background: rgba(83, 209, 141, 0.10); }
+    .pill.warn { color: var(--warn); background: rgba(255, 180, 77, 0.10); }
+    .accent-list {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+    .accent-list li {
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+      font-size: 19px;
+      line-height: 1.45;
+    }
+    .accent-list strong { color: var(--accent); }
+    @media (max-width: 1100px) {
+      .slide { padding: 32px 24px 86px; }
+      .content, .roadmap, .kpi-grid, .quad-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 42px; }
+      h2 { font-size: 34px; }
+    }
+    @media print {
+      html, body {
+        overflow: visible;
+        background: #fff;
+        color: #111;
+      }
+      body { display: block; }
+      .deck { position: static; }
+      .slide {
+        position: static;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto;
+        min-height: 100vh;
+        color: #10233f;
+        background: #fff;
+        page-break-after: always;
+      }
+      .panel, .quote, .kpi, .roadmap-card, .mini-card, .logic-step, .accent-list li {
+        color: #10233f;
+        background: #f7f9fc;
+        border-color: #d9e2ef;
+        box-shadow: none;
+      }
+      .subtitle, .question, .panel p, .mini, .footer, .roadmap-card p, .mini-card ul, .logic-step p, .pill, .kpi span {
+        color: #4f6180 !important;
+      }
+      .controls { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+    <section class="slide active" data-slide="1">
+      <div class="eyebrow">Slide 01</div>
+      <h1>从“自动跑一次 CFD”到“可治理的工程智能系统”</h1>
+      <div class="subtitle">
+        本次立项汇报的核心不是展示一个黑盒 AI 求解器，而是说明：我们已经把几何理解、runtime 执行、质量门控、人工治理和知识回流，组织成了一条有证据、可审计、可扩展的工程闭环。
+      </div>
+      <div class="content">
+        <div class="panel">
+          <h3>这页要回答的问题</h3>
+          <ul class="bullets">
+            <li>为什么现在值得正式立项，而不是继续停留在概念或实验状态。</li>
+            <li>这个项目到底是什么，而不是什么。</li>
+            <li>我们要投入的是“平台起点”，不是“又一个自动化脚本”。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>立项目标</h3>
+          <ul class="accent-list">
+            <li><strong>不是：</strong>做一个“AI 自动完成全部 CFD”的黑盒系统。</li>
+            <li><strong>而是：</strong>构建一条几何智能 + runtime harness + 人工治理闭环。</li>
+            <li><strong>要求：</strong>可解释、可审计、可接管、可持续学习。</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">Geometry Intelligence</span>
+            <span class="pill">Runtime Harness</span>
+            <span class="pill warn">Advisory-only AI</span>
+          </div>
+        </div>
+      </div>
+      <div class="quote">我们要立项的，不是一个黑盒 AI 工具，而是一套可治理的工程智能系统。</div>
+      <div class="footer">
+        <span><strong>讲法重点：</strong>先立定义，再讲证据。</span>
+        <div class="progress"><span>1 / 10</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="2">
+      <div class="eyebrow">Slide 02</div>
+      <h2>行业痛点：为什么现有流程不够</h2>
+      <div class="question"><strong>回答的问题：</strong>为什么传统自动化和单点 AI 都不足以真正解决工程场景里的问题。</div>
+      <div class="content">
+        <div class="logic">
+          <div class="logic-step">
+            <div class="num">01</div>
+            <div>
+              <h4>Geometry 到 Solver 的断层</h4>
+              <p>几何语义、边界角色、网格意图、初场先验，往往无法稳定传递到下游求解运行时。</p>
+            </div>
+          </div>
+          <div class="logic-step">
+            <div class="num">02</div>
+            <div>
+              <h4>自动化到治理的断层</h4>
+              <p>脚本能跑，但失败不可解释、不可升级、不可归责，自动化成果无法真正进入工程组织。</p>
+            </div>
+          </div>
+          <div class="logic-step">
+            <div class="num">03</div>
+            <div>
+              <h4>AI 使用边界不清</h4>
+              <p>如果让 LLM 直接进入 physics-critical mutation 路径，就会引入不可审计、不可追责的风险。</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>项目的回答</h3>
+          <ul class="bullets">
+            <li>让上游几何理解通过结构化 artifact bundle 交付，而不是靠隐式逻辑传递。</li>
+            <li>让 QA 成为运行时控制平面的一部分，而不是事后报告。</li>
+            <li>让 AI 做解释、归因、建议、升级，不默认越过物理执行边界。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quote">行业真正缺的，不是“再自动一点”，而是“让自动化结果可解释、可审计、可接管”。</div>
+      <div class="footer">
+        <span><strong>讲法重点：</strong>不要讲成“工程师不够努力”，要讲成“系统边界设计有缺口”。</span>
+        <div class="progress"><span>2 / 10</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3">
+      <div class="eyebrow">Slide 03</div>
+      <h2>总体方案：三层技术路线</h2>
+      <div class="question"><strong>回答的问题：</strong>我们如何组织方案，为什么它比“AI 全包”更安全、更可扩展。</div>
+      <div class="content">
+        <div class="panel">
+          <h3>三层结构</h3>
+          <div class="logic">
+            <div class="logic-step">
+              <div class="num">A</div>
+              <div>
+                <h4>Geometry Intelligence SDK</h4>
+                <p>负责几何语义、修复意图、mesh/BC hints、initial priors 的结构化输出。</p>
+              </div>
+            </div>
+            <div class="logic-step">
+              <div class="num">B</div>
+              <div>
+                <h4>Runtime Harness</h4>
+                <p>负责 intake、planning、case generation、solver execution、QA gate chain 与 artifact persistence。</p>
+              </div>
+            </div>
+            <div class="logic-step">
+              <div class="num">C</div>
+              <div>
+                <h4>LLM Intervention Layer</h4>
+                <p>负责解释、归因、恢复建议、升级与人工协同，默认保持 advisory-only。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>为什么从 simple geometry 起步</h3>
+          <ul class="bullets">
+            <li>先在低风险场景验证 contract → runtime → QA → intervention 核心逻辑。</li>
+            <li>先 internal-flow，再 external-flow，逐步引入 outer-domain policy。</li>
+            <li>先证明系统骨架成立，再引入复杂 CAD 和更高保真度。</li>
+            <li>6/6 green baseline 比“复杂 CAD 只跑过一次”更有立项说服力。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quote">AI 可以进入工程系统，但不能越过物理边界。</div>
+      <div class="footer">
+        <span><strong>讲法重点：</strong>把三层讲成职责分离，而不是技术堆叠。</span>
+        <div class="progress"><span>3 / 10</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="4">
+      <div class="eyebrow">Slide 04</div>
+      <h2>当前证据：6-fixture mixed-flow baseline 已经跑通</h2>
+      <div class="question"><strong>回答的问题：</strong>我们现在到底已经跑通了什么，这些结果是不是一次性的巧合。</div>
+      <div class="content single">
+        <div class="kpi-grid">
+          <div class="kpi">
+            <small>Baseline Verdict</small>
+            <strong>6 / 6</strong>
+            <span>mixed-flow fixture 全部 green</span>
+          </div>
+          <div class="kpi">
+            <small>Flow Coverage</small>
+            <strong>4 + 2</strong>
+            <span>4 个 internal-flow，2 个 external-flow</span>
+          </div>
+          <div class="kpi">
+            <small>Runtime Mode</small>
+            <strong>Replayable</strong>
+            <span>不是 lucky case，而是可回放 baseline</span>
+          </div>
+          <div class="kpi">
+            <small>System Meaning</small>
+            <strong>Closed Loop</strong>
+            <span>producer → consumer → runtime → QA</span>
+          </div>
+        </div>
+        <div class="quad-grid">
+          <div class="mini-card">
+            <h3>Internal-flow</h3>
+            <ul>
+              <li><code>straight_pipe</code></li>
+              <li><code>elbow_duct</code></li>
+              <li><code>nozzle</code></li>
+              <li><code>backward_facing_step</code></li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>External-flow</h3>
+            <ul>
+              <li><code>simple_bluff_body</code></li>
+              <li><code>simple_airfoil_extrusion</code></li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>这一页真正要证明的事</h3>
+          <p>我们不是用一个亮点案例做展示，而是已经把多类简单但代表性的案例，固化成了一条稳定可重放的系统基线。对立项来说，这证明的是系统成立性，而不是单次演示成功。</p>
+        </div>
+      </div>
+      <div class="quote">当前最强的证据，不是某个案例跑过一次，而是整条链路已经形成可重放基线。</div>
+      <div class="footer">
+        <span><strong>讲法重点：</strong>把“6/6 green”讲成系统级证据，不要讲成测试数字。</span>
+        <div class="progress"><span>4 / 10</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="5">
+      <div class="eyebrow">Slide 05</div>
+      <h2>物理证据：不是只会生成文件，而是真的形成了结果</h2>
+      <div class="question"><strong>回答的问题：</strong>这些 green 到底是不是物理层面的真实成功，而不是脚本层面的“跑完了”。</div>
+      <div class="content">
+        <div class="panel">
+          <h3>最小物理证据链</h3>
+          <ul class="bullets">
+            <li><strong>checkMesh</strong>：说明生成的网格可以被求解器接受，不是形式存在。</li>
+            <li><strong>Residual convergence</strong>：说明 <code>simpleFoam</code> 真实执行并留下可解释收敛历史。</li>
+            <li><strong>Field output</strong>：说明场变量被真实求解出来，不是只有日志和配置文件。</li>
+            <li><strong>QA verdict</strong>：说明系统能区分“solver success”和“结果是否可继续信任”。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>诚实边界</h3>
+          <ul class="bullets">
+            <li>当前这还不是工业级高保真验证闭环。</li>
+            <li>但它已经构成“网格可运行 + solver 可推进 + 结果可展示 + 质量可判断”的最小物理证据链。</li>
+            <li>这意味着项目不是自动化幻觉，而是真正的仿真闭环雏形。</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill good">Mesh OK</span>
+            <span class="pill good">Solver Ran</span>
+            <span class="pill good">Field Visible</span>
+            <span class="pill warn">Not Industrial Fidelity Yet</span>
+          </div>
+        </div>
+      </div>
+      <div class="quote">这不是脚本层成功，而是真正形成了最小物理证据链。</div>
+      <div class="footer">
+        <span><strong>讲法重点：</strong>承认边界，反而能提高可信度。</span>
+        <div class="progress"><span>5 / 10</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="6">
+      <div class="eyebrow">Slide 06</div>
+      <h2>工程边界：Producer / Runtime Contract 为什么重要</h2>
+      <div class="question"><strong>回答的问题：</strong>两个仓库是不是硬拼在一起，未来扩展会不会越来越乱。</div>
+      <div class="content">
+        <div class="panel">
+          <h3>上游 Producer 负责什么</h3>
+          <ul class="bullets">
+            <li><code>geometry_semantics</code></li>
+            <li><code>repair_plan</code></li>
+            <li><code>mesh_strategy</code></li>
+            <li><code>bc_strategy</code></li>
+            <li><code>initial_field_priors</code></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>下游 Runtime 负责什么</h3>
+          <ul class="bullets">
+            <li>intake validation</li>
+            <li>runtime planning</li>
+            <li>case generation</li>
+            <li>OpenFOAM execution</li>
+            <li>QA gating / intervention governance</li>
+          </ul>
+        </div>
+      </div>
+      <div class="content single" style="margin-top: 18px;">
+        <div class="panel">
+          <h3>这一页的管理含义</h3>
+          <p>项目不是靠内部函数互相穿透维持，而是通过稳定的 bundle contract 建立 producer / consumer seam。后续不论是新增几何家族、引入新 paper case，还是迁移到其他工程域，这条 seam 都是可扩展性的基础。</p>
+        </div>
+      </div>
+      <div class="quote">真正能扩展的系统，不是功能多，而是边界清楚。</div>
+      <div class="footer">
+        <span><strong>讲法重点：</strong>这页是回答“以后会不会变乱”。</span>
+        <div class="progress"><span>6 / 10</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="7">
+      <div class="eyebrow">Slide 07</div>
+      <h2>治理能力：AI 为什么必须保持 advisory-only</h2>
+      <div class="question"><strong>回答的问题：</strong>AI 在这里到底做什么，不做什么，会不会直接改物理关键配置。</div>
+      <div class="content">
+        <div class="panel">
+          <h3>当前 intervention chain</h3>
+          <div class="logic">
+            <div class="logic-step">
+              <div class="num">1</div>
+              <div><h4>Failure Attribution</h4><p>解释失败属于 geometry、mesh、numerics 还是 physics 层。</p></div>
+            </div>
+            <div class="logic-step">
+              <div class="num">2</div>
+              <div><h4>Policy Decision</h4><p>判断是升级人工、给恢复建议，还是仅监视。</p></div>
+            </div>
+            <div class="logic-step">
+              <div class="num">3</div>
+              <div><h4>Recovery Guidance / Operator Approval</h4><p>提供可见建议与人工确认路径，但不默认执行恢复动作。</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>必须坚守的边界</h3>
+          <ul class="bullets">
+            <li>不默认直接修改 solver 配置。</li>
+            <li>不默认直接修改边界条件与物理关键参数。</li>
+            <li>不绕过 QA gates。</li>
+            <li>让 AI 做它擅长的解释、归因、建议，而不是替代物理执行真相。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quote">AI 在这里是治理增强器，不是物理执行者。</div>
+      <div class="footer">
+        <span><strong>讲法重点：</strong>主动回应风险顾虑，不要等听众问出来。</span>
+        <div class="progress"><span>7 / 10</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="8">
+      <div class="eyebrow">Slide 08</div>
+      <h2>当前边界：能做到什么，不能过度承诺什么</h2>
+      <div class="question"><strong>回答的问题：</strong>为什么这已经足够支撑立项，但又不能被误解为工业级 fully autonomous platform。</div>
+      <div class="content">
+        <div class="panel">
+          <h3>当前阶段定位</h3>
+          <ul class="bullets">
+            <li><strong>不是：</strong>纯概念验证。</li>
+            <li><strong>也不是：</strong>工业级完备平台。</li>
+            <li><strong>更准确地说：</strong><code>methodology prototype → platform embryo</code> 的过渡阶段。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>必须讲清楚的边界</h3>
+          <ul class="bullets">
+            <li>当前 baseline 是 replayable smoke-and-contract target，不是高保真工业准确性承诺。</li>
+            <li>simple geometry 成功，不等于复杂 aircraft CAD 已自然打通。</li>
+            <li>当前 intervention 有治理雏形，但还不是完整权限 / 执行平台。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quote">当前成果足以支撑立项，但它仍然是边界明确的 MVP，而不是已经完成的平台。</div>
+      <div class="footer">
+        <span><strong>讲法重点：</strong>边界讲清楚，不是降温，而是增强可信度。</span>
+        <div class="progress"><span>8 / 10</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="9">
+      <div class="eyebrow">Slide 09</div>
+      <h2>下一阶段：如果立项，资源应该投向哪里</h2>
+      <div class="question"><strong>回答的问题：</strong>立项后的投入优先级是什么，哪些方向投入产出比最高。</div>
+      <div class="content single">
+        <div class="roadmap">
+          <div class="roadmap-card">
+            <small>近期</small>
+            <h3>固化已成立闭环</h3>
+            <p>稳住 6-fixture baseline、QA chain 与 planning-side knowledge loop，把已成立能力变成稳定演示与稳定复用能力。</p>
+          </div>
+          <div class="roadmap-card">
+            <small>中期</small>
+            <h3>推进第一条新 paper mainline</h3>
+            <p>从 <code>lid_driven_cavity</code> 这类标准案例入手，把 blueprint 推成真实 runtime path、validation path 和 learning path。</p>
+          </div>
+          <div class="roadmap-card">
+            <small>后续</small>
+            <h3>向更强知识消费与更复杂几何扩展</h3>
+            <p>把知识逐步回流到 QA / intervention，同时降低 producer 侧 fixture-specific hardcoding，逐步进入更复杂 geometry family。</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>资源投入原则</h3>
+          <ul class="bullets">
+            <li>不要把 demo 扩厚当成默认增长路径。</li>
+            <li>不要把 BFS 局部优化当成当前第一优先级。</li>
+            <li>先把已成立主线做成平台起点，再逐步扩大问题规模。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quote">下一步最重要的不是做更多，而是把已经成立的东西做成平台起点。</div>
+      <div class="footer">
+        <span><strong>讲法重点：</strong>讲清“怎么投”，不是泛泛而谈“会继续优化”。</span>
+        <div class="progress"><span>9 / 10</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="10">
+      <div class="eyebrow">Slide 10</div>
+      <h2>结论：为什么建议现在立项</h2>
+      <div class="question"><strong>回答的问题：</strong>为什么现在是立项窗口，而不是继续观望。</div>
+      <div class="content">
+        <div class="panel">
+          <h3>项目已经满足的四个立项条件</h3>
+          <ul class="bullets">
+            <li><strong>问题明确：</strong>行业断层和工程风险已经看清楚。</li>
+            <li><strong>路线清晰：</strong>三层架构、双 repo 边界、artifact contract、QA / governance 逻辑完整。</li>
+            <li><strong>证据存在：</strong>6-fixture baseline、真实 solver 执行、knowledge consumer proof 已经具备。</li>
+            <li><strong>边界可控：</strong>我们知道什么已经成立，什么还没有，不会把 MVP 说成工业级平台。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>管理层视角下的判断</h3>
+          <p>现在投入，不是在为一个模糊 AI 概念买单，而是在放大一条已经被验证成立的系统闭环。如果现在不立项，最大的浪费不是少做一个 Demo，而是错过把这条闭环及时固化成平台能力的窗口期。</p>
+          <div class="pill-row">
+            <span class="pill good">问题明确</span>
+            <span class="pill good">路线清晰</span>
+            <span class="pill good">证据存在</span>
+            <span class="pill good">边界可控</span>
+          </div>
+        </div>
+      </div>
+      <div class="quote">建议立项，因为我们已经从概念阶段，走到了有证据、可治理、可扩展的系统雏形阶段。</div>
+      <div class="footer">
+        <span><strong>讲法重点：</strong>最后不要收在技术细节，要收在“为什么现在值得投”。</span>
+        <div class="progress"><span>10 / 10</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="controls" aria-label="Slide controls">
+    <button id="prevBtn" title="上一页" aria-label="上一页">‹</button>
+    <button id="nextBtn" title="下一页" aria-label="下一页">›</button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const progressFillNodes = Array.from(document.querySelectorAll(".progress-fill"));
+      const total = slides.length;
+      let index = 0;
+
+      function render(nextIndex) {
+        index = Math.max(0, Math.min(total - 1, nextIndex));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("active", i === index);
+        });
+        const pct = ((index + 1) / total) * 100;
+        progressFillNodes.forEach((node) => {
+          node.style.width = pct + "%";
+        });
+        window.location.hash = "slide-" + (index + 1);
+      }
+
+      function fromHash() {
+        const match = window.location.hash.match(/slide-(\d+)/);
+        if (match) {
+          render(Number(match[1]) - 1);
+        } else {
+          render(0);
+        }
+      }
+
+      document.getElementById("prevBtn").addEventListener("click", function () {
+        render(index - 1);
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", function () {
+        render(index + 1);
+      });
+
+      window.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+          event.preventDefault();
+          render(index + 1);
+        }
+        if (event.key === "ArrowLeft" || event.key === "PageUp") {
+          event.preventDefault();
+          render(index - 1);
+        }
+        if (event.key === "Home") {
+          event.preventDefault();
+          render(0);
+        }
+        if (event.key === "End") {
+          event.preventDefault();
+          render(total - 1);
+        }
+      });
+
+      window.addEventListener("hashchange", fromHash);
+      fromHash();
+    }());
+  </script>
+</body>
+</html>

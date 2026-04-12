@@ -1,0 +1,209 @@
+{
+  "report_type": "case_learning_knowledge_entry",
+  "generated_at": "2026-03-30T12:44:05.074861",
+  "entry_id": "backward_facing_step_benchmark_learning_entry",
+  "eligibility": "eligible",
+  "confidence_level": "medium",
+  "case_identity": {
+    "fixture_name": "backward_facing_step_benchmark",
+    "case_role": "benchmark_case",
+    "case_id": 7106,
+    "project_id": 7106,
+    "geometry_id": "backward-facing-step-armaly1983-re100",
+    "report_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007106/case_007106/artifacts/demo/backward_facing_step_benchmark_mvp_report.json",
+    "bundle_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_benchmarks/20260330_bfs_paper_aligned_benchmark/bundle",
+    "generated_case_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007106/case_007106/artifacts/case_generation/openfoam_case"
+  },
+  "geometry_family": "backward_facing_step",
+  "flow_domain": "internal_flow",
+  "flow_regime": "laminar",
+  "bc_pattern": {
+    "boundary_roles": [
+      "inlet",
+      "outlet",
+      "wall"
+    ],
+    "condition_types": [
+      "no_slip_wall",
+      "pressure_outlet",
+      "velocity_inlet"
+    ],
+    "special_runtime_patches": [
+      "empty_planar_proxy"
+    ],
+    "summary": "roles=inlet, outlet, wall | conditions=no_slip_wall, pressure_outlet, velocity_inlet | special=empty_planar_proxy"
+  },
+  "mesh_strategy_summary": {
+    "global_strategy": "backward_facing_step_benchmark_blockmesh_v1",
+    "generator": "blockMesh",
+    "structured_proxy": true,
+    "planar_2d_proxy": true,
+    "cell_counts": {
+      "downstream_cells": 120,
+      "lower_channel_cells": 28,
+      "spanwise_cells": 1,
+      "upper_channel_cells": 24,
+      "upstream_cells": 56
+    },
+    "assumptions": [
+      "Backward-facing-step benchmark case prefers a structured three-block blockMesh path aligned to the Armaly 1983 low-Re laminar geometry.",
+      "The front and back planes are emitted as empty patches so the benchmark case behaves as a planar 2D proxy rather than a thick 3D demo duct."
+    ],
+    "notes": [
+      "Paper-aligned low-Re laminar backward-facing-step benchmark case kept separate from the live demo BFS case.",
+      "Geometry aligns to Armaly et al. 1983 with upstream height 5.2 mm, downstream height 10.1 mm, and expansion ratio about 1.94.",
+      "Uses a planar one-cell-thick proxy with empty front/back patches to serve as a validation anchor, not as a replacement for the demo case."
+    ]
+  },
+  "numerics_summary": {
+    "solver_name": "simpleFoam",
+    "turbulence_model": "laminar",
+    "convergence_hint": "converged",
+    "all_fields_converged": true,
+    "total_iterations": 880,
+    "runtime_seconds": 23.756801,
+    "notes": [
+      "Case definition targets laminar behavior.",
+      "Residuals report convergence_hint=converged."
+    ]
+  },
+  "physics_validation_result": {
+    "qa_summary": {
+      "preflight_passed": true,
+      "mesh_validation_passed": true,
+      "numerics_can_proceed": true,
+      "physics_can_proceed": true,
+      "numerics_blocking_failures": 0,
+      "physics_blocking_failures": 0,
+      "intervention_generated": false
+    },
+    "validation_status": "partial_numeric_closure",
+    "comparison_target": "armaly_1983_re100",
+    "comparison_status": "partial_numeric_closure",
+    "benchmark_reference_id": "backward_facing_step_armaly_1983_re100",
+    "headline_metrics": {
+      "mass_imbalance_ratio": 4.962822805393403e-7,
+      "x_r_over_h_current": 4.34920067449319,
+      "x_r_over_h_reference": 3.006,
+      "x_r_over_h_relative_delta_percent": 44.683987840758164
+    },
+    "caveats": [
+      "Proxy extracted from the first off-wall cell-centre row; this is not a wall-shear-zero post-process.",
+      "Current benchmark case can now be compared against a real Armaly Re=100 numeric anchor, but the current x_r/h remains a near-wall proxy rather than a formal wall-shear-zero extraction.",
+      "grid-convergence equivalence to the paper",
+      "paper curve digitization for like-for-like profile overlays"
+    ]
+  },
+  "benchmark_status": {
+    "case_role": "benchmark_case",
+    "is_benchmark_case": true,
+    "validation_mode": null,
+    "benchmark_reference_id": "backward_facing_step_armaly_1983_re100",
+    "benchmark_reference_status": null,
+    "alignment_status": "partial_paper_alignment",
+    "comparison_status": "partial_numeric_closure",
+    "promotion_recommendation": "keep_as_benchmark_case_with_partial_numeric_closure"
+  },
+  "success_lessons": [
+    "Canonical bundle intake, case generation, solver execution, and QA completed without blocking failures.",
+    "A structured planar 2D proxy can preserve benchmark-oriented validation intent without contaminating the live demo case.",
+    "The case is already strong enough to support paper-linked numeric comparison before full literature digitization closure.",
+    "Conservative simpleFoam numerics achieved converged residuals on this geometry family."
+  ],
+  "failure_or_limit_lessons": [
+    "Backward-facing-step benchmark case is a paper-aligned validation anchor kept separate from the live-demo BFS case.",
+    "Manual review recommended for patches: walls",
+    "grid-convergence equivalence to the paper",
+    "paper curve digitization for like-for-like profile overlays",
+    "Current benchmark case can now be compared against a real Armaly Re=100 numeric anchor, but the current x_r/h remains a near-wall proxy rather than a formal wall-shear-zero extraction."
+  ],
+  "applicability_boundary": [
+    "downstream length chosen to cover benchmark-oriented profile extraction and reattachment metrics",
+    "steady simpleFoam proxy replaces the exact paper numerics stack",
+    "grid-convergence equivalence to the paper",
+    "paper curve digitization for like-for-like profile overlays",
+    "This case adds empty front/back runtime patches so the solver path behaves as a planar 2D proxy for benchmark-oriented validation work.",
+    "Use this entry as a benchmark-oriented guidance record, not as high-fidelity quantitative sign-off."
+  ],
+  "retrieval_tags": [
+    "backward_facing_step",
+    "backward_facing_step_benchmark",
+    "benchmark_case",
+    "inlet",
+    "internal_flow",
+    "laminar",
+    "no_slip_wall",
+    "outlet",
+    "pressure_outlet",
+    "velocity_inlet",
+    "wall"
+  ],
+  "recommended_consumers": [
+    "planning",
+    "qa",
+    "intervention"
+  ],
+  "evidence_links": {
+    "case_summary": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/bfs_benchmark_case_summary.json",
+    "runtime_report": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007106/case_007106/artifacts/demo/backward_facing_step_benchmark_mvp_report.json",
+    "bundle_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_benchmarks/20260330_bfs_paper_aligned_benchmark/bundle",
+    "bc_strategy": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_benchmarks/20260330_bfs_paper_aligned_benchmark/bundle/bc_strategy.json",
+    "mesh_strategy": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_benchmarks/20260330_bfs_paper_aligned_benchmark/bundle/mesh_strategy.json",
+    "geometry_semantics": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_benchmarks/20260330_bfs_paper_aligned_benchmark/bundle/geometry_semantics.json",
+    "comparison_artifact": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/bfs_armaly_re100_comparison.json"
+  },
+  "source_artifacts": [
+    {
+      "artifact_role": "case_summary",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/bfs_benchmark_case_summary.json",
+      "required_for_reuse": true,
+      "note": "Primary case artifact for ingestion. May be a case summary or a validation metrics artifact."
+    },
+    {
+      "artifact_role": "runtime_report",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007106/case_007106/artifacts/demo/backward_facing_step_benchmark_mvp_report.json",
+      "required_for_reuse": true,
+      "note": "Execution and QA evidence source."
+    },
+    {
+      "artifact_role": "bundle_path",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_benchmarks/20260330_bfs_paper_aligned_benchmark/bundle",
+      "required_for_reuse": false,
+      "note": "Canonical bundle root for the learned case."
+    },
+    {
+      "artifact_role": "bc_strategy",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_benchmarks/20260330_bfs_paper_aligned_benchmark/bundle/bc_strategy.json",
+      "required_for_reuse": true,
+      "note": "Boundary-condition pattern source."
+    },
+    {
+      "artifact_role": "mesh_strategy",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_benchmarks/20260330_bfs_paper_aligned_benchmark/bundle/mesh_strategy.json",
+      "required_for_reuse": true,
+      "note": "Mesh strategy source."
+    },
+    {
+      "artifact_role": "geometry_semantics",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_benchmarks/20260330_bfs_paper_aligned_benchmark/bundle/geometry_semantics.json",
+      "required_for_reuse": false,
+      "note": "Geometry-family semantics source."
+    },
+    {
+      "artifact_role": "comparison_artifact",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/bfs_armaly_re100_comparison.json",
+      "required_for_reuse": true,
+      "note": "Validation comparison source."
+    }
+  ],
+  "promotion_recommendation": "keep_as_benchmark_case_with_partial_numeric_closure",
+  "open_questions": [
+    "grid-convergence equivalence to the paper",
+    "paper curve digitization for like-for-like profile overlays",
+    "Should profile-curve digitization be completed before stronger benchmark promotion?"
+  ],
+  "metadata": {
+    "knowledge_base_root": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/examples/case_learning",
+    "mvp_scope": "structured_case_learning_loop"
+  }
+}

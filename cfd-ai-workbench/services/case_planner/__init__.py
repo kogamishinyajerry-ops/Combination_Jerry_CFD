@@ -14,6 +14,10 @@ from .schemas import (
     PhysicalProperties,
     BoundaryConditionSpec,
     NumericalSettings,
+    PlanningAdvisoryBlock,
+    PlanningAdvisoryHint,
+    PlanningAdvisoryMatch,
+    PlanningAdvisoryQuery,
     RuntimeSettings,
     CasePlan,
 )
@@ -34,6 +38,10 @@ __all__ = [
     "PhysicalProperties",
     "BoundaryConditionSpec",
     "NumericalSettings",
+    "PlanningAdvisoryBlock",
+    "PlanningAdvisoryHint",
+    "PlanningAdvisoryMatch",
+    "PlanningAdvisoryQuery",
     "RuntimeSettings",
     "CasePlan",
 ]

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-CFD Copilot — Governance-first natural language postprocessing for CFD simulations">
+    <title>AI-CFD Copilot — Phase 1</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ═══════════════ Header ═══════════════ -->
+        <header class="header">
+            <div class="header-brand">
+                <div class="header-logo">C</div>
+                <div class="header-title"><span>AI-CFD</span> Copilot</div>
+            </div>
+            <div class="header-status">
+                <div class="status-badge">
+                    <span class="dot"></span>
+                    Phase 1 — Postprocess
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════════ Main Content ═══════════════ -->
+        <div class="main-content">
+
+            <!-- ────────── Left Panel: NL Input + Results ────────── -->
+            <div class="panel" id="panel-left">
+                <div class="panel-header">
+                    <span class="panel-title">💬 Instruction &amp; Results</span>
+                    <span id="parse-confidence" style="font-size:11px;color:var(--text-tertiary)"></span>
+                </div>
+
+                <!-- Tab Bar -->
+                <div class="tab-bar">
+                    <div class="tab active" data-tab="results" onclick="switchTab('results')">Results</div>
+                    <div class="tab" data-tab="gates" onclick="switchTab('gates')">Gates</div>
+                    <div class="tab" data-tab="corrections" onclick="switchTab('corrections')">Corrections</div>
+                </div>
+
+                <!-- Results Tab -->
+                <div class="panel-body" id="tab-results">
+                    <div class="empty-state" id="empty-results">
+                        <div class="icon">📊</div>
+                        <div class="title">Ready to Analyze</div>
+                        <div class="desc">Type a natural language instruction below to start postprocessing your CFD case.</div>
+                    </div>
+                    <div id="results-container" style="display:none"></div>
+                </div>
+
+                <!-- Gates Tab -->
+                <div class="panel-body" id="tab-gates" style="display:none">
+                    <div class="gate-grid" id="gate-grid">
+                        <div class="gate-card pending">
+                            <div class="gate-id">G2-P1</div>
+                            <div class="gate-name">Chart Completeness</div>
+                            <div class="gate-status">⏳</div>
+                        </div>
+                        <div class="gate-card pending">
+                            <div class="gate-id">G3-P1</div>
+                            <div class="gate-name">Evidence Binding</div>
+                            <div class="gate-status">⏳</div>
+                        </div>
+                        <div class="gate-card pending">
+                            <div class="gate-id">G4-P1</div>
+                            <div class="gate-name">Generalizability</div>
+                            <div class="gate-status">⏳</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corrections Tab -->
+                <div class="panel-body" id="tab-corrections" style="display:none">
+                    <div class="empty-state" id="empty-corrections">
+                        <div class="icon">✏️</div>
+                        <div class="title">No Corrections Yet</div>
+                        <div class="desc">Modify the report draft sections, then submit corrections to capture your engineering knowledge.</div>
+                    </div>
+                    <div id="corrections-container" style="display:none"></div>
+                </div>
+
+                <!-- NL Input -->
+                <div class="nl-input-container">
+                    <div style="margin-bottom:8px">
+                        <label style="font-size:11px;color:var(--text-tertiary);font-weight:500">Case Path</label>
+                        <input type="text" class="nl-input" id="case-path" placeholder="/path/to/openfoam/case" style="min-height:36px;margin-top:4px">
+                    </div>
+                    <div class="nl-input-wrapper">
+                        <textarea class="nl-input" id="nl-input"
+                            placeholder="e.g. 给我 inlet/outlet 压力对比 · Show residual convergence plot · 比较不同 patch 的温度"
+                            rows="1"></textarea>
+                        <button class="btn btn-primary btn-icon" id="btn-send" onclick="handleInstruct()">
+                            <span>▶</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ────────── Right Panel: Report Draft ────────── -->
+            <div class="panel" id="panel-right">
+                <div class="panel-header">
+                    <span class="panel-title">📋 Report Draft</span>
+                    <div style="display:flex;gap:8px">
+                        <button class="btn btn-secondary" id="btn-teach" onclick="handleTeachCycle()" disabled>Assemble Draft</button>
+                        <button class="btn btn-primary" id="btn-submit-corrections" onclick="handleSubmitCorrections()" disabled>Submit Corrections</button>
+                    </div>
+                </div>
+
+                <div class="panel-body" id="draft-container">
+                    <div class="empty-state" id="empty-draft">
+                        <div class="icon">📝</div>
+                        <div class="title">No Draft Yet</div>
+                        <div class="desc">After processing an instruction, click "Assemble Draft" to generate a report from the results.</div>
+                    </div>
+                    <div id="draft-sections" style="display:none"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast container -->
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

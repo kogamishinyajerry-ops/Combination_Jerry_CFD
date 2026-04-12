@@ -1,0 +1,219 @@
+{
+  "paper_id": "curved-duct-elbow-secondary-flow-2020",
+  "slug": "curved-duct-elbow-secondary-flow-2020",
+  "title": "Curved Duct / 90-Degree Elbow Secondary Flow RANS Validation (Dean Vortex Study)",
+  "year": 2020,
+  "source_link": "TBD — search: \"curved duct\" \"Dean vortex\" \"RANS validation\" 2020",
+  "citation": "TBD — search: \"90 degree elbow\" \"secondary flow\" \"Dean\" \"CFD validation\" 2020 in Int. J. Heat and Fluid Flow / JFE",
+  "search_keywords": [
+    "curved duct",
+    "Dean vortex",
+    "90 degree elbow",
+    "secondary flow",
+    "RANS validation",
+    "Dean number",
+    "2020"
+  ],
+  "target_journals": [
+    "International Journal of Heat and Fluid Flow",
+    "Journal of Fluids Engineering",
+    "Physics of Fluids"
+  ],
+  "geometry_family": "curved_duct_elbow",
+  "flow_regime": "internal",
+  "steady_or_unsteady": "steady-state",
+  "dimensionality": "3D (fully 3D — curved duct cannot be approximated as 2D)",
+  "key_geometry_parameters": {
+    "hydraulic_diameter_Dh": {
+      "value": "TBD",
+      "unit": "m",
+      "notes": "Hydraulic diameter of the duct cross-section"
+    },
+    "curvature_radius_Rc": {
+      "value": "TBD",
+      "unit": "m",
+      "notes": "Centerline radius of curvature; Rc/Dh is the curvature ratio"
+    },
+    "curvature_ratio_Rc_Dh": {
+      "value": "TBD",
+      "unit": "dimensionless",
+      "notes": "Typically 0.5–3.0; defines Dean number De = Re * sqrt(Rc/Dh)"
+    },
+    "bend_angle": {
+      "value": "90",
+      "unit": "degrees",
+      "notes": "90-degree bend is most common; other angles possible"
+    },
+    "inlet_section_length": {
+      "value": ">= 10 * Dh",
+      "unit": "m",
+      "notes": "Straight inlet section for fully developed entry"
+    },
+    "outlet_section_length": {
+      "value": ">= 10 * Dh",
+      "unit": "m",
+      "notes": "Straight outlet section"
+    },
+    "cross_section_shape": {
+      "value": "TBD (rectangular or circular)",
+      "notes": "Rectangular: easier for blockMesh; circular: more realistic"
+    }
+  },
+  "boundary_conditions": {
+    "inlet": {
+      "type": "fully_developed_velocity_profile",
+      "notes": "CRITICAL: Must use fully developed inlet profile — not uniform velocity. Requires either long inlet section (20D+) or Blasius/tanh profile injection."
+    },
+    "outlet": {
+      "type": "pressure_outlet",
+      "notes": "Zero gauge pressure or specified back-pressure"
+    },
+    "inner_wall": {
+      "type": "no_slip_wall",
+      "notes": "Inner curvature wall (concave from flow perspective)"
+    },
+    "outer_wall": {
+      "type": "no_slip_wall",
+      "notes": "Outer curvature wall (convex from flow perspective)"
+    }
+  },
+  "fluid_properties": {
+    "density_rho": {
+      "value": "TBD",
+      "unit": "kg/m^3"
+    },
+    "kinematic_viscosity_nu": {
+      "value": "TBD",
+      "unit": "m^2/s"
+    }
+  },
+  "key_nondimensional_numbers": {
+    "Reynolds_number_Re": {
+      "value": "TBD — typical ~ 1000 to 50000",
+      "definition": "Re = U_mean * D_h / nu",
+      "notes": "Depends on target flow regime; lower Re for laminar Dean vortex, higher for turbulent"
+    },
+    "Dean_number_De": {
+      "value": "De = Re * sqrt(Rc/Dh)",
+      "notes": "Primary dimensionless parameter for curved duct flow; De > ~ 11.6 indicates Dean instability / vortex formation"
+    },
+    "Ro": {
+      "value": "Ro = U_mean / (Rc * omega)",
+      "notes": "Rossby number; for rotating flows or strong curvature"
+    }
+  },
+  "solver_compatibility": {
+    "compatible_solver": "simpleFoam",
+    "turbulence_model": "k-epsilon or RNG k-epsilon",
+    "notes": "Standard k-epsilon can capture Dean vortices qualitatively; RNG variant may perform better for curvature",
+    "blocks": [
+      "Inlet straight section (straight duct, easy)",
+      "90-degree curved section (challenging: requires arc or multi-block mapping)",
+      "Outlet straight section (straight, easy)"
+    ]
+  },
+  "mesh_compatibility": {
+    "mesh_type": "blockMesh structured — 3D",
+    "blockmesh_describable": true,
+    "mesh_strategy": "Multi-block structured mesh; curved section requires arc block edges or multiple straight blocks approximating curvature; fully 3D mesh (no 2D approximation)",
+    "expected_cell_count": "Higher than 2D cases due to 3D nature; TBD from mesh study",
+    "notes": "This is a FULLY 3D case — unlike cavity or backward-facing-step, cannot be modeled as 2D with empty front/back. This is the main complexity."
+  },
+  "measurable_outputs": [
+    {
+      "output_name": "secondary_flow_velocity_contour",
+      "description": "Cross-sectional velocity vectors showing Dean vortex pair",
+      "expected_value": "Two-counter-rotating vortices in the cross-section",
+      "source": "PIV / LDV data from validation paper",
+      "tolerance_percent": "qualitative + semi-quantitative"
+    },
+    {
+      "output_name": " Dean_number_critical",
+      "description": "Critical De at which Dean vortices appear",
+      "expected_value": "De_crit ~ 11.6 for laminar regime",
+      "source": "Literature: D. J. Baldwin et al. or Taylor et al. JFM 1990",
+      "tolerance_percent": "qualitative"
+    },
+    {
+      "output_name": "circumferential_velocity_Utheta",
+      "description": "Velocity component in the circumferential direction (Dean vortex signature)",
+      "expected_value": "TBD from cross-section PIV",
+      "source": "Validation paper PIV data",
+      "tolerance_percent": "TBD"
+    },
+    {
+      "output_name": "pressure_drop_across_bend",
+      "description": "Pressure loss across the bend",
+      "expected_value": "K * 0.5 * rho * U_mean^2; K is loss coefficient",
+      "source": "Darcy-Weisbach or direct measurement",
+      "tolerance_percent": 10.0
+    }
+  ],
+  "existing_benchmark_anchor": "none — new benchmark to be defined",
+  "existing_fixture_alignment": [
+    "services/simple_geometry/elbow_duct_mvp.py (参考现有弯管 fixture；本文是 Dean vortex 版本的扩展)"
+  ],
+  "benchmark_comparison_indicator": "secondary_flow_velocity_contour (qualitative) + pressure_drop_across_bend (quantitative)",
+  "validation_value": 4,
+  "reproduction_risk": "medium-high",
+  "project_role": "benchmark case",
+  "recommended_priority": 3,
+  "tier": "Tier 1",
+  "data_status": {
+    "geometry_parameters": "partially_complete — curvature ratio Rc/Dh known, physical scales TBD",
+    "boundary_conditions": "inlet_fully_developed — this is the main complexity",
+    "reynolds_number": "complete",
+    "validation_data": "partially_complete — Taylor et al. JFM 1990 exists but is historical; specific 2020+ DOI TBD",
+    "solver_config": "complete",
+    "mesh_config": "challenging — fully 3D multi-block mesh with curved section required"
+  },
+  "missing_data": [
+    "Specific 2020+ paper DOI (pending search)",
+    "Physical scale (Dh in meters)",
+    "Taylor et al. JFM 1990 is the canonical reference but is historical (pre-2020); may use for method reference only",
+    "Fully-developed inlet BC profile specifics",
+    "Cross-section PIV data at the specific Dean number"
+  ],
+  "notes_for_codex": [
+    "This is the MOST COMPLEX Tier 1 candidate: it is fully 3D and requires multi-block mesh with a curved section.",
+    "The defining physics is the Dean vortex: a pair of counter-rotating vortices that form in curved ducts due to centrifugal force. This is qualitatively different from any existing fixture.",
+    "Do NOT try to model this as 2D — there is no 2D approximation for curved duct flow. You need a full 3D mesh.",
+    "The inlet BC is the main challenge: 'fully developed profile' requires either a 20D+ inlet section or direct profile injection. The straight inlet section approach is easier in blockMesh.",
+    "For the curved section: blockMesh can handle circular arcs with the 'arc' keyword, or you can approximate with multiple straight blocks (more cells but easier to generate).",
+    "The primary validation metric is qualitative: Dean vortex pair visible in cross-section velocity vectors. Secondary metric: pressure loss coefficient K.",
+    "This case complements elbow_duct_mvp.py: the existing fixture is a simple 90° bend; this case adds the Dean vortex physics that becomes significant at higher De."
+  ],
+  "notes_for_learning_loop": [
+    "This is the MOST ADVANCED Tier 1 candidate: fully 3D + curved geometry + Dean vortex physics. Do this AFTER completing Lid-Driven Cavity.",
+    "Key physics: centrifugal force in curved flow creates secondary circulation (Dean vortices). This is a fundamentally different mechanism from pressure-gradient-driven separation.",
+    "The Dean number De = Re * sqrt(Rc/Dh) governs when vortices appear: De > ~11.6 is the laminar instability threshold.",
+    "Practical learning: multi-block structured meshing with curved geometry is a valuable skill for CFD practitioners.",
+    "This case is also a bridge toward more complex turbomachinery flows (centrifugal pump volutes, HVAC duct bends)."
+  ],
+  "blockmesh_parameters": {
+    "blocks": [
+      {
+        "type": "hex",
+        "region": "inlet_straight_section",
+        "notes": "Straight rectangular duct; N_x by N_y by N_z; length >= 10Dh"
+      },
+      {
+        "type": "hex (curved approximation)",
+        "region": "curved_90_degree_section",
+        "notes": "Multi-block (e.g., 4x4 blocks approximating quarter-circle arc); arc edges with 'arc' keyword or multiple straight blocks",
+        "n_blocks": "typically 4-16 blocks for the bend"
+      },
+      {
+        "type": "hex",
+        "region": "outlet_straight_section",
+        "notes": "Straight rectangular duct; length >= 10Dh"
+      }
+    ],
+    "patches": {
+      "inlet": {"type": "patch", "name": "inlet"},
+      "outlet": {"type": "patch", "name": "outlet"},
+      "inner_wall": {"type": "patch", "name": "innerWall"},
+      "outer_wall": {"type": "patch", "name": "outerWall"}
+    }
+  }
+}

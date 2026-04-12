@@ -1,0 +1,28 @@
+{
+  "file": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/realistic_aircraft.step",
+  "metrics": {
+    "topology": {
+      "solid_count": 9,
+      "face_count": 63,
+      "edge_count": 274,
+      "vertex_count": 548
+    },
+    "surfaces": {
+      "Plane": 0,
+      "Cylinder": 0,
+      "Sphere": 0,
+      "Cone": 0,
+      "Torus": 0,
+      "BezierSurface": 0,
+      "BSplineSurface": 0,
+      "Other": 0
+    },
+    "mass_properties": {
+      "area": 276.3521873882881,
+      "volume": 110.67240142407726
+    },
+    "complex_faces": 0,
+    "high_complexity_faces": 0,
+    "most_complex_faces": []
+  }
+}

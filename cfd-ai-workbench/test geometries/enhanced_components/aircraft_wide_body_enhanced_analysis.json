@@ -1,0 +1,28 @@
+{
+  "file": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/test geometries/enhanced_components/aircraft_wide_body_enhanced.step",
+  "metrics": {
+    "topology": {
+      "solid_count": 5,
+      "face_count": 98,
+      "edge_count": 394,
+      "vertex_count": 788
+    },
+    "surfaces": {
+      "Plane": 0,
+      "Cylinder": 0,
+      "Sphere": 0,
+      "Cone": 0,
+      "Torus": 0,
+      "BezierSurface": 0,
+      "BSplineSurface": 0,
+      "Other": 0
+    },
+    "mass_properties": {
+      "area": 596.3352634462129,
+      "volume": 427.2822051415154
+    },
+    "complex_faces": 0,
+    "high_complexity_faces": 0,
+    "most_complex_faces": []
+  }
+}

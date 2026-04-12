@@ -10,12 +10,11 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from core.domain.enums import ArtifactStatus, ArtifactType, CaseStatus
-from core.domain.models import Artifact, Case
-from core.orchestrator.events import EventRecorder
-from core.orchestrator.state_machine import CaseStateMachine
+from core.domain.enums import CaseStatus
+from core.domain.models import Case
 from core.storage.database import get_db
 from services.case_planner import CasePlannerService
+from services.case_planner.service import GeometryIntakePlanningError
 from services.case_planner.schemas import CaseGenerationReport, CasePlan, SolverReadiness as PlannerSolverReadiness
 from services.foam_case_generator import CaseGenerationConfig, FoamCaseGeneratorService, SolverReadiness
 from services.mesh_builder.service import MeshBuilderService
@@ -28,6 +27,8 @@ class CasePlanRequest(BaseModel):
     mesh_readiness_path: str | None = None
     patch_map_path: str | None = None
     mesh_quality_path: str | None = None
+    geometry_bundle_path: str | None = None
+    geometry_id: str | None = None
     user_overrides: dict[str, Any] | None = None
 
 
@@ -74,10 +75,17 @@ async def create_case_plan(case_id: int, request: CasePlanRequest, db: Session =
     case = db.query(Case).filter(Case.id == case_id).first()
     if not case:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Case {case_id} not found")
-    if case.status not in [CaseStatus.MESHED.value, CaseStatus.CASE_GENERATED.value]:
+    eligible_statuses = [
+        CaseStatus.MESHED.value,
+        CaseStatus.MESH_VERIFIED.value,
+        CaseStatus.PLANNED.value,
+        CaseStatus.CASE_GENERATED.value,
+        CaseStatus.GENERATED_WITH_WARNINGS.value,
+    ]
+    if case.status not in eligible_statuses:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Case must be in 'meshed' or 'case_generated' state, current: {case.status}",
+            detail=f"Case must be in one of {eligible_statuses}, current: {case.status}",
         )
 
     mesh_paths = MeshBuilderService.get_report_paths(case.project_id, case.id)
@@ -85,40 +93,37 @@ async def create_case_plan(case_id: int, request: CasePlanRequest, db: Session =
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Missing Step 4 mesh artifacts. Run mesh builder first.")
 
     planner = CasePlannerService()
-    plan = planner.plan_case(
-        case_id=case.id,
-        mesh_readiness_path=request.mesh_readiness_path or str(mesh_paths["mesh_report"]),
-        patch_map_path=request.patch_map_path or str(mesh_paths["patch_map"]),
-        mesh_quality_path=request.mesh_quality_path or str(mesh_paths["mesh_quality"]),
-        user_overrides=request.user_overrides,
-        output_dir=str(CasePlannerService.get_report_paths(case.project_id, case.id)["case_plan"].parent),
-    )
-
-    paths = CasePlannerService.get_report_paths(case.project_id, case.id)
-    plan_payload = plan.model_dump(mode="json")
-    plan_payload.setdefault("metadata", {})["case_plan_path"] = str(paths["case_plan"])
-    plan_payload["metadata"]["boundary_mapping_report_path"] = str(paths["boundary_mapping_report"])
-    plan_payload["metadata"]["solver_readiness_path"] = str(paths["solver_readiness"])
-    paths["case_plan"].write_text(json.dumps(plan_payload, indent=2), encoding="utf-8")
-
-    db.add(
-        Artifact(
-            case_id=case.id,
-            artifact_type=ArtifactType.CASE_PLAN.value,
-            status=ArtifactStatus.COMPLETED.value,
-            relative_path="artifacts/case_generation/case_plan.json",
-            file_path=str(paths["case_plan"]),
-            metadata_path=str(paths["case_plan"]),
-            metadata_json={
-                "case_type": plan.case_type.value,
-                "solver": plan.solver.value,
-                "turbulence_model": plan.turbulence_model.value,
-                "boundary_conditions_count": len(plan.boundary_conditions),
-            },
+    try:
+        plan = planner.plan_case_with_intake(
+            case=case,
+            db=db,
+            mesh_readiness_path=request.mesh_readiness_path or str(mesh_paths["mesh_report"]),
+            patch_map_path=request.patch_map_path or str(mesh_paths["patch_map"]),
+            mesh_quality_path=(
+                request.mesh_quality_path
+                or (str(mesh_paths["mesh_quality"]) if mesh_paths["mesh_quality"].exists() else None)
+            ),
+            user_overrides=request.user_overrides,
+            geometry_bundle_path=request.geometry_bundle_path,
+            geometry_id=request.geometry_id,
         )
+    except GeometryIntakePlanningError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={
+                "message": str(exc),
+                "geometry_intake_report": exc.report.model_dump(mode="json"),
+            },
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+    return CasePlanResponse(
+        case_id=case.id,
+        status="completed",
+        plan=plan,
+        message="Case plan created with geometry-intake inputs",
     )
-    EventRecorder(db).record_info(case, "Case plan created", metadata={"solver": plan.solver.value})
-    return CasePlanResponse(case_id=case.id, status="completed", plan=CasePlan.model_validate(plan_payload), message="Case plan created")
 
 
 @router.post("/generate", response_model=CaseGenerateResponse)
@@ -131,10 +136,16 @@ async def generate_case(case_id: int, request: CaseGenerateRequest, db: Session 
     case = db.query(Case).filter(Case.id == case_id).first()
     if not case:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Case {case_id} not found")
-    if case.status not in [CaseStatus.MESHED.value, CaseStatus.CASE_GENERATED.value]:
+    if case.status not in [
+        CaseStatus.MESHED.value,
+        CaseStatus.MESH_VERIFIED.value,
+        CaseStatus.PLANNED.value,
+        CaseStatus.CASE_GENERATED.value,
+        CaseStatus.GENERATED_WITH_WARNINGS.value,
+    ]:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Case must be in 'meshed' or 'case_generated' state, current: {case.status}",
+            detail=f"Case must be in a planning-ready state, current: {case.status}",
         )
 
     mesh_paths = MeshBuilderService.get_report_paths(case.project_id, case.id)
@@ -144,42 +155,22 @@ async def generate_case(case_id: int, request: CaseGenerateRequest, db: Session 
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No case plan found. Run case planning first.")
 
     generator = FoamCaseGeneratorService(config=CaseGenerationConfig(overwrite_existing=request.overwrite))
-    EventRecorder(db).record_processing_start(case, "Case Generation")
     result = generator.generate_case(
+        case_id=case.id,
         case_plan_path=str(plan_path),
         mesh_readiness_path=request.mesh_readiness_path or str(mesh_paths["mesh_report"]),
         patch_map_path=request.patch_map_path or str(mesh_paths["patch_map"]),
         output_dir=request.output_dir or str(paths["foam_case_dir"].parent),
+        db=db,
     )
 
-    boundary_mapping_report = result.metadata["boundary_mapping_report"]
-    solver_readiness = result.metadata["solver_readiness_report"]
     generation_report = result.metadata["case_generation_report"]
-    paths["boundary_mapping_report"].write_text(json.dumps(boundary_mapping_report, indent=2), encoding="utf-8")
-    paths["solver_readiness"].write_text(json.dumps(solver_readiness, indent=2), encoding="utf-8")
-    paths["case_generation_report"].write_text(json.dumps(generation_report, indent=2), encoding="utf-8")
-
-    generated_case_dir = Path(result.case_directory)
-    canonical_case_dir = paths["foam_case_dir"]
-    if generated_case_dir != canonical_case_dir:
-        if canonical_case_dir.exists():
-            import shutil
-            shutil.rmtree(canonical_case_dir)
-        import shutil
-        shutil.copytree(generated_case_dir, canonical_case_dir)
-        result.case_directory = str(canonical_case_dir)
-        generation_report["generated_case_path"] = str(canonical_case_dir)
-        paths["case_generation_report"].write_text(json.dumps(generation_report, indent=2), encoding="utf-8")
-
-    db.add(Artifact(case_id=case.id, artifact_type=ArtifactType.FOAM_CASE.value, status=ArtifactStatus.COMPLETED.value, relative_path="artifacts/case_generation/openfoam_case", file_path=str(canonical_case_dir)))
-    db.add(Artifact(case_id=case.id, artifact_type=ArtifactType.BOUNDARY_MAPPING_REPORT.value, status=ArtifactStatus.COMPLETED.value, relative_path="artifacts/case_generation/boundary_mapping_report.json", file_path=str(paths["boundary_mapping_report"]), metadata_path=str(paths["boundary_mapping_report"])))
-    db.add(Artifact(case_id=case.id, artifact_type=ArtifactType.SOLVER_READINESS.value, status=ArtifactStatus.COMPLETED.value, relative_path="artifacts/case_generation/solver_readiness.json", file_path=str(paths["solver_readiness"]), metadata_path=str(paths["solver_readiness"])))
-    db.add(Artifact(case_id=case.id, artifact_type=ArtifactType.CASE_GENERATION_REPORT.value, status=ArtifactStatus.COMPLETED.value, relative_path="artifacts/case_generation/case_generation_report.json", file_path=str(paths["case_generation_report"]), metadata_path=str(paths["case_generation_report"]), metadata_json={"solver_ready": solver_readiness.get("solver_ready", False), "can_run_with_warnings": solver_readiness.get("can_run_with_warnings", False)}))
-
-    if case.status != CaseStatus.CASE_GENERATED.value:
-        CaseStateMachine(db).transition(case=case, new_status=CaseStatus.CASE_GENERATED, message="OpenFOAM case generated", metadata={"solver_ready": solver_readiness.get("solver_ready", False)})
-    EventRecorder(db).record_processing_complete(case, "Case Generation", metadata={"solver_ready": solver_readiness.get("solver_ready", False)})
-    return CaseGenerateResponse(case_id=case.id, status="completed", report=CaseGenerationReport.model_validate(generation_report), message="OpenFOAM case generated")
+    return CaseGenerateResponse(
+        case_id=case.id,
+        status="completed",
+        report=CaseGenerationReport.model_validate(generation_report),
+        message="OpenFOAM case generated",
+    )
 
 
 @router.get("/cases/{case_id}/plan", response_model=CasePlan)

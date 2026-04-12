@@ -1,0 +1,3192 @@
+{
+    "object": "list",
+    "results": [
+        {
+            "object": "page",
+            "id": "bfa9836d-535b-486f-8297-c5b2f9ed487c",
+            "created_time": "2026-04-07T04:07:00.000Z",
+            "last_edited_time": "2026-04-10T06:38:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "cover": null,
+            "icon": {
+                "type": "emoji",
+                "emoji": "\ud83c\udfd7\ufe0f"
+            },
+            "parent": {
+                "type": "workspace",
+                "workspace": true
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI-Harness \u63a7\u5236\u5854 v1",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI-Harness \u63a7\u5236\u5854 v1",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-Harness-v1-bfa9836d535b486f8297c5b2f9ed487c",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-8184-a94e-ed5169156638",
+            "created_time": "2026-04-08T06:02:00.000Z",
+            "last_edited_time": "2026-04-10T04:47:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "26c6284c-39c1-4283-800d-bf95dd72bc96"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Current Phase": {
+                    "id": "%3CU%5Dq",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "v1.1.0 Complete \u2014 Phase 1-8 Approved by Opus 4.6 (REV-97A27E-FINAL)",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "v1.1.0 Complete \u2014 Phase 1-8 Approved by Opus 4.6 (REV-97A27E-FINAL)",
+                            "href": null
+                        }
+                    ]
+                },
+                "Repo URL": {
+                    "id": "%3D%5CQM",
+                    "type": "url",
+                    "url": "https://github.com/kogamishinyajerry-ops/notion-cfd-harness"
+                },
+                "Constraints": {
+                    "id": "AeW%3A",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33cc6894-2bed-8107-b9a2-c8a43dbf3407"
+                        },
+                        {
+                            "id": "33cc6894-2bed-8116-8ef5-f8dda601e104"
+                        },
+                        {
+                            "id": "33cc6894-2bed-8164-b363-c2e4d569071d"
+                        },
+                        {
+                            "id": "33cc6894-2bed-816a-9ed3-f55ebf60b355"
+                        },
+                        {
+                            "id": "33cc6894-2bed-817d-80dd-ed59b0e01706"
+                        },
+                        {
+                            "id": "33cc6894-2bed-819b-b4a4-d3bcbf263a54"
+                        },
+                        {
+                            "id": "33cc6894-2bed-81a5-a749-c2e5e5c9dcaa"
+                        },
+                        {
+                            "id": "33cc6894-2bed-81c6-87b2-e0d64faca744"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Tasks": {
+                    "id": "JL%3F%3D",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33dc6894-2bed-81dd-9e71-d9643cb739e7"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Domain": {
+                    "id": "J%5Bkz",
+                    "type": "select",
+                    "select": null
+                },
+                "Routing Policy": {
+                    "id": "RKSt",
+                    "type": "select",
+                    "select": null
+                },
+                "Active Spec Version": {
+                    "id": "aB%3DP",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "REV-97A27E v1.0 (2026-04-10) | Score: 8.5/10 APPROVED",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "REV-97A27E v1.0 (2026-04-10) | Score: 8.5/10 APPROVED",
+                            "href": null
+                        }
+                    ]
+                },
+                "Chief Reviewer": {
+                    "id": "bID%5E",
+                    "type": "people",
+                    "people": []
+                },
+                "Project Status": {
+                    "id": "cGye",
+                    "type": "status",
+                    "status": {
+                        "id": "zAgt",
+                        "name": "Complete",
+                        "color": "green"
+                    }
+                },
+                "Owner": {
+                    "id": "jyJF",
+                    "type": "people",
+                    "people": []
+                },
+                "Project ID": {
+                    "id": "mGC%5B",
+                    "type": "unique_id",
+                    "unique_id": {
+                        "prefix": null,
+                        "number": 1
+                    }
+                },
+                "Specs": {
+                    "id": "vTsC",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33cc6894-2bed-8102-ac96-f0dde3e0ec12"
+                        },
+                        {
+                            "id": "33cc6894-2bed-8130-8a74-d3d9734682bd"
+                        },
+                        {
+                            "id": "33cc6894-2bed-8152-92c2-da0dbf8981a6"
+                        },
+                        {
+                            "id": "33cc6894-2bed-8161-a815-caafa9ace58c"
+                        },
+                        {
+                            "id": "33cc6894-2bed-81a4-8aaa-d5d7762c8e00"
+                        },
+                        {
+                            "id": "33cc6894-2bed-81f7-8494-f5119e79b300"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Dashboard Link": {
+                    "id": "vov_",
+                    "type": "url",
+                    "url": null
+                },
+                "Active Constraint Version": {
+                    "id": "yXVK",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "GSD.md v2.1 | Phase 9 TBD (Report Automation)",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "GSD.md v2.1 | Phase 9 TBD (Report Automation)",
+                            "href": null
+                        }
+                    ]
+                },
+                "Phases": {
+                    "id": "zktI",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33cc6894-2bed-8192-8bce-fac0fed87d59"
+                        },
+                        {
+                            "id": "33dc6894-2bed-8120-83f5-fd21fd546df6"
+                        },
+                        {
+                            "id": "33dc6894-2bed-817b-b8bb-cbcea9b3efdf"
+                        },
+                        {
+                            "id": "33ec6894-2bed-8185-ab65-e34cabc36a16"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Project Name": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "notion-cfd-harness",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "notion-cfd-harness",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/notion-cfd-harness-33cc68942bed8184a94eed5169156638",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33dc6894-2bed-8119-a07a-c147e2af72d6",
+            "created_time": "2026-04-09T10:58:00.000Z",
+            "last_edited_time": "2026-04-10T04:36:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": {
+                "type": "emoji",
+                "emoji": "\ud83e\udded"
+            },
+            "parent": {
+                "type": "page_id",
+                "page_id": "33cc6894-2bed-8188-8fda-d2c48099d187"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI ControlLogicMaster Control Tower",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI ControlLogicMaster Control Tower",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-ControlLogicMaster-Control-Tower-33dc68942bed8119a07ac147e2af72d6",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-8193-9d1e-fabde274d480",
+            "created_time": "2026-04-08T16:25:00.000Z",
+            "last_edited_time": "2026-04-10T04:32:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": {
+                "type": "emoji",
+                "emoji": "\ud83d\uddc2\ufe0f"
+            },
+            "parent": {
+                "type": "database_id",
+                "database_id": "e072f440-4b46-46af-8724-99615af1cf63"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Project State": {
+                    "id": "GjTz",
+                    "type": "select",
+                    "select": {
+                        "id": "df09dc05-5274-4a1f-97e1-053f7af9d8f7",
+                        "name": "Active",
+                        "color": "blue"
+                    }
+                },
+                "Primary Brief": {
+                    "id": "OvTJ",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Session Briefs / Current Operator Brief",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Session Briefs / Current Operator Brief",
+                            "href": null
+                        }
+                    ]
+                },
+                "Current Milestone": {
+                    "id": "Usgq",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Execute Phase 48",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Execute Phase 48",
+                            "href": null
+                        }
+                    ]
+                },
+                "Resume Command": {
+                    "id": "XM_%3E",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "$gsd-execute-phase 48",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "$gsd-execute-phase 48",
+                            "href": null
+                        }
+                    ]
+                },
+                "Next Human Gate": {
+                    "id": "%5DlH%7B",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "No remaining human gate",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "No remaining human gate",
+                            "href": null
+                        }
+                    ]
+                },
+                "Known Blockers": {
+                    "id": "e%3F%60p",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "`freeze-readiness --dir artifacts` still fails because manual-only checklist/signoff fields remain untouched in `freeze_gate_status.yaml`.; A separate manual freeze authority is still pending outside automation, but it is no longer the active local automation gate.; Untracked manifest and runtime-trace residue may influence later repair phases and must not be deleted automatically.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "`freeze-readiness --dir artifacts` still fails because manual-only checklist/signoff fields remain untouched in `freeze_gate_status.yaml`.; A separate manual freeze authority is still pending outside automation, but it is no longer the active local automation gate.; Untracked manifest and runtime-trace residue may influence later repair phases and must not be deleted automatically.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Current Phase": {
+                    "id": "fAhY",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Phase 48 - Control Tower Verify Homepage Optimization",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Phase 48 - Control Tower Verify Homepage Optimization",
+                            "href": null
+                        }
+                    ]
+                },
+                "Current GSD Phase": {
+                    "id": "k%5Dmw",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Phase 48 / 48-01",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Phase 48 / 48-01",
+                            "href": null
+                        }
+                    ]
+                },
+                "Automation State": {
+                    "id": "lNhR",
+                    "type": "select",
+                    "select": {
+                        "id": "4a4ff410-521a-4a1d-8f0e-d56b4dff6227",
+                        "name": "Autopilot Ready",
+                        "color": "green"
+                    }
+                },
+                "Last Synced": {
+                    "id": "ld%3EA",
+                    "type": "date",
+                    "date": {
+                        "start": "2026-04-10",
+                        "end": null,
+                        "time_zone": null
+                    }
+                },
+                "Repo Path": {
+                    "id": "loeu",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "/Users/Zhuanz/20260402 AI ControlLogicMaster",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "/Users/Zhuanz/20260402 AI ControlLogicMaster",
+                            "href": null
+                        }
+                    ]
+                },
+                "System Codename": {
+                    "id": "pw%7DZ",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AeroProp Logic Harness (APLH)",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AeroProp Logic Harness (APLH)",
+                            "href": null
+                        }
+                    ]
+                },
+                "Review Model": {
+                    "id": "w%5E%60S",
+                    "type": "select",
+                    "select": {
+                        "id": "38b33139-f001-492b-8189-ed7d8f0bf3e2",
+                        "name": "Opus 4.6",
+                        "color": "purple"
+                    }
+                },
+                "Next Action": {
+                    "id": "%7B%3EB%60",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Reduce the homepage verify hotspot while preserving a live narrative correctness check.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Reduce the homepage verify hotspot while preserving a live narrative correctness check.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Project Name": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI ControlLogicMaster",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI ControlLogicMaster",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-ControlLogicMaster-33cc68942bed81939d1efabde274d480",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33dc6894-2bed-81d9-85d8-da748b42dc5d",
+            "created_time": "2026-04-09T11:01:00.000Z",
+            "last_edited_time": "2026-04-09T11:01:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "b8f5da32-d369-4803-8684-8ca1a497603e"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Scope": {
+                    "id": "%3Bg%5BY",
+                    "type": "select",
+                    "select": {
+                        "id": "32bf9822-ea01-43a9-b335-1c4a43156ea0",
+                        "name": "Notion",
+                        "color": "purple"
+                    }
+                },
+                "Type": {
+                    "id": "%3Ch%5Ef",
+                    "type": "select",
+                    "select": {
+                        "id": "252faafd-9c09-4752-b614-0e9bf3379551",
+                        "name": "Boundary",
+                        "color": "purple"
+                    }
+                },
+                "What It Enables": {
+                    "id": "EONo",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Hard cross-project isolation and an independently auditable subtree.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Hard cross-project isolation and an independently auditable subtree.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Source Evidence": {
+                    "id": "ZCdF",
+                    "type": "relation",
+                    "relation": [],
+                    "has_more": false
+                },
+                "Trigger": {
+                    "id": "%5BPpB",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Any Notion sync or control-tower update",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Any Notion sync or control-tower update",
+                            "href": null
+                        }
+                    ]
+                },
+                "Severity": {
+                    "id": "%5Bq%40%3A",
+                    "type": "select",
+                    "select": {
+                        "id": "67b207a9-1b56-4e85-9db5-d5345f1214aa",
+                        "name": "Critical",
+                        "color": "red"
+                    }
+                },
+                "Related Milestone": {
+                    "id": "_Y%5B%3E",
+                    "type": "relation",
+                    "relation": [],
+                    "has_more": false
+                },
+                "Approved By": {
+                    "id": "h%7BgF",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Project owner",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Project owner",
+                            "href": null
+                        }
+                    ]
+                },
+                "Status": {
+                    "id": "mU_%3A",
+                    "type": "select",
+                    "select": {
+                        "id": "4ae05dc6-7813-450a-9a92-51b516d7c9a8",
+                        "name": "Active",
+                        "color": "green"
+                    }
+                },
+                "What It Forbids": {
+                    "id": "tLl%3E",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Reusing v1/v2 databases, relating into them, or writing to any of their pages.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Reusing v1/v2 databases, relating into them, or writing to any of their pages.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Item": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Do not write to AI-Harness \u63a7\u5236\u5854 v1 or v2",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Do not write to AI-Harness \u63a7\u5236\u5854 v1 or v2",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/Do-not-write-to-AI-Harness-v1-or-v2-33dc68942bed81d985d8da748b42dc5d",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-81b3-9165-eeb91cc51398",
+            "created_time": "2026-04-08T06:52:00.000Z",
+            "last_edited_time": "2026-04-09T08:50:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "f06e6cef-f258-40e8-9409-cf366df6c67e"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Executor Model": {
+                    "id": "%3ExHw",
+                    "type": "select",
+                    "select": null
+                },
+                "Fallback Model": {
+                    "id": "G%5BqS",
+                    "type": "select",
+                    "select": null
+                },
+                "Failure Reason": {
+                    "id": "K%5DC%3E",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Artifact Link": {
+                    "id": "Q%5EFd",
+                    "type": "url",
+                    "url": null
+                },
+                "Linked Phase": {
+                    "id": "U%3CSm",
+                    "type": "relation",
+                    "relation": [],
+                    "has_more": false
+                },
+                "Last Run Summary": {
+                    "id": "U%7BUI",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Priority": {
+                    "id": "WW~%3A",
+                    "type": "select",
+                    "select": {
+                        "id": ":Fe@",
+                        "name": "P0",
+                        "color": "red"
+                    }
+                },
+                "Task ID": {
+                    "id": "Zd%40G",
+                    "type": "unique_id",
+                    "unique_id": {
+                        "prefix": null,
+                        "number": 9
+                    }
+                },
+                "Task Type": {
+                    "id": "_TKJ",
+                    "type": "select",
+                    "select": {
+                        "id": "kd[V",
+                        "name": "Documentation",
+                        "color": "yellow"
+                    }
+                },
+                "Task Status": {
+                    "id": "_uRK",
+                    "type": "status",
+                    "status": {
+                        "id": "zSd[",
+                        "name": "Closed",
+                        "color": "brown"
+                    }
+                },
+                "Linked Project": {
+                    "id": "eP%5De",
+                    "type": "relation",
+                    "relation": [],
+                    "has_more": false
+                },
+                "Git Branch": {
+                    "id": "qRUW",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "PR Link": {
+                    "id": "u%3EHy",
+                    "type": "url",
+                    "url": null
+                },
+                "Retry Count": {
+                    "id": "~%5BE%7B",
+                    "type": "number",
+                    "number": null
+                },
+                "Task Name": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "\u7edf\u4e00 Phase \u5b9a\u4e49 - \u5bf9\u9f50\u63a7\u5236\u5854\u4e0e AI-CFD-001 \u9700\u6c42\u89c4\u8303",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "\u7edf\u4e00 Phase \u5b9a\u4e49 - \u5bf9\u9f50\u63a7\u5236\u5854\u4e0e AI-CFD-001 \u9700\u6c42\u89c4\u8303",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/Phase-AI-CFD-001-33cc68942bed81b39165eeb91cc51398",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-8197-856d-c1a6b2cae80c",
+            "created_time": "2026-04-08T14:45:00.000Z",
+            "last_edited_time": "2026-04-09T02:32:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "cover": null,
+            "icon": {
+                "type": "emoji",
+                "emoji": "\ud83c\udfd7\ufe0f"
+            },
+            "parent": {
+                "type": "workspace",
+                "workspace": true
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI-Harness \u63a7\u5236\u5854 v2",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI-Harness \u63a7\u5236\u5854 v2",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-Harness-v2-33cc68942bed8197856dc1a6b2cae80c",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-8136-b5c9-f9ba5b4b44ec",
+            "created_time": "2026-04-08T16:17:00.000Z",
+            "last_edited_time": "2026-04-08T18:04:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": {
+                "type": "emoji",
+                "emoji": "\ud83e\udded"
+            },
+            "parent": {
+                "type": "page_id",
+                "page_id": "33cc6894-2bed-805f-98fc-c452ad97542e"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI FANTUI LogicMVP \u63a7\u5236\u5854",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI FANTUI LogicMVP \u63a7\u5236\u5854",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-FANTUI-LogicMVP-33cc68942bed8136b5c9f9ba5b4b44ec",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-81e0-b6ef-eb9a8155ec1a",
+            "created_time": "2026-04-08T17:38:00.000Z",
+            "last_edited_time": "2026-04-08T17:38:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "33cc6894-2bed-818b-920a-fd13f828d23e"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Repo Path": {
+                    "id": "FfJn",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "kogamishinyajerry-ops/ai-fantui-logicmvp",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "kogamishinyajerry-ops/ai-fantui-logicmvp",
+                            "href": null
+                        }
+                    ]
+                },
+                "Source": {
+                    "id": "F~eY",
+                    "type": "url",
+                    "url": "https://github.com/kogamishinyajerry-ops/ai-fantui-logicmvp"
+                },
+                "Type": {
+                    "id": "T%3BVg",
+                    "type": "select",
+                    "select": {
+                        "id": "f46ae0f2-4247-43b9-b7aa-3af1ae6f3424",
+                        "name": "Reference",
+                        "color": "default"
+                    }
+                },
+                "Summary": {
+                    "id": "YlUr",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Opus 4.6 \u5ba1\u67e5\u65f6\u7684\u4ee3\u7801\u771f\u503c\u9762\u3002Notion AI \u5ba1\u67e5\u5e94\u76f4\u63a5\u8bfb\u53d6\u6b64 GitHub \u4ed3\u5e93\u800c\u4e0d\u662f\u672c\u5730\u7ec8\u7aef\u6587\u4ef6\u3002",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Opus 4.6 \u5ba1\u67e5\u65f6\u7684\u4ee3\u7801\u771f\u503c\u9762\u3002Notion AI \u5ba1\u67e5\u5e94\u76f4\u63a5\u8bfb\u53d6\u6b64 GitHub \u4ed3\u5e93\u800c\u4e0d\u662f\u672c\u5730\u7ec8\u7aef\u6587\u4ef6\u3002",
+                            "href": null
+                        }
+                    ]
+                },
+                "Currentness": {
+                    "id": "dwGo",
+                    "type": "select",
+                    "select": {
+                        "id": "15d31f0a-e829-4543-aff9-ee390d674e8d",
+                        "name": "Active",
+                        "color": "default"
+                    }
+                },
+                "Asset": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "GitHub Repo / ai-fantui-logicmvp",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "GitHub Repo / ai-fantui-logicmvp",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/GitHub-Repo-ai-fantui-logicmvp-33cc68942bed81e0b6efeb9a8155ec1a",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-81cd-897b-f1d996ef177e",
+            "created_time": "2026-04-08T14:28:00.000Z",
+            "last_edited_time": "2026-04-08T17:03:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "cover": null,
+            "icon": {
+                "type": "emoji",
+                "emoji": "\ud83e\udded"
+            },
+            "parent": {
+                "type": "page_id",
+                "page_id": "33cc6894-2bed-8197-856d-c1a6b2cae80c"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Jerry AI CFD OS",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Jerry AI CFD OS",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/Jerry-AI-CFD-OS-33cc68942bed81cd897bf1d996ef177e",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-8188-8fda-d2c48099d187",
+            "created_time": "2026-04-08T16:20:00.000Z",
+            "last_edited_time": "2026-04-08T16:51:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": {
+                "type": "emoji",
+                "emoji": "\ud83e\udded"
+            },
+            "parent": {
+                "type": "workspace",
+                "workspace": true
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI ControlLogicMaster \u63a7\u5236\u4e2d\u67a2",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI ControlLogicMaster \u63a7\u5236\u4e2d\u67a2",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-ControlLogicMaster-33cc68942bed81888fdad2c48099d187",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-805f-98fc-c452ad97542e",
+            "created_time": "2026-04-08T16:11:00.000Z",
+            "last_edited_time": "2026-04-08T16:27:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "workspace",
+                "workspace": true
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI FANTUI LogicMVP \u63a7\u5236\u5854",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI FANTUI LogicMVP \u63a7\u5236\u5854",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-FANTUI-LogicMVP-33cc68942bed805f98fcc452ad97542e",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-81a0-bb43-e19fa53484e4",
+            "created_time": "2026-04-08T16:18:00.000Z",
+            "last_edited_time": "2026-04-08T16:18:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "33cc6894-2bed-818b-920a-fd13f828d23e"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Repo Path": {
+                    "id": "FfJn",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Source": {
+                    "id": "F~eY",
+                    "type": "url",
+                    "url": "https://www.notion.so/notion-cfd-harness-33cc68942bed8184a94eed5169156638"
+                },
+                "Type": {
+                    "id": "T%3BVg",
+                    "type": "select",
+                    "select": {
+                        "id": "f46ae0f2-4247-43b9-b7aa-3af1ae6f3424",
+                        "name": "Reference",
+                        "color": "default"
+                    }
+                },
+                "Summary": {
+                    "id": "YlUr",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "\u9879\u76ee\u9875 + Projects/Specs/Phases \u7ec4\u7ec7\u65b9\u5f0f\u53c2\u8003",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "\u9879\u76ee\u9875 + Projects/Specs/Phases \u7ec4\u7ec7\u65b9\u5f0f\u53c2\u8003",
+                            "href": null
+                        }
+                    ]
+                },
+                "Currentness": {
+                    "id": "dwGo",
+                    "type": "select",
+                    "select": {
+                        "id": "15d31f0a-e829-4543-aff9-ee390d674e8d",
+                        "name": "Active",
+                        "color": "default"
+                    }
+                },
+                "Asset": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "notion-cfd-harness",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "notion-cfd-harness",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/notion-cfd-harness-33cc68942bed81a0bb43e19fa53484e4",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-8179-8285-e13524831d9d",
+            "created_time": "2026-04-08T16:18:00.000Z",
+            "last_edited_time": "2026-04-08T16:18:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "33cc6894-2bed-818b-920a-fd13f828d23e"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Repo Path": {
+                    "id": "FfJn",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Source": {
+                    "id": "F~eY",
+                    "type": "url",
+                    "url": "https://www.notion.so/AI-Harness-v1-bfa9836d535b486f8297c5b2f9ed487c"
+                },
+                "Type": {
+                    "id": "T%3BVg",
+                    "type": "select",
+                    "select": {
+                        "id": "f46ae0f2-4247-43b9-b7aa-3af1ae6f3424",
+                        "name": "Reference",
+                        "color": "default"
+                    }
+                },
+                "Summary": {
+                    "id": "YlUr",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "\u63a7\u5236\u5854/SSOT/\u6d41\u7a0b\u89c4\u5219\u53c2\u8003",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "\u63a7\u5236\u5854/SSOT/\u6d41\u7a0b\u89c4\u5219\u53c2\u8003",
+                            "href": null
+                        }
+                    ]
+                },
+                "Currentness": {
+                    "id": "dwGo",
+                    "type": "select",
+                    "select": {
+                        "id": "15d31f0a-e829-4543-aff9-ee390d674e8d",
+                        "name": "Active",
+                        "color": "default"
+                    }
+                },
+                "Asset": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI-Harness \u63a7\u5236\u5854 v1",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI-Harness \u63a7\u5236\u5854 v1",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-Harness-v1-33cc68942bed81798285e13524831d9d",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-81e4-8e96-ddbbd65d164e",
+            "created_time": "2026-04-08T16:18:00.000Z",
+            "last_edited_time": "2026-04-08T16:18:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": {
+                "type": "emoji",
+                "emoji": "\ud83e\udd16"
+            },
+            "parent": {
+                "type": "page_id",
+                "page_id": "33cc6894-2bed-8136-b5c9-f9ba5b4b44ec"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "08 AI \u542f\u52a8\u5361",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "08 AI \u542f\u52a8\u5361",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/08-AI-33cc68942bed81e48e96ddbbd65d164e",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-8186-9bf9-c9bdf34501b6",
+            "created_time": "2026-04-08T15:44:00.000Z",
+            "last_edited_time": "2026-04-08T15:44:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "da268ab6-ea15-45d9-81a9-4c0c784053f1"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Branch/PR": {
+                    "id": "%3CQ%7CK",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Acceptance Criteria": {
+                    "id": "GBNn",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI-Harness \u63a7\u5236\u5854 v2 no longer has AI-Harness \u63a7\u5236\u5854 v1 in its ancestor path; Jerry AI CFD OS and its databases remain reachable under the detached subtree; v1 no longer acts as the parent container for the Jerry project tree.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI-Harness \u63a7\u5236\u5854 v2 no longer has AI-Harness \u63a7\u5236\u5854 v1 in its ancestor path; Jerry AI CFD OS and its databases remain reachable under the detached subtree; v1 no longer acts as the parent container for the Jerry project tree.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Canonical Docs": {
+                    "id": "KDgo",
+                    "type": "relation",
+                    "relation": [],
+                    "has_more": false
+                },
+                "Next Step": {
+                    "id": "T%7B%60q",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Isolation is complete. Proceed to independent architecture / acceptance review with Opus 4.6.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Isolation is complete. Proceed to independent architecture / acceptance review with Opus 4.6.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Repo Paths": {
+                    "id": "ZxhQ",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Notion UI move only / no repo file change",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Notion UI move only / no repo file change",
+                            "href": null
+                        }
+                    ]
+                },
+                "Priority": {
+                    "id": "%5Ewt%7D",
+                    "type": "select",
+                    "select": {
+                        "id": "230ba39b-73b2-45a6-bf9a-43c24f4616ed",
+                        "name": "P0",
+                        "color": "red"
+                    }
+                },
+                "Type": {
+                    "id": "nkFq",
+                    "type": "select",
+                    "select": {
+                        "id": "aac5118b-e88c-4a7f-bdc3-d5913e5657e6",
+                        "name": "Governance",
+                        "color": "orange"
+                    }
+                },
+                "Status": {
+                    "id": "rXpn",
+                    "type": "select",
+                    "select": {
+                        "id": "3c55715a-f0c8-430d-bef8-c23bbd949a77",
+                        "name": "Done",
+                        "color": "green"
+                    }
+                },
+                "Phase": {
+                    "id": "zd%3AG",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33cc6894-2bed-81d2-af05-e2d420336c4f"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Last Session": {
+                    "id": "%7BUMy",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33cc6894-2bed-8126-abee-c62063542b01"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Name": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Manually detach AI-Harness \u63a7\u5236\u5854 v2 to a private top-level page",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Manually detach AI-Harness \u63a7\u5236\u5854 v2 to a private top-level page",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/Manually-detach-AI-Harness-v2-to-a-private-top-level-page-33cc68942bed81869bf9c9bdf34501b6",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-8132-ab5c-f60765dc7d19",
+            "created_time": "2026-04-08T14:49:00.000Z",
+            "last_edited_time": "2026-04-08T14:49:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "9f09e0f2-1017-43bd-bcab-763d78c5aacb"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Task": {
+                    "id": "%3AWyL",
+                    "type": "relation",
+                    "relation": [],
+                    "has_more": false
+                },
+                "Decision": {
+                    "id": "%3C%7Djc",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "v1 remains a read-only architecture reference for v2, not a writable operating surface for Jerry AI CFD automation.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "v1 remains a read-only architecture reference for v2, not a writable operating surface for Jerry AI CFD automation.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Impact": {
+                    "id": "OC%5B%7D",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Design ideas can still be borrowed from v1, but state, relations, and automation remain isolated in v2.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Design ideas can still be borrowed from v1, but state, relations, and automation remain isolated in v2.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Phase": {
+                    "id": "Qhx_",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33cc6894-2bed-81d2-af05-e2d420336c4f"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Alternatives": {
+                    "id": "Qpfd",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Continue operating v2 directly under v1 control surfaces; partially reuse v1 project/task databases.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Continue operating v2 directly under v1 control surfaces; partially reuse v1 project/task databases.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Scope": {
+                    "id": "SJXh",
+                    "type": "select",
+                    "select": {
+                        "id": "e44be371-fe34-4d3b-8955-48016b1138f0",
+                        "name": "Project",
+                        "color": "blue"
+                    }
+                },
+                "Status": {
+                    "id": "g%60_p",
+                    "type": "select",
+                    "select": {
+                        "id": "43fdc2a0-26dc-46b6-8604-dfffa8cbd182",
+                        "name": "Accepted",
+                        "color": "green"
+                    }
+                },
+                "Why": {
+                    "id": "kZTV",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "v1 contains active projects and shared historical assets, so reading it for design guidance is safe but writing into it would reintroduce coupling and collision risk.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "v1 contains active projects and shared historical assets, so reading it for design guidance is safe but writing into it would reintroduce coupling and collision risk.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Canonical Follow-up": {
+                    "id": "lT%5ET",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "If v2 ever needs a shared service from v1, define it explicitly as a read-only reference or a separately governed migration.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "If v2 ever needs a shared service from v1, define it explicitly as a read-only reference or a separately governed migration.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Name": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Treat AI-Harness \u63a7\u5236\u5854 v1 as reference-only for v2",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Treat AI-Harness \u63a7\u5236\u5854 v1 as reference-only for v2",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/Treat-AI-Harness-v1-as-reference-only-for-v2-33cc68942bed8132ab5cf60765dc7d19",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-81f6-a080-e4984a161974",
+            "created_time": "2026-04-08T14:34:00.000Z",
+            "last_edited_time": "2026-04-08T14:34:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "da268ab6-ea15-45d9-81a9-4c0c784053f1"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Branch/PR": {
+                    "id": "%3CQ%7CK",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Acceptance Criteria": {
+                    "id": "GBNn",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Root page exists; Phases, Tasks, Sessions, Decisions, and Canonical Docs databases exist; initial seed records are available for recovery.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Root page exists; Phases, Tasks, Sessions, Decisions, and Canonical Docs databases exist; initial seed records are available for recovery.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Canonical Docs": {
+                    "id": "KDgo",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33cc6894-2bed-8156-ae09-da138a795867"
+                        },
+                        {
+                            "id": "33cc6894-2bed-8110-9f8e-e3477eda352c"
+                        },
+                        {
+                            "id": "33cc6894-2bed-817c-888b-da490e1ee57c"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Next Step": {
+                    "id": "T%7B%60q",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Use the active checkpoint and the next ready task to continue daily work without copying a long prompt.",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Use the active checkpoint and the next ready task to continue daily work without copying a long prompt.",
+                            "href": null
+                        }
+                    ]
+                },
+                "Repo Paths": {
+                    "id": "ZxhQ",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Notion workspace; docs/governance canonical index",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Notion workspace; docs/governance canonical index",
+                            "href": null
+                        }
+                    ]
+                },
+                "Priority": {
+                    "id": "%5Ewt%7D",
+                    "type": "select",
+                    "select": {
+                        "id": "230ba39b-73b2-45a6-bf9a-43c24f4616ed",
+                        "name": "P0",
+                        "color": "red"
+                    }
+                },
+                "Type": {
+                    "id": "nkFq",
+                    "type": "select",
+                    "select": {
+                        "id": "afc7dfb8-43d9-4ef0-8752-05498721af68",
+                        "name": "Sync",
+                        "color": "gray"
+                    }
+                },
+                "Status": {
+                    "id": "rXpn",
+                    "type": "select",
+                    "select": {
+                        "id": "3c55715a-f0c8-430d-bef8-c23bbd949a77",
+                        "name": "Done",
+                        "color": "green"
+                    }
+                },
+                "Phase": {
+                    "id": "zd%3AG",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33cc6894-2bed-81d2-af05-e2d420336c4f"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Last Session": {
+                    "id": "%7BUMy",
+                    "type": "relation",
+                    "relation": [],
+                    "has_more": false
+                },
+                "Name": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Bootstrap Jerry AI CFD OS in Notion",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Bootstrap Jerry AI CFD OS in Notion",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/Bootstrap-Jerry-AI-CFD-OS-in-Notion-33cc68942bed81f6a080e4984a161974",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-81a4-8aaa-d5d7762c8e00",
+            "created_time": "2026-04-08T10:20:00.000Z",
+            "last_edited_time": "2026-04-08T10:20:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "b121995f-7789-41d6-ab0c-8f94c10d829a"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Change Summary": {
+                    "id": "%3AhYj",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Initial 5-phase structure",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Initial 5-phase structure",
+                            "href": null
+                        }
+                    ]
+                },
+                "Supersedes": {
+                    "id": "G%5Cp%5C",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Effective Date": {
+                    "id": "Gm%3Ad",
+                    "type": "date",
+                    "date": {
+                        "start": "2026-04-08",
+                        "end": null,
+                        "time_zone": null
+                    }
+                },
+                "Spec ID": {
+                    "id": "IP%3EC",
+                    "type": "unique_id",
+                    "unique_id": {
+                        "prefix": null,
+                        "number": 2
+                    }
+                },
+                "Version": {
+                    "id": "Rhj%7C",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "v1.0",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "v1.0",
+                            "href": null
+                        }
+                    ]
+                },
+                "Scope Type": {
+                    "id": "S%5EbC",
+                    "type": "select",
+                    "select": {
+                        "id": "}>:P",
+                        "name": "Architecture",
+                        "color": "purple"
+                    }
+                },
+                "Linked Project": {
+                    "id": "f%3Cs%40",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33cc6894-2bed-8184-a94e-ed5169156638"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Status": {
+                    "id": "%7DCp~",
+                    "type": "status",
+                    "status": {
+                        "id": "ji[x",
+                        "name": "Active",
+                        "color": "blue"
+                    }
+                },
+                "Risk Notes": {
+                    "id": "~Z_Z",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI-CFD-001: Core Architecture v1.0",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI-CFD-001: Core Architecture v1.0",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-CFD-001-Core-Architecture-v1-0-33cc68942bed81a48aaad5d7762c8e00",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-8130-8a74-d3d9734682bd",
+            "created_time": "2026-04-08T10:20:00.000Z",
+            "last_edited_time": "2026-04-08T10:20:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "b121995f-7789-41d6-ab0c-8f94c10d829a"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Change Summary": {
+                    "id": "%3AhYj",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Initial 5-phase architecture definition",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Initial 5-phase architecture definition",
+                            "href": null
+                        }
+                    ]
+                },
+                "Supersedes": {
+                    "id": "G%5Cp%5C",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Effective Date": {
+                    "id": "Gm%3Ad",
+                    "type": "date",
+                    "date": {
+                        "start": "2026-03-01",
+                        "end": null,
+                        "time_zone": null
+                    }
+                },
+                "Spec ID": {
+                    "id": "IP%3EC",
+                    "type": "unique_id",
+                    "unique_id": {
+                        "prefix": null,
+                        "number": 1
+                    }
+                },
+                "Version": {
+                    "id": "Rhj%7C",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "v1.0",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "v1.0",
+                            "href": null
+                        }
+                    ]
+                },
+                "Scope Type": {
+                    "id": "S%5EbC",
+                    "type": "select",
+                    "select": {
+                        "id": "}>:P",
+                        "name": "Architecture",
+                        "color": "purple"
+                    }
+                },
+                "Linked Project": {
+                    "id": "f%3Cs%40",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33cc6894-2bed-8184-a94e-ed5169156638"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "Status": {
+                    "id": "%7DCp~",
+                    "type": "status",
+                    "status": {
+                        "id": "ji[x",
+                        "name": "Active",
+                        "color": "blue"
+                    }
+                },
+                "Risk Notes": {
+                    "id": "~Z_Z",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI-CFD-001: Core Architecture v1.0",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI-CFD-001: Core Architecture v1.0",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-CFD-001-Core-Architecture-v1-0-33cc68942bed81308a74d3d9734682bd",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-8164-9977-d9ed4cc473f6",
+            "created_time": "2026-04-08T07:00:00.000Z",
+            "last_edited_time": "2026-04-08T08:16:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "f06e6cef-f258-40e8-9409-cf366df6c67e"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "Executor Model": {
+                    "id": "%3ExHw",
+                    "type": "select",
+                    "select": null
+                },
+                "Fallback Model": {
+                    "id": "G%5BqS",
+                    "type": "select",
+                    "select": null
+                },
+                "Failure Reason": {
+                    "id": "K%5DC%3E",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Artifact Link": {
+                    "id": "Q%5EFd",
+                    "type": "url",
+                    "url": null
+                },
+                "Linked Phase": {
+                    "id": "U%3CSm",
+                    "type": "relation",
+                    "relation": [],
+                    "has_more": false
+                },
+                "Last Run Summary": {
+                    "id": "U%7BUI",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "Priority": {
+                    "id": "WW~%3A",
+                    "type": "select",
+                    "select": {
+                        "id": ":Fe@",
+                        "name": "P0",
+                        "color": "red"
+                    }
+                },
+                "Task ID": {
+                    "id": "Zd%40G",
+                    "type": "unique_id",
+                    "unique_id": {
+                        "prefix": null,
+                        "number": 14
+                    }
+                },
+                "Task Type": {
+                    "id": "_TKJ",
+                    "type": "select",
+                    "select": {
+                        "id": "kd[V",
+                        "name": "Documentation",
+                        "color": "yellow"
+                    }
+                },
+                "Task Status": {
+                    "id": "_uRK",
+                    "type": "status",
+                    "status": {
+                        "id": "i\\<f",
+                        "name": "Succeeded",
+                        "color": "green"
+                    }
+                },
+                "Linked Project": {
+                    "id": "eP%5De",
+                    "type": "relation",
+                    "relation": [],
+                    "has_more": false
+                },
+                "Git Branch": {
+                    "id": "qRUW",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "PR Link": {
+                    "id": "u%3EHy",
+                    "type": "url",
+                    "url": null
+                },
+                "Retry Count": {
+                    "id": "~%5BE%7B",
+                    "type": "number",
+                    "number": null
+                },
+                "Task Name": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "\u7edf\u4e00 Phase \u5b9a\u4e49 - \u5bf9\u9f50\u63a7\u5236\u5854\u4e0e AI-CFD-001 \u9700\u6c42\u89c4\u8303",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "\u7edf\u4e00 Phase \u5b9a\u4e49 - \u5bf9\u9f50\u63a7\u5236\u5854\u4e0e AI-CFD-001 \u9700\u6c42\u89c4\u8303",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/Phase-AI-CFD-001-33cc68942bed81649977d9ed4cc473f6",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33cc6894-2bed-81e6-a4cc-d441277b081d",
+            "created_time": "2026-04-08T06:14:00.000Z",
+            "last_edited_time": "2026-04-08T06:14:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "page_id",
+                "page_id": "33cc6894-2bed-8180-b2ff-cbab560274f8"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "\u8fc1\u79fb\u8bb0\u5f55: AI-CFD-001 \u5230\u63a7\u5236\u5854",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "\u8fc1\u79fb\u8bb0\u5f55: AI-CFD-001 \u5230\u63a7\u5236\u5854",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-CFD-001-33cc68942bed81e6a4ccd441277b081d",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33ac6894-2bed-817a-b755-e574f2a79c77",
+            "created_time": "2026-04-06T08:42:00.000Z",
+            "last_edited_time": "2026-04-08T05:29:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "database_id",
+                "database_id": "33ac6894-2bed-8125-97af-e9b90b245e58"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "\u9879\u76ee\u540d\u79f0": {
+                    "id": "%3AFo%5D",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI-CFD \u4eff\u771f\u64cd\u4f5c\u7cfb\u7edf - Well-Harness \u67b6\u6784\u9a8c\u8bc1",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI-CFD \u4eff\u771f\u64cd\u4f5c\u7cfb\u7edf - Well-Harness \u67b6\u6784\u9a8c\u8bc1",
+                            "href": null
+                        }
+                    ]
+                },
+                "\u4ed3\u5e93\u94fe\u63a5": {
+                    "id": "%3DZ%3EA",
+                    "type": "url",
+                    "url": "https://github.com/kogamishinyajerry-ops/notion-cfd-harness"
+                },
+                "\u9700\u6c42\u6587\u6863": {
+                    "id": "%3DZD~",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "\u57fa\u4e8e AI-CFD \u9879\u76ee\u9700\u6c42\u6587\u6863\uff08Phase 1\u20133 \u805a\u7126\u7248\uff09\u3002\u51bb\u7ed3\u603b\u76ee\u6807\uff1a\u505a\u51fa\u4e00\u6761\u4ece\u300c\u81ea\u7136\u8bed\u8a00\u540e\u5904\u7406\u300d\u5230\u300c\u5df2\u5b66\u7b97\u4f8b\u81ea\u52a8\u6267\u884c\u300d\u518d\u5230\u300c\u672a\u77e5\u7b97\u4f8b\u7c7b\u6bd4\u8bd5\u63a2\u300d\u7684\u53d7\u76d1\u7763\u95ed\u73af\u3002Phase 1: Postprocess Copilot + Report Teach Loop\uff08NL\u9a71\u52a8\u540e\u5904\u7406\u6267\u884c+\u77e5\u8bc6\u91c7\u96c6\uff09\u2192 Phase 2: Teach Bench + Supervised Autopilot\uff08\u5df2\u5b66\u7b97\u4f8b\u5168\u6d41\u7a0b\u81ea\u52a8\u6267\u884c+\u7ea0\u504f\u5b66\u4e60\uff09\u2192 Phase 3: Analogical CFD Orchestrator\uff08\u672a\u77e5\u7b97\u4f8b\u7c7b\u6bd4\u8bd5\u63a2+\u4f4e\u6210\u672c\u63a2\u7d22\uff09\u3002Phase 4 \u51bb\u7ed3\uff0c\u53ea\u4fdd\u7559\u6700\u5c0f\u94a9\u5b50\uff08version/evidence/correction/replay\u63a5\u53e3\uff09\u30027\u7c7b\u6838\u5fc3\u5bf9\u8c61\uff1aTaskSpec/ComponentSpec/ProcedureSpec/ReportSpec/EvidenceBundle/CorrectionSpec/AnalogySpec\u3002\u81ea\u52a8\u5316\u6743\u9650 L0\u5efa\u8bae\u2192L1\u8349\u6848\u2192L2\u53d7\u76d1\u7763\u6267\u884c\u2192L3\u53d7\u9650\u63a2\u7d22\u3002CorrectionSpec \u4f5c\u4e3a\u5b66\u4e60\u4e3b\u901a\u9053\u3002\u53cc\u5468 demo \u8282\u594f + Stop/Go \u673a\u5236\u3002",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "\u57fa\u4e8e AI-CFD \u9879\u76ee\u9700\u6c42\u6587\u6863\uff08Phase 1\u20133 \u805a\u7126\u7248\uff09\u3002\u51bb\u7ed3\u603b\u76ee\u6807\uff1a\u505a\u51fa\u4e00\u6761\u4ece\u300c\u81ea\u7136\u8bed\u8a00\u540e\u5904\u7406\u300d\u5230\u300c\u5df2\u5b66\u7b97\u4f8b\u81ea\u52a8\u6267\u884c\u300d\u518d\u5230\u300c\u672a\u77e5\u7b97\u4f8b\u7c7b\u6bd4\u8bd5\u63a2\u300d\u7684\u53d7\u76d1\u7763\u95ed\u73af\u3002Phase 1: Postprocess Copilot + Report Teach Loop\uff08NL\u9a71\u52a8\u540e\u5904\u7406\u6267\u884c+\u77e5\u8bc6\u91c7\u96c6\uff09\u2192 Phase 2: Teach Bench + Supervised Autopilot\uff08\u5df2\u5b66\u7b97\u4f8b\u5168\u6d41\u7a0b\u81ea\u52a8\u6267\u884c+\u7ea0\u504f\u5b66\u4e60\uff09\u2192 Phase 3: Analogical CFD Orchestrator\uff08\u672a\u77e5\u7b97\u4f8b\u7c7b\u6bd4\u8bd5\u63a2+\u4f4e\u6210\u672c\u63a2\u7d22\uff09\u3002Phase 4 \u51bb\u7ed3\uff0c\u53ea\u4fdd\u7559\u6700\u5c0f\u94a9\u5b50\uff08version/evidence/correction/replay\u63a5\u53e3\uff09\u30027\u7c7b\u6838\u5fc3\u5bf9\u8c61\uff1aTaskSpec/ComponentSpec/ProcedureSpec/ReportSpec/EvidenceBundle/CorrectionSpec/AnalogySpec\u3002\u81ea\u52a8\u5316\u6743\u9650 L0\u5efa\u8bae\u2192L1\u8349\u6848\u2192L2\u53d7\u76d1\u7763\u6267\u884c\u2192L3\u53d7\u9650\u63a2\u7d22\u3002CorrectionSpec \u4f5c\u4e3a\u5b66\u4e60\u4e3b\u901a\u9053\u3002\u53cc\u5468 demo \u8282\u594f + Stop/Go \u673a\u5236\u3002",
+                            "href": null
+                        }
+                    ]
+                },
+                "\u6267\u884c\u65e5\u5fd7": {
+                    "id": "%40r%3E%60",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "[ARCHIVED] 13 \u6761\u65e7\u8bb0\u5f55\u5df2\u5f52\u6863 (2026-04-07 \u810f\u6570\u636e\u6e05\u7406)\n[2026-04-07 10",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "[ARCHIVED] 13 \u6761\u65e7\u8bb0\u5f55\u5df2\u5f52\u6863 (2026-04-07 \u810f\u6570\u636e\u6e05\u7406)\n[2026-04-07 10",
+                            "href": null
+                        },
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": ":51:",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": ":51:",
+                            "href": null
+                        },
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "00] M1 \u91cc\u7a0b\u7891\u6536\u5c3e\u5b8c\u6210 | M1-1(\u2705)+M1-2(\u2705)+M1-3(\u2705) \u5168\u90e8\u5b8c\u6210 | 97 tests PASS | Evidence\u6c89\u6dc0\u5b8c\u6210 | \u6a21\u578b\u8def\u7531\u8868\u5df2\u540c\u6b65\u81f3Notion\n[2026-04-07 11",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "00] M1 \u91cc\u7a0b\u7891\u6536\u5c3e\u5b8c\u6210 | M1-1(\u2705)+M1-2(\u2705)+M1-3(\u2705) \u5168\u90e8\u5b8c\u6210 | 97 tests PASS | Evidence\u6c89\u6dc0\u5b8c\u6210 | \u6a21\u578b\u8def\u7531\u8868\u5df2\u540c\u6b65\u81f3Notion\n[2026-04-07 11",
+                            "href": null
+                        },
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": ":57:",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": ":57:",
+                            "href": null
+                        },
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "44] GitHub \u4ed3\u5e93\u5df2\u521b\u5efa | ",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "44] GitHub \u4ed3\u5e93\u5df2\u521b\u5efa | ",
+                            "href": null
+                        },
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "https://github.com/kogamishinyajerry-ops/notion-cfd-harness",
+                                "link": {
+                                    "url": "https://github.com/kogamishinyajerry-ops/notion-cfd-harness"
+                                }
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "https://github.com/kogamishinyajerry-ops/notion-cfd-harness",
+                            "href": "https://github.com/kogamishinyajerry-ops/notion-cfd-harness"
+                        },
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": " | commit: ece698c | \u4ee3\u7801\u771f\u76f8\u7ba1\u63a7\u542f\u7528\n[2026-04-08 02:00] ROUTE_CORRECTION | v1\u2192v2\u8def\u7ebf\u5bf9\u9f50 | Phase 1\u91cd\u5b9a\u4e49\u4e3a\u77e5\u8bc6\u91c7\u96c6\u5668\n[2026-04-08 03:40] ROUTE_CORRECTION | v2\u2192\u805a\u7126\u7248\u5bf9\u9f50 | Phase 1\u5347\u7ea7\u4e3aNL Copilot + CorrectionSpec\u4e3b\u901a\u9053 + L0-L3\u6743\u9650\n[2026-04-08 10:47] PHASE1_APPROVED | tests=357 ALL PASSED | P0\u00d73 + P1\u00d73 \u5168\u90e8\u2705 | \u6279\u51c6\u8fdb\u5165Phase 2 | \u81ea\u52a8\u5316\u6743\u9650\u5efa\u8bae: L0\u2192L1",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": " | commit: ece698c | \u4ee3\u7801\u771f\u76f8\u7ba1\u63a7\u542f\u7528\n[2026-04-08 02:00] ROUTE_CORRECTION | v1\u2192v2\u8def\u7ebf\u5bf9\u9f50 | Phase 1\u91cd\u5b9a\u4e49\u4e3a\u77e5\u8bc6\u91c7\u96c6\u5668\n[2026-04-08 03:40] ROUTE_CORRECTION | v2\u2192\u805a\u7126\u7248\u5bf9\u9f50 | Phase 1\u5347\u7ea7\u4e3aNL Copilot + CorrectionSpec\u4e3b\u901a\u9053 + L0-L3\u6743\u9650\n[2026-04-08 10:47] PHASE1_APPROVED | tests=357 ALL PASSED | P0\u00d73 + P1\u00d73 \u5168\u90e8\u2705 | \u6279\u51c6\u8fdb\u5165Phase 2 | \u81ea\u52a8\u5316\u6743\u9650\u5efa\u8bae: L0\u2192L1",
+                            "href": null
+                        }
+                    ]
+                },
+                "\u5b50\u4efb\u52a1": {
+                    "id": "%40u%3E%5C",
+                    "type": "relation",
+                    "relation": [
+                        {
+                            "id": "33bc6894-2bed-8122-9f90-cbb5ec85baf8"
+                        }
+                    ],
+                    "has_more": false
+                },
+                "phase\u7f16\u53f7": {
+                    "id": "OFNN",
+                    "type": "number",
+                    "number": null
+                },
+                "\u7236\u9879\u76ee": {
+                    "id": "V%3ERr",
+                    "type": "relation",
+                    "relation": [],
+                    "has_more": false
+                },
+                "\u5f00\u53d1\u89c4\u5212": {
+                    "id": "Vpu%3B",
+                    "type": "rich_text",
+                    "rich_text": []
+                },
+                "phase\u7ed3\u675f\u65f6\u95f4": {
+                    "id": "XA%40F",
+                    "type": "date",
+                    "date": null
+                },
+                "\u6267\u884cPlane": {
+                    "id": "Y%7BvE",
+                    "type": "select",
+                    "select": {
+                        "id": "652f50d3-8914-4b9e-999f-64c0b5280321",
+                        "name": "\u63a7\u5236\u5e73\u9762",
+                        "color": "blue"
+                    }
+                },
+                "\u9a8c\u6536\u6807\u51c6": {
+                    "id": "%5CH_O",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Phase 1 \u9a8c\u6536\uff08\u805a\u7126\u7248\uff09\uff1a\n1. \u5de5\u7a0b\u5e08\u8bf4\u4e00\u53e5\u81ea\u7136\u8bed\u8a00\uff0c\u7cfb\u7edf\u80fd\u81ea\u52a8\u5b8c\u6210\u4e00\u7ec4\u540e\u5904\u7406\u52a8\u4f5c\uff08\u4e0d\u53ea\u662f\u8bb0\u5f55\uff09\n2. \u7cfb\u7edf\u80fd\u751f\u6210\u4e00\u7248\u53ef\u5ba1\u67e5\u7684\u62a5\u544a\u8349\u6848\uff08\u542b\u56fe\u8868+\u8868\u683c+\u9875\u9762\u987a\u5e8f+\u89e3\u91ca\u8349\u6848\uff09\n3. \u5de5\u7a0b\u5e08\u4fee\u6539\u540e\uff0c\u7cfb\u7edf\u80fd\u8bb0\u5f55\u5e76\u5b66\u4e60\uff08ReportSpec\u5019\u9009+CorrectionSpec\u5019\u9009+Procedure\u8bc1\u636e\u7247\u6bb5\uff09\n4. \u540c\u7c7bcase\u62a5\u544a\u56de\u653e\u6210\u529f\u7387\u8fbe\u5230\u53ef\u63a5\u53d7\u6c34\u5e73\n5. NL\u540e\u5904\u7406\u52a8\u4f5c\u6267\u884c\u7a33\u5b9a\n6. \u5de5\u7a0b\u5e08\u4fee\u6539\u80fd\u88ab\u7ed3\u6784\u5316\u8bb0\u5f55\n7. \u81f3\u5c11\u5f62\u6210\u9996\u6279\u7a33\u5b9a\u7684ReportSpec\u5019\u9009\u96c6\n\n\u8fdb\u5165Phase 2\u7684\u786c\u6027\u95e8\u69db\uff1a\u4ee5\u4e0a7\u6761\u5168\u90e8\u8fbe\u6807\uff0c\u5426\u5219\u505c\u5728Phase 1\u3002",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Phase 1 \u9a8c\u6536\uff08\u805a\u7126\u7248\uff09\uff1a\n1. \u5de5\u7a0b\u5e08\u8bf4\u4e00\u53e5\u81ea\u7136\u8bed\u8a00\uff0c\u7cfb\u7edf\u80fd\u81ea\u52a8\u5b8c\u6210\u4e00\u7ec4\u540e\u5904\u7406\u52a8\u4f5c\uff08\u4e0d\u53ea\u662f\u8bb0\u5f55\uff09\n2. \u7cfb\u7edf\u80fd\u751f\u6210\u4e00\u7248\u53ef\u5ba1\u67e5\u7684\u62a5\u544a\u8349\u6848\uff08\u542b\u56fe\u8868+\u8868\u683c+\u9875\u9762\u987a\u5e8f+\u89e3\u91ca\u8349\u6848\uff09\n3. \u5de5\u7a0b\u5e08\u4fee\u6539\u540e\uff0c\u7cfb\u7edf\u80fd\u8bb0\u5f55\u5e76\u5b66\u4e60\uff08ReportSpec\u5019\u9009+CorrectionSpec\u5019\u9009+Procedure\u8bc1\u636e\u7247\u6bb5\uff09\n4. \u540c\u7c7bcase\u62a5\u544a\u56de\u653e\u6210\u529f\u7387\u8fbe\u5230\u53ef\u63a5\u53d7\u6c34\u5e73\n5. NL\u540e\u5904\u7406\u52a8\u4f5c\u6267\u884c\u7a33\u5b9a\n6. \u5de5\u7a0b\u5e08\u4fee\u6539\u80fd\u88ab\u7ed3\u6784\u5316\u8bb0\u5f55\n7. \u81f3\u5c11\u5f62\u6210\u9996\u6279\u7a33\u5b9a\u7684ReportSpec\u5019\u9009\u96c6\n\n\u8fdb\u5165Phase 2\u7684\u786c\u6027\u95e8\u69db\uff1a\u4ee5\u4e0a7\u6761\u5168\u90e8\u8fbe\u6807\uff0c\u5426\u5219\u505c\u5728Phase 1\u3002",
+                            "href": null
+                        }
+                    ]
+                },
+                "\u5ba1\u67e5\u62a5\u544a": {
+                    "id": "_OC%5B",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "[2026-04-08 10:47] PHASE1_FINAL_REVIEW | verdict=APPROVED | score=8.4/10 | modularity=8.5 | extensibility=8 | maintainability=8 | testability=9 | tests=357 ALL PASSED | P0-1=\u2705 Visualization matplotlib\u771f\u5b9e\u8def\u5f84 | P0-2=\u2705 Phase1Output 5\u7c7b\u4ea7\u51fa\u7269\u5b8c\u6574 | P0-3=\u2705 \u540e\u5411\u53f0\u9636E2E\u771f\u5b9e\u8def\u5f84 | P1-1=\u2705 Gate\u7f16\u53f7G1-P1~G4-P1\u7edf\u4e00 | P1-2=\u2705 CorrectionSpec Gate BLOCK\u7ea7 | P1-3=\u2705 NL\u89e3\u6790\u7b56\u7565\u6587\u6863\u5316 | \u6279\u51c6\u6761\u4ef6=\u5168\u90e8\u6ee1\u8db3 | \u7ed3\u8bba=\u6279\u51c6\u8fdb\u5165Phase 2 | reviewer=CFDJerry(Notion AI)",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "[2026-04-08 10:47] PHASE1_FINAL_REVIEW | verdict=APPROVED | score=8.4/10 | modularity=8.5 | extensibility=8 | maintainability=8 | testability=9 | tests=357 ALL PASSED | P0-1=\u2705 Visualization matplotlib\u771f\u5b9e\u8def\u5f84 | P0-2=\u2705 Phase1Output 5\u7c7b\u4ea7\u51fa\u7269\u5b8c\u6574 | P0-3=\u2705 \u540e\u5411\u53f0\u9636E2E\u771f\u5b9e\u8def\u5f84 | P1-1=\u2705 Gate\u7f16\u53f7G1-P1~G4-P1\u7edf\u4e00 | P1-2=\u2705 CorrectionSpec Gate BLOCK\u7ea7 | P1-3=\u2705 NL\u89e3\u6790\u7b56\u7565\u6587\u6863\u5316 | \u6279\u51c6\u6761\u4ef6=\u5168\u90e8\u6ee1\u8db3 | \u7ed3\u8bba=\u6279\u51c6\u8fdb\u5165Phase 2 | reviewer=CFDJerry(Notion AI)",
+                            "href": null
+                        }
+                    ]
+                },
+                "Phase": {
+                    "id": "fbXu",
+                    "type": "select",
+                    "select": {
+                        "id": "4405372a-f36c-4e09-8050-8b1b34e0858d",
+                        "name": "Phase1-Copilot",
+                        "color": "gray"
+                    }
+                },
+                "Harness\u89c4\u8303": {
+                    "id": "fv%7DA",
+                    "type": "rich_text",
+                    "rich_text": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "Phase 1\u20133 \u805a\u7126\u7248\u89c4\u8303\uff1a(1) \u4e0d\u505a\u4f01\u4e1a\u7ea7\u77e5\u8bc6\u5e73\u53f0/\u591a\u56e2\u961f\u6743\u9650/\u77e5\u8bc6\u56fe\u8c31/\u5927\u7ba1\u7406\u540e\u53f0/\u65e0\u4eba\u503c\u5b88\u4ea4\u4ed8/Phase 4\u5168\u5e93\u8fc1\u79fb\uff1b(2) 7\u6838\u5fc3\u5bf9\u8c61\u7ea6\u675f\u2014\u2014\u6240\u6709\u6a21\u5757\u53ea\u8bfb\u5199 TaskSpec/ComponentSpec/ProcedureSpec/ReportSpec/EvidenceBundle/CorrectionSpec/AnalogySpec\uff0c\u4e0d\u5141\u8bb8\u5230\u5904\u585e\u81ea\u7531\u6587\u672c\u903b\u8f91\uff1b(3) \u81ea\u52a8\u5316\u6743\u9650 L0\u2192L1\u2192L2\u2192L3 \u9010\u7ea7\u5347\u7ea7\uff0c\u9ed8\u8ba4L0\uff0c\u5347\u7ea7\u987bbenchmark\u901a\u8fc7+correction\u6536\u655b+\u5de5\u7a0b\u5e08\u6388\u6743\uff1b(4) CorrectionSpec\u4f5c\u4e3a\u5b66\u4e60\u4e3b\u901a\u9053\u2014\u2014\u4efb\u4f55\u4eba\u5de5\u53d1\u73b0\u7684\u95ee\u9898\u4e0d\u80fd\u53ea\u6539\u7ed3\u679c\uff0c\u5fc5\u987b\u7559CorrectionSpec\uff1b(5) \u9ec4\u91d1\u6837\u677f\u96c6\u5f3a\u5236\u89c4\u5219\u2014\u2014\u6ca1\u8fc7replay\u4e0d\u51c6\u63d0\u5347\u6743\u9650\uff0c\u65b0\u77e5\u8bc6\u5fc5\u987b\u7ed1\u5b9a\u6837\u677f\uff0c\u7c7b\u6bd4\u6539\u52a8\u5148\u5728\u6837\u677f\u6d4b\u8bd5\uff1b(6) \u53cc\u5468demo\u8282\u594f+Stop/Go\u673a\u5236+\u6bcf\u8f6e\u8bc4\u5ba15\u95ee\u3002",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "Phase 1\u20133 \u805a\u7126\u7248\u89c4\u8303\uff1a(1) \u4e0d\u505a\u4f01\u4e1a\u7ea7\u77e5\u8bc6\u5e73\u53f0/\u591a\u56e2\u961f\u6743\u9650/\u77e5\u8bc6\u56fe\u8c31/\u5927\u7ba1\u7406\u540e\u53f0/\u65e0\u4eba\u503c\u5b88\u4ea4\u4ed8/Phase 4\u5168\u5e93\u8fc1\u79fb\uff1b(2) 7\u6838\u5fc3\u5bf9\u8c61\u7ea6\u675f\u2014\u2014\u6240\u6709\u6a21\u5757\u53ea\u8bfb\u5199 TaskSpec/ComponentSpec/ProcedureSpec/ReportSpec/EvidenceBundle/CorrectionSpec/AnalogySpec\uff0c\u4e0d\u5141\u8bb8\u5230\u5904\u585e\u81ea\u7531\u6587\u672c\u903b\u8f91\uff1b(3) \u81ea\u52a8\u5316\u6743\u9650 L0\u2192L1\u2192L2\u2192L3 \u9010\u7ea7\u5347\u7ea7\uff0c\u9ed8\u8ba4L0\uff0c\u5347\u7ea7\u987bbenchmark\u901a\u8fc7+correction\u6536\u655b+\u5de5\u7a0b\u5e08\u6388\u6743\uff1b(4) CorrectionSpec\u4f5c\u4e3a\u5b66\u4e60\u4e3b\u901a\u9053\u2014\u2014\u4efb\u4f55\u4eba\u5de5\u53d1\u73b0\u7684\u95ee\u9898\u4e0d\u80fd\u53ea\u6539\u7ed3\u679c\uff0c\u5fc5\u987b\u7559CorrectionSpec\uff1b(5) \u9ec4\u91d1\u6837\u677f\u96c6\u5f3a\u5236\u89c4\u5219\u2014\u2014\u6ca1\u8fc7replay\u4e0d\u51c6\u63d0\u5347\u6743\u9650\uff0c\u65b0\u77e5\u8bc6\u5fc5\u987b\u7ed1\u5b9a\u6837\u677f\uff0c\u7c7b\u6bd4\u6539\u52a8\u5148\u5728\u6837\u677f\u6d4b\u8bd5\uff1b(6) \u53cc\u5468demo\u8282\u594f+Stop/Go\u673a\u5236+\u6bcf\u8f6e\u8bc4\u5ba15\u95ee\u3002",
+                            "href": null
+                        }
+                    ]
+                },
+                "Gate\u8282\u70b9": {
+                    "id": "lWkX",
+                    "type": "select",
+                    "select": null
+                },
+                "phase\u5f00\u59cb\u65f6\u95f4": {
+                    "id": "uwlC",
+                    "type": "date",
+                    "date": null
+                },
+                "phase\u72b6\u6001": {
+                    "id": "w%5EHG",
+                    "type": "status",
+                    "status": {
+                        "id": "161ee42f-219c-4537-bc19-7bf8ab946384",
+                        "name": "\u5df2\u901a\u8fc7",
+                        "color": "green"
+                    }
+                },
+                "\u6570\u636e\u5bf9\u8c61": {
+                    "id": "zsFv",
+                    "type": "select",
+                    "select": null
+                },
+                "\u9879\u76eeID": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "AI-CFD-001",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "AI-CFD-001",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/AI-CFD-001-33ac68942bed817ab755e574f2a79c77",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33ac6894-2bed-815b-bd96-fbabbbfb6587",
+            "created_time": "2026-04-06T08:25:00.000Z",
+            "last_edited_time": "2026-04-06T11:12:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "2fcd872b-594c-811a-9316-0002a12b5653"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "page_id",
+                "page_id": "2fcc6894-2bed-8197-b0b1-d2f384f2ebff"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "\ud83d\udcd6 Well-Harness \u7f16\u6392\u624b\u518c",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "\ud83d\udcd6 Well-Harness \u7f16\u6392\u624b\u518c",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/Well-Harness-33ac68942bed815bbd96fbabbbfb6587",
+            "public_url": null,
+            "archived": false
+        },
+        {
+            "object": "page",
+            "id": "33ac6894-2bed-81bc-95fa-f7b2cf35bbc4",
+            "created_time": "2026-04-06T08:25:00.000Z",
+            "last_edited_time": "2026-04-06T08:25:00.000Z",
+            "created_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "last_edited_by": {
+                "object": "user",
+                "id": "33ac6894-2bed-811b-8268-002723916c2e"
+            },
+            "cover": null,
+            "icon": null,
+            "parent": {
+                "type": "page_id",
+                "page_id": "2fcc6894-2bed-8197-b0b1-d2f384f2ebff"
+            },
+            "in_trash": false,
+            "is_archived": false,
+            "is_locked": false,
+            "properties": {
+                "title": {
+                    "id": "title",
+                    "type": "title",
+                    "title": [
+                        {
+                            "type": "text",
+                            "text": {
+                                "content": "\ud83d\udcd6 Well-Harness \u7f16\u6392\u624b\u518c",
+                                "link": null
+                            },
+                            "annotations": {
+                                "bold": false,
+                                "italic": false,
+                                "strikethrough": false,
+                                "underline": false,
+                                "code": false,
+                                "color": "default"
+                            },
+                            "plain_text": "\ud83d\udcd6 Well-Harness \u7f16\u6392\u624b\u518c",
+                            "href": null
+                        }
+                    ]
+                }
+            },
+            "url": "https://www.notion.so/Well-Harness-33ac68942bed81bc95faf7b2cf35bbc4",
+            "public_url": null,
+            "archived": false
+        }
+    ],
+    "next_cursor": null,
+    "has_more": false,
+    "type": "page_or_database",
+    "page_or_database": {},
+    "request_id": "b4e5d39a-c45d-483a-96eb-207e1748f0d1"
+}

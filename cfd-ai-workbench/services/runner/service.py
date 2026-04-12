@@ -7,7 +7,7 @@ import logging
 import uuid
 from datetime import datetime
 from pathlib import Path
-from typing import Optional, TYPE_CHECKING
+from typing import Any, Dict, Optional, TYPE_CHECKING
 
 from sqlalchemy.orm import Session
 
@@ -141,6 +141,360 @@ class RunnerService:
                 db.rollback()
             return False
 
+    def run_preflight(
+        self,
+        case_id: int,
+        case_dir: Path,
+        db: Optional["Session"],
+        case_status: str,
+        physics_plan_path: Optional[Path] = None,
+        case_manifest_path: Optional[Path] = None,
+        extra_required_files: Optional[list] = None,
+    ):
+        """
+        Run preflight validation before solver execution.
+
+        Args:
+            case_id: Case identifier
+            case_dir: Path to the OpenFOAM case directory
+            db: Database session (optional, used for governance)
+            case_status: Current case status string
+            physics_plan_path: Optional path to physics_plan.json
+            case_manifest_path: Optional path to case_manifest.json
+            extra_required_files: Optional list of extra required file paths
+
+        Returns:
+            PreflightReport with validation results
+        """
+        from services.preflight import PreflightService
+
+        gov = get_governance(db, "preflight") if db else None
+        service = PreflightService(artifact_store=self._get_artifact_store())
+        return service.run_governed(
+            case_id=case_id,
+            case_status=case_status,
+            case_directory=case_dir,
+            db=db,
+            governance=gov,
+            physics_plan_path=physics_plan_path,
+            case_manifest_path=case_manifest_path,
+            extra_required_files=extra_required_files,
+        )
+
+    def run_mesh_validation(
+        self,
+        case_id: int,
+        case_dir: Path,
+        db: Optional["Session"],
+        case_status: str,
+        checkmesh_output: Optional[str] = None,
+        metrics: Optional[Dict[str, Any]] = None,
+    ):
+        """
+        Run mesh validation before solver execution.
+
+        Args:
+            case_id: Case identifier
+            case_dir: Path to the OpenFOAM case directory
+            db: Database session (optional, used for governance)
+            case_status: Current case status string
+            checkmesh_output: Raw checkMesh stdout/stderr text (optional)
+            metrics: Pre-parsed mesh quality dict from RuntimeMonitor.check_mesh_quality() (optional)
+
+        Returns:
+            MeshValidationReport with validation results
+        """
+        from services.mesh_validation import MeshValidationService
+
+        gov = get_governance(db, "mesh_validation") if db else None
+        service = MeshValidationService(artifact_store=self._get_artifact_store())
+        return service.run_governed(
+            case_id=case_id,
+            case_status=case_status,
+            case_directory=case_dir,
+            db=db,
+            governance=gov,
+            checkmesh_output=checkmesh_output,
+            metrics=metrics,
+        )
+
+    def run_numerics_validation(
+        self,
+        case_id: int,
+        db: Optional["Session"],
+        case_status: str,
+        session_id: str,
+        runtime_status: Optional[Dict[str, Any]] = None,
+        residual_summary: Optional[Dict[str, Any]] = None,
+    ):
+        """
+        Run numerics validation after solver execution.
+
+        Args:
+            case_id: Case identifier
+            db: Database session (optional, used for governance)
+            case_status: Current case status string
+            session_id: Session identifier for this run
+            runtime_status: Runtime status dict from RuntimeMonitor
+            residual_summary: Residual summary dict from RuntimeMonitor
+
+        Returns:
+            NumericsValidationReport with validation results
+        """
+        from services.numerics_validation import NumericsValidationService
+
+        gov = get_governance(db, "numerics_validation") if db else None
+        service = NumericsValidationService(artifact_store=self._get_artifact_store())
+        report = service.run_governed(
+            case_id=case_id,
+            case_status=case_status,
+            session_id=session_id,
+            db=db,
+            governance=gov,
+            runtime_status=runtime_status,
+            residual_summary=residual_summary,
+        )
+        self._trigger_intervention_for_qa_outcome(
+            case_id=case_id,
+            stage="numerics_validation",
+            qa_report=report,
+            db=db,
+        )
+        return report
+
+    def run_physics_validation(
+        self,
+        case_id: int,
+        db: Optional["Session"],
+        case_status: str,
+        session_id: str,
+        runtime_status: Optional[Dict[str, Any]] = None,
+        residual_summary: Optional[Dict[str, Any]] = None,
+        forces_summary: Optional[Dict[str, Any]] = None,
+    ):
+        """
+        Run physics validation after numerics validation passes.
+
+        This is the post-numerics QA gate: numerically valid does not mean physically
+        credible. This service checks mass balance, force coefficients, non-physical
+        markers, and boundary consistency.
+
+        Args:
+            case_id: Case identifier
+            db: Database session (optional, used for governance)
+            case_status: Current case status string (expected: "numerically_valid")
+            session_id: Session identifier for this run
+            runtime_status: Runtime status dict from RuntimeMonitor
+            residual_summary: Residual summary dict from RuntimeMonitor
+            forces_summary: Optional forces/forceCoeffs summary from postprocessor
+
+        Returns:
+            PhysicsValidationReport with validation results
+        """
+        from services.physics_validation import PhysicsValidationService
+
+        gov = get_governance(db, "physics_validation") if db else None
+        service = PhysicsValidationService(artifact_store=self._get_artifact_store())
+        report = service.run_governed(
+            case_id=case_id,
+            case_status=case_status,
+            session_id=session_id,
+            db=db,
+            governance=gov,
+            runtime_status=runtime_status,
+            residual_summary=residual_summary,
+            forces_summary=forces_summary,
+        )
+        self._trigger_intervention_for_qa_outcome(
+            case_id=case_id,
+            stage="physics_validation",
+            qa_report=report,
+            db=db,
+        )
+        return report
+
+    def run_objective_validation(
+        self,
+        case_id: int,
+        db: Optional["Session"],
+        case_status: str,
+        session_id: str,
+        forces_summary: Optional[Dict[str, Any]] = None,
+        physics_report: Optional[Dict[str, Any]] = None,
+        numerics_report: Optional[Dict[str, Any]] = None,
+        objective_specs: Optional[List[Dict[str, Any]]] = None,
+    ):
+        """
+        Run objective validation after physics validation passes.
+
+        This is the post-physics QA gate: physically valid does not mean mission
+        complete. This service checks whether the run satisfied its stated engineering
+        objectives (e.g., Cd <= 0.02, Cl >= 0.5).
+
+        Routing:
+          - All blocking objectives PASS → can_proceed=True → state → reviewed
+          - Any blocking objective FAIL → can_proceed=False → state → needs_review
+          - Objective spec absent → advisory WARNING (if allow_missing_spec=True)
+                                  OR blocking FAIL (if allow_missing_spec=False)
+
+        Args:
+            case_id: Case identifier
+            db: Database session (optional, used for governance)
+            case_status: Current case status string (expected: "physically_valid")
+            session_id: Session identifier for this run
+            forces_summary: Forces/forceCoeffs summary from RuntimeMonitor
+            physics_report: Physics validation report dict (for metric context)
+            numerics_report: Numerics validation report dict (for metric context)
+            objective_specs: Explicit list of objective specs as dicts
+
+        Returns:
+            ObjectiveValidationReport with validation results
+        """
+        from services.objective_validation import ObjectiveValidationService
+
+        gov = get_governance(db, "objective_validation") if db else None
+        service = ObjectiveValidationService(artifact_store=self._get_artifact_store())
+        report = service.run_governed(
+            case_id=case_id,
+            case_status=case_status,
+            session_id=session_id,
+            db=db,
+            governance=gov,
+            forces_summary=forces_summary,
+            physics_report=physics_report,
+            numerics_report=numerics_report,
+            objective_specs=objective_specs,
+        )
+        self._trigger_intervention_for_qa_outcome(
+            case_id=case_id,
+            stage="objective_validation",
+            qa_report=report,
+            db=db,
+        )
+        return report
+
+    def _trigger_intervention_for_qa_outcome(
+        self,
+        *,
+        case_id: int,
+        stage: str,
+        qa_report: Any,
+        db: Optional["Session"],
+    ):
+        """Trigger advisory intervention only for recoverable QA outcomes that land in needs_review."""
+        if db is None or qa_report is None:
+            return None
+
+        from services.intervention import InterventionService
+
+        gov = get_governance(db, "intervention")
+        service = InterventionService(artifact_store=self._get_artifact_store())
+        try:
+            bundle = service.trigger_for_qa_outcome(
+                case_id=case_id,
+                stage=stage,
+                qa_report=qa_report,
+                db=db,
+                governance=gov,
+            )
+        except Exception:
+            logger.warning(
+                "Advisory intervention analysis failed for case %s at stage %s; preserving the core QA outcome.",
+                case_id,
+                stage,
+                exc_info=True,
+            )
+            return None
+        if bundle is None:
+            return None
+
+        from services.intervention import InterventionPolicyService, RecoveryPlaybookSelector
+        from core.domain.models import Case
+
+        case_obj = db.query(Case).filter(Case.id == case_id).first()
+        if case_obj is None:
+            return bundle
+
+        policy_gov = get_governance(db, "intervention_policy")
+        policy_service = InterventionPolicyService(artifact_store=self._get_artifact_store())
+        try:
+            policy_decision = policy_service.run_governed(
+                case_id=case_id,
+                project_id=case_obj.project_id,
+                stage=stage,
+                case_status=case_obj.status,
+                db=db,
+                governance=policy_gov,
+                intervention_bundle=bundle,
+            )
+        except Exception:
+            logger.warning(
+                "Advisory intervention policy evaluation failed for case %s at stage %s; preserving the core QA outcome.",
+                case_id,
+                stage,
+                exc_info=True,
+            )
+            return bundle
+        selector_gov = get_governance(db, "recovery_playbook_selector")
+        selector = RecoveryPlaybookSelector(artifact_store=self._get_artifact_store())
+        try:
+            selector.run_governed(
+                case_id=case_id,
+                project_id=case_obj.project_id,
+                stage=stage,
+                case_status=case_obj.status,
+                db=db,
+                governance=selector_gov,
+                policy_decision=policy_decision,
+            )
+        except Exception:
+            logger.warning(
+                "Advisory recovery playbook selection failed for case %s at stage %s; preserving the core QA outcome.",
+                case_id,
+                stage,
+                exc_info=True,
+            )
+        return bundle
+
+    def record_operator_approval(
+        self,
+        *,
+        case_id: int,
+        db: Optional["Session"],
+        stage: str,
+        operator_decision: str,
+        notes: Optional[str] = None,
+        acknowledged_by: Optional[str] = None,
+        operator_identity: Optional[Dict[str, Any]] = None,
+        acknowledged_at: Optional[datetime] = None,
+    ):
+        """Record an explicit operator acknowledgement after recovery playbook selection."""
+        if db is None:
+            raise ValueError("A database session is required to record an operator approval decision.")
+
+        from core.domain.models import Case
+        from services.intervention import OperatorApprovalService
+
+        case_obj = db.query(Case).filter(Case.id == case_id).first()
+        if case_obj is None:
+            raise ValueError(f"Case {case_id} was not found; cannot record operator approval.")
+
+        gov = get_governance(db, "operator_approval")
+        service = OperatorApprovalService(artifact_store=self._get_artifact_store())
+        return service.run_governed(
+            case_id=case_id,
+            project_id=case_obj.project_id,
+            stage=stage,
+            case_status=str(case_obj.status),
+            operator_decision=operator_decision,
+            notes=notes,
+            acknowledged_by=acknowledged_by,
+            operator_identity=operator_identity,
+            acknowledged_at=acknowledged_at,
+            db=db,
+            governance=gov,
+        )
+
     def run_checkmesh(
         self,
         case_id: int,
@@ -267,6 +621,9 @@ class RunnerService:
         db: Session,
         solver_name: str = "simpleFoam",
         run_config: Optional[RunConfig] = None,
+        skip_preflight: bool = False,
+        skip_mesh_validation: bool = False,
+        mesh_metrics: Optional[Dict[str, Any]] = None,
     ) -> RunSessionRecord:
         """
         Execute OpenFOAM solver on the case directory.
@@ -277,14 +634,131 @@ class RunnerService:
             db: Database session for governance
             solver_name: Name of the solver (simpleFoam, pimpleFoam)
             run_config: Optional run configuration
+            skip_preflight: If True, skip preflight gate (default False = preflight required)
+            skip_mesh_validation: If True, skip mesh validation gate (default False = mesh validation required)
+            mesh_metrics: Pre-parsed mesh quality dict from RuntimeMonitor.check_mesh_quality().
+                          Required if skip_mesh_validation is False.
 
         Returns:
             RunSessionRecord with execution results
+
+        Raises:
+            RuntimeError: If preflight fails and skip_preflight is False
+            RuntimeError: If mesh validation fails and skip_mesh_validation is False
+            RuntimeError: If case is in NEEDS_REVIEW state (orchestrator-level block)
         """
         from core.domain.enums import CaseStatus, EventType
 
         run_config = run_config or RunConfig()
         session_id = self._generate_session_id()
+
+        # Orchestrator-level state pre-check: enforce valid pre-solver states.
+        # This check explicitly blocks NEEDS_REVIEW and terminal states,
+        # and uses a whitelist to allow known pre-solver states to proceed.
+        from core.domain.models import Case
+
+        # Whitelist of states that are valid pre-solver checkpoints.
+        # These states have passed their respective validation gates
+        # (mesh validation, preflight, case generation) and are allowed
+        # to proceed to solver execution.
+        VALID_PRE_SOLVER_STATES = {
+            CaseStatus.READY_TO_RUN,
+            CaseStatus.PREFLIGHT_PASSED,
+            CaseStatus.MESH_VERIFIED,
+            CaseStatus.CASE_GENERATED,
+            CaseStatus.GENERATED_WITH_WARNINGS,
+        }
+
+        try:
+            case_obj = db.query(Case).filter(Case.id == case_id).first()
+            current_status_str = str(case_obj.status) if case_obj else CaseStatus.READY_TO_RUN.value
+        except Exception:
+            current_status_str = CaseStatus.READY_TO_RUN.value
+
+        try:
+            current_status = CaseStatus(current_status_str)
+        except ValueError:
+            current_status = CaseStatus.READY_TO_RUN.value
+
+        # Block NEEDS_REVIEW from proceeding to solver
+        if current_status == CaseStatus.NEEDS_REVIEW:
+            raise RuntimeError(
+                f"Case {case_id} is in NEEDS_REVIEW state. "
+                f"Resolve mesh or configuration issues before re-running. "
+                f"Solver execution is blocked at the orchestrator level."
+            )
+
+        # Block terminal states from proceeding to solver
+        if current_status.is_terminal():
+            raise RuntimeError(
+                f"Case {case_id} is in terminal state '{current_status.value}'. "
+                f"Cannot proceed to solver execution."
+            )
+
+        # Enforce whitelist of valid pre-solver states
+        if current_status not in VALID_PRE_SOLVER_STATES:
+            # Fallback: check if state machine allows direct transition to RUNNING
+            if not current_status.can_transition_to(CaseStatus.RUNNING):
+                raise RuntimeError(
+                    f"Case {case_id} is in '{current_status.value}' state, which is not a valid pre-solver state. "
+                    f"Valid pre-solver states are: {', '.join(s.value for s in VALID_PRE_SOLVER_STATES)}. "
+                    f"Run mesh validation and preflight before solver execution."
+                )
+            # State can transition to RUNNING but is not in whitelist - allow it
+            # (handles states like CASE_GENERATED that have direct RUNNING transition)
+
+        # Preflight gate: ensure runtime readiness before expensive solver execution
+        if not skip_preflight:
+            try:
+                case_obj = db.query(Case).filter(Case.id == case_id).first()
+                case_status = case_obj.status if case_obj else CaseStatus.READY_TO_RUN.value
+            except Exception:
+                case_status = CaseStatus.READY_TO_RUN.value
+
+            preflight_report = self.run_preflight(
+                case_id=case_id,
+                case_dir=case_dir,
+                db=db,
+                case_status=case_status,
+            )
+
+            if not preflight_report.can_proceed:
+                raise RuntimeError(
+                    f"Preflight failed for case {case_id}: "
+                    f"{preflight_report.blocking_failures} blocking failure(s). "
+                    f"Solver execution blocked. Run preflight first to diagnose."
+                )
+
+        # Mesh validation gate: ensure mesh quality before expensive solver execution
+        if not skip_mesh_validation:
+            if mesh_metrics is None:
+                logger.warning(
+                    f"Mesh validation requested for case {case_id} but no mesh_metrics provided. "
+                    f"Skipping mesh validation gate. Provide mesh_metrics or set skip_mesh_validation=True."
+                )
+            else:
+                from core.domain.models import Case
+
+                try:
+                    case_obj = db.query(Case).filter(Case.id == case_id).first()
+                    case_status = case_obj.status if case_obj else CaseStatus.MESHED.value
+                except Exception:
+                    case_status = CaseStatus.MESHED.value
+
+                mesh_report = self.run_mesh_validation(
+                    case_id=case_id,
+                    case_dir=case_dir,
+                    db=db,
+                    case_status=case_status,
+                    metrics=mesh_metrics,
+                )
+
+                if not mesh_report.can_proceed:
+                    raise RuntimeError(
+                        f"Mesh validation failed for case {case_id}: "
+                        f"{mesh_report.blocking_failures} blocking failure(s). "
+                        f"Solver execution blocked. Review mesh quality and re-run mesh validation."
+                    )
 
         # Initialize governance
         gov = get_governance(db, "runner")
@@ -353,6 +827,9 @@ class RunnerService:
                 case_id=case_id,
             )
 
+            # Parse forces and coefficients from log (if forceCoeffs was configured)
+            forces_dict = self.monitor.parse_forces_summary(log_content)
+
             record.runtime_status = runtime_status
             record.residual_summary = residual_summary
 
@@ -365,28 +842,146 @@ class RunnerService:
 
             # Emit completion event via governance
             if session.status == RunStatus.SUCCESS:
-                gov.emit_completed(
+                # Run numerics validation before marking as REVIEWED
+                # This is the post-solver QA gate: exit_code=0 != numerically valid
+                runtime_status_dict = record.runtime_status.model_dump() if record.runtime_status else {}
+                residual_summary_dict = record.residual_summary.model_dump() if record.residual_summary else {}
+
+                numerics_report = self.run_numerics_validation(
                     case_id=case_id,
-                    message=f"{solver_name} completed successfully",
-                    artifacts=[
-                        {
-                            "artifact_type": ArtifactType.RUN_SESSION,
-                            "content": record,
-                            "relative_path": f"artifacts/runs/{session_id}/run_session.json",
-                        },
-                        {
-                            "artifact_type": ArtifactType.RESIDUAL_SUMMARY,
-                            "content": residual_summary,
-                            "relative_path": f"artifacts/runs/{session_id}/residual_summary.json",
-                        },
-                    ] if residual_summary else [],
-                    metadata={
-                        "session_id": session_id,
-                        "iterations": residual_summary.total_iterations if residual_summary else 0,
-                        "solver_name": solver_name,
-                    },
+                    db=db,
+                    case_status=CaseStatus.RUNNING.value,
+                    session_id=session_id,
+                    runtime_status=runtime_status_dict,
+                    residual_summary=residual_summary_dict,
                 )
-                self._update_case_status(case_id, CaseStatus.REVIEWED.value, db)
+
+                # Transition based on numerics validation result, not just exit_code
+                if numerics_report.can_proceed:
+                    # Solver succeeded and numerics are sound → numerically_valid
+                    # Now run physics validation before final solver completion event
+                    physics_report = self.run_physics_validation(
+                        case_id=case_id,
+                        db=db,
+                        case_status=CaseStatus.NUMERICALLY_VALID.value,
+                        session_id=session_id,
+                        runtime_status=runtime_status_dict,
+                        residual_summary=residual_summary_dict,
+                        forces_summary=forces_dict,
+                    )
+                    # Emit solver completion only after physics validation completes
+                    gov.emit_completed(
+                        case_id=case_id,
+                        message=f"{solver_name} completed and passed physics QA",
+                        artifacts=[
+                            {
+                                "artifact_type": ArtifactType.RUN_SESSION,
+                                "content": record,
+                                "relative_path": f"artifacts/runs/{session_id}/run_session.json",
+                            },
+                            {
+                                "artifact_type": ArtifactType.RESIDUAL_SUMMARY,
+                                "content": residual_summary,
+                                "relative_path": f"artifacts/runs/{session_id}/residual_summary.json",
+                            },
+                        ] if residual_summary else [],
+                        metadata={
+                            "session_id": session_id,
+                            "iterations": residual_summary.total_iterations if residual_summary else 0,
+                            "solver_name": solver_name,
+                            "physics_can_proceed": physics_report.can_proceed,
+                        },
+                    )
+                    # Final state: physics validation result governs progression
+                    if physics_report.can_proceed:
+                        # Physics passed → run objective validation (post-physics gate)
+                        physics_report_dict = (
+                            physics_report.model_dump()
+                            if hasattr(physics_report, "model_dump")
+                            else physics_report
+                        )
+                        numerics_report_dict = (
+                            numerics_report.model_dump()
+                            if hasattr(numerics_report, "model_dump")
+                            else numerics_report
+                        )
+                        objective_report = self.run_objective_validation(
+                            case_id=case_id,
+                            db=db,
+                            case_status=CaseStatus.PHYSICALLY_VALID.value,
+                            session_id=session_id,
+                            forces_summary=forces_dict,
+                            physics_report=physics_report_dict,
+                            numerics_report=numerics_report_dict,
+                        )
+                        # Emit solver completion event after all QA gates
+                        gov.emit_completed(
+                            case_id=case_id,
+                            message=f"{solver_name} completed and passed all QA gates",
+                            artifacts=[
+                                {
+                                    "artifact_type": ArtifactType.RUN_SESSION,
+                                    "content": record,
+                                    "relative_path": f"artifacts/runs/{session_id}/run_session.json",
+                                },
+                                {
+                                    "artifact_type": ArtifactType.RESIDUAL_SUMMARY,
+                                    "content": residual_summary,
+                                    "relative_path": f"artifacts/runs/{session_id}/residual_summary.json",
+                                },
+                            ]
+                            if residual_summary
+                            else [],
+                            metadata={
+                                "session_id": session_id,
+                                "iterations": residual_summary.total_iterations
+                                if residual_summary
+                                else 0,
+                                "solver_name": solver_name,
+                                "physics_can_proceed": physics_report.can_proceed,
+                                "objective_can_proceed": objective_report.can_proceed,
+                            },
+                        )
+                    else:
+                        # Physics check failed → needs_review (recoverable)
+                        self._update_case_status(case_id, CaseStatus.NEEDS_REVIEW.value, db)
+                        # Emit partial completion — solver done but physics failed
+                        gov.emit_completed(
+                            case_id=case_id,
+                            message=f"{solver_name} completed but physics validation failed",
+                            artifacts=[
+                                {
+                                    "artifact_type": ArtifactType.RUN_SESSION,
+                                    "content": record,
+                                    "relative_path": f"artifacts/runs/{session_id}/run_session.json",
+                                },
+                            ],
+                            metadata={
+                                "session_id": session_id,
+                                "solver_name": solver_name,
+                                "physics_can_proceed": False,
+                            },
+                        )
+                else:
+                    # Solver succeeded but numerics check failed → needs_review (recoverable)
+                    self._update_case_status(case_id, CaseStatus.NEEDS_REVIEW.value, db)
+                    # Emit partial completion — solver done but numerics failed
+                    gov.emit_completed(
+                        case_id=case_id,
+                        message=f"{solver_name} completed but numerics validation failed",
+                        artifacts=[
+                            {
+                                "artifact_type": ArtifactType.RUN_SESSION,
+                                "content": record,
+                                "relative_path": f"artifacts/runs/{session_id}/run_session.json",
+                            },
+                        ],
+                        metadata={
+                            "session_id": session_id,
+                            "solver_name": solver_name,
+                            "numerics_can_proceed": False,
+                        },
+                    )
             else:
                 gov.emit_failed(
                     case_id=case_id,
@@ -418,13 +1013,27 @@ class RunnerService:
         db: Session,
         solver_name: str = "simpleFoam",
         run_config: Optional[RunConfig] = None,
+        skip_preflight: bool = False,
+        skip_mesh_validation: bool = False,
     ) -> dict:
         """
-        Execute full run: checkMesh + solver.
+        Execute full run: checkMesh + mesh validation + solver.
 
-        Returns dict with both session records.
+        Args:
+            skip_preflight: If True, skip preflight gate (default False = preflight required)
+            skip_mesh_validation: If True, skip mesh validation gate (default False = mesh validation required)
+
+        Returns dict with checkmesh, mesh_validation, solver records and proceed/blocked status.
         """
         run_config = run_config or RunConfig()
+
+        result: Dict[str, Any] = {
+            "checkmesh": None,
+            "mesh_validation": None,
+            "solver": None,
+            "proceeded_to_solver": False,
+            "blocked_reason": None,
+        }
 
         # Run checkMesh first
         checkmesh_record = self.run_checkmesh(
@@ -433,30 +1042,42 @@ class RunnerService:
             db=db,
             run_config=run_config,
         )
+        result["checkmesh"] = checkmesh_record
 
-        # Check if mesh is OK before running solver
+        # Extract mesh quality metrics from checkMesh output for validation
         mesh_quality = checkmesh_record.metadata.get("mesh_quality", {})
-        mesh_ok = mesh_quality.get("mesh_ok", False)
 
-        result = {
-            "checkmesh": checkmesh_record,
-            "solver": None,
-            "proceeded_to_solver": False,
-            "blocked_reason": None,
-        }
-
-        # Only proceed to solver if mesh is OK or force run
-        if mesh_ok or run_config.force_run_when_not_ready:
-            result["proceeded_to_solver"] = True
-            result["solver"] = self.run_solver(
+        # Run mesh validation if not skipped and we have metrics
+        if not skip_mesh_validation:
+            mesh_validation_record = self.run_mesh_validation(
                 case_id=case_id,
                 case_dir=case_dir,
                 db=db,
-                solver_name=solver_name,
-                run_config=run_config,
+                case_status="meshed",
+                metrics=mesh_quality,
             )
-        else:
-            result["blocked_reason"] = "checkMesh failed and force_run_when_not_ready is False"
+            result["mesh_validation"] = mesh_validation_record
+
+            # Block solver if mesh validation fails
+            if not mesh_validation_record.can_proceed:
+                result["blocked_reason"] = (
+                    f"Mesh validation failed with {mesh_validation_record.blocking_failures} "
+                    f"blocking failures. Solver execution blocked."
+                )
+                return result
+
+        # Proceed to solver
+        result["proceeded_to_solver"] = True
+        result["solver"] = self.run_solver(
+            case_id=case_id,
+            case_dir=case_dir,
+            db=db,
+            solver_name=solver_name,
+            run_config=run_config,
+            skip_preflight=skip_preflight,
+            skip_mesh_validation=True,  # Already validated above
+            mesh_metrics=mesh_quality,
+        )
 
         return result
 
@@ -890,4 +1511,3 @@ class RunnerService:
         except Exception as e:
             logger.warning(f"Failed to clear active session {session_id}: {e}")
             return False
-

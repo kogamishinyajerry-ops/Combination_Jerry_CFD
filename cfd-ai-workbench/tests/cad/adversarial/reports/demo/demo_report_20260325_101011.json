@@ -1,0 +1,13 @@
+{
+  "title": "CAD 处理演示报告",
+  "date": "2026-03-25 10:10:11",
+  "challenge_name": "self_intersecting_surface",
+  "challenge_difficulty": "hard",
+  "total_duration_ms": 2567.81,
+  "total_duration_s": 2.57,
+  "final_success": true,
+  "total_steps": 8,
+  "successful_steps": 6,
+  "steps": [
+    {
+      "stage": 

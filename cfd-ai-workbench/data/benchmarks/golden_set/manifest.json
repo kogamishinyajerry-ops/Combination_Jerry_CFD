@@ -1,0 +1,134 @@
+{
+  "golden_set_version": "1.0.0",
+  "description": "Golden benchmark set for AI-CFD Phase 1-3. These cases serve as: Copilot's postprocess teaching ruler, Teach Bench's verification ruler, Autopilot's admission ruler, and Analogy's reference ruler.",
+  "total_cases": 10,
+  "created_at": "2026-04-10",
+  "rules": {
+    "no_automation_upgrade_without_replay": true,
+    "new_knowledge_must_bind_benchmark": true,
+    "analogy_changes_must_test_on_variants": true
+  },
+  "cases": [
+    {
+      "case_id": "golden_bfs",
+      "name": "Backward-Facing Step",
+      "dimension": "2D",
+      "domain": "Internal Flow / Separation",
+      "reference": "Armaly et al. (1983), J. Fluid Mech.",
+      "solver": "simpleFoam",
+      "turbulence_model": "kOmegaSST",
+      "Reynolds_number": 36000,
+      "key_validation_metrics": ["reattachment_length", "skin_friction", "velocity_profiles"],
+      "status": "scaffold"
+    },
+    {
+      "case_id": "golden_cavity",
+      "name": "Lid-Driven Cavity",
+      "dimension": "2D",
+      "domain": "Enclosed Driven Flow",
+      "reference": "Ghia et al. (1982), J. Comp. Physics",
+      "solver": "simpleFoam",
+      "turbulence_model": "laminar",
+      "Reynolds_number": 1000,
+      "key_validation_metrics": ["u_centerline", "v_centerline", "vortex_center"],
+      "status": "scaffold"
+    },
+    {
+      "case_id": "golden_cylinder",
+      "name": "Flow Over Cylinder (Re=100)",
+      "dimension": "2D",
+      "domain": "External Flow / Vortex Shedding",
+      "reference": "Williamson (1996), Ann. Rev. Fluid Mech.",
+      "solver": "pimpleFoam",
+      "turbulence_model": "laminar",
+      "Reynolds_number": 100,
+      "key_validation_metrics": ["strouhal_number", "drag_coefficient", "lift_oscillation"],
+      "status": "scaffold"
+    },
+    {
+      "case_id": "golden_naca0012",
+      "name": "NACA 0012 Airfoil (Low Speed)",
+      "dimension": "2D",
+      "domain": "Aerodynamics",
+      "reference": "Ladson (1988), NASA TM-4074",
+      "solver": "simpleFoam",
+      "turbulence_model": "SpalartAllmaras",
+      "Reynolds_number": 3000000,
+      "key_validation_metrics": ["lift_coefficient", "drag_coefficient", "pressure_distribution"],
+      "status": "scaffold"
+    },
+    {
+      "case_id": "golden_channel",
+      "name": "Turbulent Channel Flow",
+      "dimension": "3D",
+      "domain": "Internal Flow / Turbulence",
+      "reference": "Kim et al. (1987), J. Fluid Mech. (DNS)",
+      "solver": "simpleFoam",
+      "turbulence_model": "kOmegaSST",
+      "Reynolds_number": 5600,
+      "key_validation_metrics": ["u_plus_profile", "reynolds_stresses", "friction_velocity"],
+      "status": "scaffold"
+    },
+    {
+      "case_id": "golden_expansion",
+      "name": "Sudden Expansion Pipe",
+      "dimension": "2D-axisymmetric",
+      "domain": "Internal Flow / Expansion",
+      "reference": "Oliveira et al. (1998), J. Fluid Mech.",
+      "solver": "simpleFoam",
+      "turbulence_model": "kEpsilon",
+      "Reynolds_number": 10000,
+      "key_validation_metrics": ["reattachment_length", "pressure_recovery", "velocity_profiles"],
+      "status": "scaffold"
+    },
+    {
+      "case_id": "golden_tjunction",
+      "name": "T-Junction Mixing",
+      "dimension": "3D",
+      "domain": "Internal Flow / Mixing",
+      "reference": "Bury et al. (2014), Nuclear Eng. Design",
+      "solver": "simpleFoam",
+      "turbulence_model": "kOmegaSST",
+      "Reynolds_number": 50000,
+      "key_validation_metrics": ["mixing_index", "temperature_fluctuations", "velocity_profiles"],
+      "status": "scaffold"
+    },
+    {
+      "case_id": "golden_ahmed",
+      "name": "Ahmed Body (25° Slant)",
+      "dimension": "3D",
+      "domain": "Automotive Aerodynamics",
+      "reference": "Ahmed et al. (1984), SAE Paper 840300",
+      "solver": "simpleFoam",
+      "turbulence_model": "kOmegaSST",
+      "Reynolds_number": 768000,
+      "key_validation_metrics": ["drag_coefficient", "wake_structure", "pressure_distribution"],
+      "status": "scaffold"
+    },
+    {
+      "case_id": "golden_heated_cavity",
+      "name": "Heated Cavity (Natural Convection)",
+      "dimension": "2D",
+      "domain": "Heat Transfer / Natural Convection",
+      "reference": "De Vahl Davis (1983), Int. J. Num. Meth. Fluids",
+      "solver": "buoyantSimpleFoam",
+      "turbulence_model": "laminar",
+      "Reynolds_number": null,
+      "Rayleigh_number": 100000,
+      "key_validation_metrics": ["nusselt_number", "temperature_profiles", "velocity_profiles"],
+      "status": "scaffold"
+    },
+    {
+      "case_id": "golden_jicf",
+      "name": "Jet in Crossflow",
+      "dimension": "3D",
+      "domain": "Jet Mixing / External",
+      "reference": "Andreopoulos & Rodi (1984), J. Fluid Mech.",
+      "solver": "simpleFoam",
+      "turbulence_model": "kOmegaSST",
+      "Reynolds_number": 20000,
+      "key_validation_metrics": ["trajectory", "velocity_profiles", "turbulent_mixing"],
+      "status": "scaffold"
+    }
+  ]
+}

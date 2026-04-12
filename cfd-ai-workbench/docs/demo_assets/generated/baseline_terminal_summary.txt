@@ -1,0 +1,18 @@
+============================================================
+SIMPLE-GEOMETRY REGRESSION LANE SUMMARY
+============================================================
+Report:   /Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/live_demo_recording_20260330/simple_geometry_regression_report.json
+Output:   /Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/live_demo_recording_20260330
+Producer: /Users/Zhuanz/Desktop/aircraft-cad-report
+Consumer: /Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench
+
+Fixtures: 6/6 passed
+[internal_flow] internal-flow (4/4 passed)
+  [PASS] straight_pipe
+  [PASS] elbow_duct
+  [PASS] nozzle
+  [PASS] backward_facing_step
+[external_flow] external-flow (2/2 passed)
+  [PASS] [runtime_harness] simple_bluff_body
+  [PASS] [runtime_harness] simple_airfoil_extrusion
+============================================================

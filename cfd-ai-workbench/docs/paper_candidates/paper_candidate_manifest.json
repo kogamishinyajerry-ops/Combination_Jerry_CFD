@@ -1,0 +1,373 @@
+{
+  "manifest_version": "1.0",
+  "last_updated": "2026-03-30",
+  "total_candidates": 6,
+  "normalized_count": 3,
+  "tier_1_count": 3,
+  "tier_2_count": 3,
+  "tier_3_count": 0,
+  "candidates": [
+    {
+      "paper_id": "lid-driven-cavity-2020-rans-validation",
+      "slug": "lid-driven-cavity-2020-rans-validation",
+      "title": "Lid-Driven Cavity RANS Validation Study (Re=1000-5000)",
+      "year": 2020,
+      "tier": "Tier 1",
+      "priority": 1,
+      "project_role": "benchmark case",
+      "geometry_family": "cavity",
+      "dimensionality": "2D planar (empty front/back)",
+      "flow_regime": "internal",
+      "steady_or_unsteady": "steady-state",
+      "reproduction_risk": "low",
+      "validation_value": 5,
+      "data_status": {
+        "geometry_parameters": "complete",
+        "boundary_conditions": "complete",
+        "reynolds_number": "complete",
+        "validation_data": "partially_complete — Botella & Peyret 1998 as reference",
+        "solver_config": "complete",
+        "mesh_config": "complete"
+      },
+      "primary_metric": "velocity_centerline_peak",
+      "existing_fixture_alignment": ["internal_flow_mvp.py"],
+      "existing_benchmark_anchor": "lid_driven_cavity",
+      "compatible_solver": "simpleFoam",
+      "turbulence_model": "k-epsilon or laminar",
+      "mesh_type": "blockMesh structured — 2D",
+      "files": {
+        "markdown": "docs/paper_candidates/lid-driven-cavity-2020-rans-validation.md",
+        "json": "docs/paper_candidates/json/lid-driven-cavity-2020-rans-validation.json"
+      },
+      "search_keywords": [
+        "lid-driven cavity",
+        "RANS validation",
+        "Re=1000",
+        "steady-state",
+        "2020"
+      ],
+      "target_journals": [
+        "Physics of Fluids",
+        "Experiments in Fluids",
+        "Journal of Fluids Engineering"
+      ],
+      "reproduction_readiness": "ready",
+      "notes": "Simplest Tier 1 case — closed cavity, no inlet/outlet BC, single hex block, unambiguous scalar metric"
+    },
+    {
+      "paper_id": "sudden-contraction-orifice-meter-2020",
+      "slug": "sudden-contraction-orifice-meter-2020",
+      "title": "Sudden Contraction / Orifice Meter Flow RANS Validation (Re ~ 1000)",
+      "year": 2020,
+      "tier": "Tier 1",
+      "priority": 2,
+      "project_role": "benchmark case",
+      "geometry_family": "sudden_contraction_orifice",
+      "dimensionality": "2D axisymmetric (or planar approximation)",
+      "flow_regime": "internal",
+      "steady_or_unsteady": "steady-state",
+      "reproduction_risk": "medium",
+      "validation_value": 4,
+      "data_status": {
+        "geometry_parameters": "partially_complete — contraction_ratio beta known, physical scales TBD",
+        "boundary_conditions": "partially_complete — fully_developed_profile BC is more complex than uniform inlet",
+        "reynolds_number": "complete",
+        "validation_data": "partially_complete — ISO 5167 is authoritative but specific 2020+ paper DOI TBD",
+        "solver_config": "complete",
+        "mesh_config": "partially_complete — contraction step mesh refinement strategy needed"
+      },
+      "primary_metric": "discharge_coefficient_Cd",
+      "existing_fixture_alignment": ["nozzle_mvp.py"],
+      "existing_benchmark_anchor": "none",
+      "compatible_solver": "simpleFoam",
+      "turbulence_model": "k-epsilon (low-Re recommended)",
+      "mesh_type": "blockMesh structured — 2D",
+      "files": {
+        "markdown": "docs/paper_candidates/sudden-contraction-orifice-meter-2020.md",
+        "json": "docs/paper_candidates/json/sudden-contraction-orifice-meter-2020.json"
+      },
+      "search_keywords": [
+        "orifice meter",
+        "CFD validation",
+        "ISO 5167",
+        "sudden contraction",
+        "RANS",
+        "2020"
+      ],
+      "target_journals": [
+        "Measurement Science and Technology",
+        "ASME Journal of Fluids Engineering",
+        "Experiments in Fluids"
+      ],
+      "reproduction_readiness": "partially_ready",
+      "notes": "Complementary to nozzle: nozzle = accelerating flow, sudden contraction = resistive flow. Primary complexity: fully-developed inlet BC and thin-orifice-plate geometry in blockMesh."
+    },
+    {
+      "paper_id": "curved-duct-elbow-secondary-flow-2020",
+      "slug": "curved-duct-elbow-secondary-flow-2020",
+      "title": "Curved Duct / 90-Degree Elbow Secondary Flow RANS Validation (Dean Vortex Study)",
+      "year": 2020,
+      "tier": "Tier 1",
+      "priority": 3,
+      "project_role": "benchmark case",
+      "geometry_family": "curved_duct_elbow",
+      "dimensionality": "3D (fully 3D — curved duct cannot be approximated as 2D)",
+      "flow_regime": "internal",
+      "steady_or_unsteady": "steady-state",
+      "reproduction_risk": "medium-high",
+      "validation_value": 4,
+      "data_status": {
+        "geometry_parameters": "partially_complete — curvature ratio Rc/Dh known, physical scales TBD",
+        "boundary_conditions": "inlet_fully_developed — this is the main complexity",
+        "reynolds_number": "complete",
+        "validation_data": "partially_complete — Taylor et al. JFM 1990 exists but is historical; specific 2020+ DOI TBD",
+        "solver_config": "complete",
+        "mesh_config": "challenging — fully 3D multi-block mesh with curved section required"
+      },
+      "primary_metric": "secondary_flow_velocity_contour (qualitative) + pressure_drop_across_bend (quantitative)",
+      "existing_fixture_alignment": ["elbow_duct_mvp.py"],
+      "existing_benchmark_anchor": "none",
+      "compatible_solver": "simpleFoam",
+      "turbulence_model": "k-epsilon or RNG k-epsilon",
+      "mesh_type": "blockMesh structured — 3D multi-block with curved section",
+      "files": {
+        "markdown": "docs/paper_candidates/curved-duct-elbow-secondary-flow-2020.md",
+        "json": "docs/paper_candidates/json/curved-duct-elbow-secondary-flow-2020.json"
+      },
+      "search_keywords": [
+        "curved duct",
+        "Dean vortex",
+        "90 degree elbow",
+        "secondary flow",
+        "RANS validation",
+        "Dean number",
+        "2020"
+      ],
+      "target_journals": [
+        "International Journal of Heat and Fluid Flow",
+        "Journal of Fluids Engineering",
+        "Physics of Fluids"
+      ],
+      "reproduction_readiness": "partially_ready",
+      "notes": "MOST COMPLEX Tier 1 candidate: fully 3D + curved geometry + Dean vortex physics. Do AFTER completing Lid-Driven Cavity. Primary validation: qualitative Dean vortex pair in cross-section velocity vectors."
+    },
+    {
+      "paper_id": "square-cylinder-wake-2020",
+      "slug": "square-cylinder-wake-2020",
+      "title": "Square Cylinder Wake Flow RANS Validation",
+      "year": 2020,
+      "tier": "Tier 2",
+      "priority": 4,
+      "project_role": "candidate",
+      "geometry_family": "square_cylinder_wake",
+      "dimensionality": "2D (planar approximation for steady-state)",
+      "flow_regime": "external",
+      "steady_or_unsteady": "steady-state",
+      "reproduction_risk": "medium",
+      "validation_value": 3,
+      "data_status": {
+        "geometry_parameters": "pending",
+        "boundary_conditions": "pending",
+        "reynolds_number": "pending",
+        "validation_data": "pending",
+        "solver_config": "pending",
+        "mesh_config": "pending"
+      },
+      "primary_metric": "wake length / Strouhal number",
+      "existing_fixture_alignment": [],
+      "existing_benchmark_anchor": "none",
+      "compatible_solver": "simpleFoam",
+      "turbulence_model": "k-omega SST",
+      "mesh_type": "blockMesh structured — 2D",
+      "files": {
+        "markdown": null,
+        "json": null
+      },
+      "search_keywords": [
+        "square cylinder wake",
+        "CFD validation",
+        "RANS",
+        "steady-state",
+        "2020"
+      ],
+      "target_journals": [
+        "Journal of Fluids Engineering",
+        "Experiments in Fluids"
+      ],
+      "reproduction_readiness": "not_normalized",
+      "notes": "External flow candidate. Validates bluff body wake physics. Requires domain sizing study for inlet/outlet distances."
+    },
+    {
+      "paper_id": "subsonic-diffuser-2020",
+      "slug": "subsonic-diffuser-2020",
+      "title": "Subsonic Diffuser Flow RANS Validation",
+      "year": 2020,
+      "tier": "Tier 2",
+      "priority": 5,
+      "project_role": "candidate",
+      "geometry_family": "diffuser",
+      "dimensionality": "2D (planar)",
+      "flow_regime": "internal",
+      "steady_or_unsteady": "steady-state",
+      "reproduction_risk": "medium",
+      "validation_value": 3,
+      "data_status": {
+        "geometry_parameters": "pending",
+        "boundary_conditions": "pending",
+        "reynolds_number": "pending",
+        "validation_data": "pending",
+        "solver_config": "pending",
+        "mesh_config": "pending"
+      },
+      "primary_metric": "pressure recovery / diffuser efficiency",
+      "existing_fixture_alignment": [],
+      "existing_benchmark_anchor": "none",
+      "compatible_solver": "simpleFoam",
+      "turbulence_model": "k-epsilon",
+      "mesh_type": "blockMesh structured — 2D",
+      "files": {
+        "markdown": null,
+        "json": null
+      },
+      "search_keywords": [
+        "subsonic diffuser",
+        "CFD validation",
+        "pressure recovery",
+        "RANS",
+        "2020"
+      ],
+      "target_journals": [
+        "ASME Journal of Fluids Engineering",
+        "International Journal of Heat and Fluid Flow"
+      ],
+      "reproduction_readiness": "not_normalized",
+      "notes": "Diffuser = area increase (opposite of nozzle). Validates adverse pressure gradient separation. Important for turbomachinery diffusing passages."
+    },
+    {
+      "paper_id": "low-re-turbulent-channel-2020",
+      "slug": "low-re-turbulent-channel-2020",
+      "title": "Low-Reynolds-Number Turbulent Channel Flow RANS Validation",
+      "year": 2020,
+      "tier": "Tier 2",
+      "priority": 6,
+      "project_role": "candidate",
+      "geometry_family": "channel",
+      "dimensionality": "2D (or 3D periodic)",
+      "flow_regime": "internal",
+      "steady_or_unsteady": "steady-state",
+      "reproduction_risk": "medium",
+      "validation_value": 3,
+      "data_status": {
+        "geometry_parameters": "pending",
+        "boundary_conditions": "pending",
+        "reynolds_number": "pending",
+        "validation_data": "pending",
+        "solver_config": "pending",
+        "mesh_config": "pending"
+      },
+      "primary_metric": "velocity profile near-wall (law of the wall)",
+      "existing_fixture_alignment": [],
+      "existing_benchmark_anchor": "none",
+      "compatible_solver": "simpleFoam",
+      "turbulence_model": "low-Re k-epsilon or k-omega SST",
+      "mesh_type": "blockMesh structured — 2D",
+      "files": {
+        "markdown": null,
+        "json": null
+      },
+      "search_keywords": [
+        "low-Re turbulent channel",
+        "RANS validation",
+        "law of the wall",
+        "near-wall modeling",
+        "2020"
+      ],
+      "target_journals": [
+        "Physics of Fluids",
+        "Journal of Fluid Mechanics"
+      ],
+      "reproduction_readiness": "not_normalized",
+      "notes": "Validates near-wall turbulence modeling (low-Re effects). Complementary to periodic hill case for wall-bounded turbulence validation."
+    }
+  ],
+  "historical_references": [
+    {
+      "citation": "Armaly et al. 1983",
+      "paper_id": "armaly-1983",
+      "description": "3D backward-facing step experimental data",
+      "re_range": "100–10000",
+      "use_case": "BFS benchmark reference"
+    },
+    {
+      "citation": "Durst et al. 1992",
+      "paper_id": "durki-1992",
+      "description": "Backward-facing step laminar/turbulent transition",
+      "re_range": "200–8000",
+      "use_case": "BFS transition validation"
+    },
+    {
+      "citation": "Botella & Peyret 1998",
+      "paper_id": "botella-peyret-1998",
+      "description": "Lid-driven cavity spectral DNS data",
+      "re_range": "1000–5000",
+      "use_case": "LDC velocity profile benchmark"
+    },
+    {
+      "citation": "Taylor et al. JFM 1990",
+      "paper_id": "taylor-jfm-1990",
+      "description": "Curved duct Dean vortex instability",
+      "de_critical": 11.6,
+      "use_case": "Dean vortex reference"
+    },
+    {
+      "citation": "Moser et al. 1998",
+      "paper_id": "moser-1998",
+      "description": "Turbulent channel DNS for wall modeling",
+      "re_range": "180–395",
+      "use_case": "Low-Re turbulence model validation"
+    }
+  ],
+  "normalization_conventions": {
+    "geometry_families": [
+      "cavity",
+      "sudden_contraction_orifice",
+      "curved_duct_elbow",
+      "square_cylinder_wake",
+      "diffuser",
+      "channel"
+    ],
+    "flow_regimes": ["internal", "external"],
+    "dimensionality_options": [
+      "2D planar (empty front/back)",
+      "2D axisymmetric (or planar approximation)",
+      "3D (fully 3D — curved duct cannot be approximated as 2D)"
+    ],
+    "steady_or_unsteady_options": ["steady-state", "unsteady"],
+    "boundary_condition_types": [
+      "velocity_inlet",
+      "fully_developed_profile",
+      "pressure_outlet",
+      "no_slip_wall",
+      "symmetry",
+      "empty"
+    ],
+    "solver_compatibility": ["simpleFoam"],
+    "turbulence_models": [
+      "k-epsilon",
+      "RNG k-epsilon",
+      "k-omega SST",
+      "low-Re k-epsilon"
+    ],
+    "mesh_types": [
+      "blockMesh structured — 2D",
+      "blockMesh structured — 3D",
+      "blockMesh structured — 3D multi-block with curved section"
+    ],
+    "reproduction_readiness_levels": [
+      "ready",
+      "partially_ready",
+      "not_normalized"
+    ],
+    "tier_levels": ["Tier 1", "Tier 2", "Tier 3"]
+  }
+}

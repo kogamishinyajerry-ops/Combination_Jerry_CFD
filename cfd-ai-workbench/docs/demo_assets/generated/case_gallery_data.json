@@ -1,0 +1,120 @@
+{
+  "primary_cases": [
+    {
+      "fixture_name": "backward_facing_step",
+      "title": "Backward-Facing Step",
+      "role": "Primary internal-flow case",
+      "asset": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/internal_flow_feature_panel.png",
+      "physical_meaning": "Separation, low-speed pocket, and redevelopment are visible in one MVP internal-flow image."
+    },
+    {
+      "fixture_name": "simple_bluff_body",
+      "title": "Simple Bluff Body",
+      "role": "Primary external-flow case",
+      "asset": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/external_flow_wake_panel.png",
+      "physical_meaning": "Wake deficit and outer-domain contrast make the external-flow branch legible on stage."
+    }
+  ],
+  "supporting_cases": [
+    {
+      "fixture_name": "straight_pipe",
+      "title": "Straight Pipe",
+      "flow_regime": "internal",
+      "role": "Reference internal-flow baseline",
+      "question": "What does the most stable internal-flow baseline look like?",
+      "physical_meaning": "Shows a steady axial core and wall-driven velocity gradient without geometric disturbance.",
+      "asset": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/supporting_case_straight_pipe.png",
+      "mesh_verdict": {
+        "level": "passed",
+        "label": "PASS"
+      },
+      "numerics_verdict": {
+        "level": "passed",
+        "label": "PASS"
+      },
+      "physics_verdict": {
+        "level": "warning",
+        "label": "WARN"
+      },
+      "delivery_verdict": {
+        "level": "deliverable",
+        "label": "DELIVER"
+      }
+    },
+    {
+      "fixture_name": "elbow_duct",
+      "title": "Elbow Duct",
+      "flow_regime": "internal",
+      "role": "Turning-flow supporting case",
+      "question": "What changes when the internal flow must turn?",
+      "physical_meaning": "Shows curved-duct redistribution and nonuniform speed after a geometric turn.",
+      "asset": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/supporting_case_elbow_duct.png",
+      "mesh_verdict": {
+        "level": "passed",
+        "label": "PASS"
+      },
+      "numerics_verdict": {
+        "level": "passed",
+        "label": "PASS"
+      },
+      "physics_verdict": {
+        "level": "warning",
+        "label": "WARN"
+      },
+      "delivery_verdict": {
+        "level": "deliverable",
+        "label": "DELIVER"
+      }
+    },
+    {
+      "fixture_name": "nozzle",
+      "title": "Nozzle",
+      "flow_regime": "internal",
+      "role": "Acceleration-flow supporting case",
+      "question": "How do contraction and acceleration appear in the MVP pipeline?",
+      "physical_meaning": "Shows contraction-driven acceleration and downstream higher-speed core formation.",
+      "asset": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/supporting_case_nozzle.png",
+      "mesh_verdict": {
+        "level": "passed",
+        "label": "PASS"
+      },
+      "numerics_verdict": {
+        "level": "passed",
+        "label": "PASS"
+      },
+      "physics_verdict": {
+        "level": "warning",
+        "label": "WARN"
+      },
+      "delivery_verdict": {
+        "level": "deliverable",
+        "label": "DELIVER"
+      }
+    },
+    {
+      "fixture_name": "simple_airfoil_extrusion",
+      "title": "Simple Airfoil Extrusion",
+      "flow_regime": "external",
+      "role": "Airfoil-like external-flow support",
+      "question": "Why is this a more aviation-adjacent external-flow support case?",
+      "physical_meaning": "Shows outer-domain flow around an airfoil-like body, complementing the bluff-body wake case with closer aircraft semantics.",
+      "asset": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/supporting_case_simple_airfoil_extrusion.png",
+      "mesh_verdict": {
+        "level": "passed",
+        "label": "PASS"
+      },
+      "numerics_verdict": {
+        "level": "passed",
+        "label": "PASS"
+      },
+      "physics_verdict": {
+        "level": "warning",
+        "label": "WARN"
+      },
+      "delivery_verdict": {
+        "level": "deliverable",
+        "label": "DELIVER"
+      }
+    }
+  ]
+}

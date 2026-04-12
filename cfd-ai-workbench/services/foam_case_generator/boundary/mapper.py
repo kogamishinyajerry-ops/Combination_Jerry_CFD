@@ -14,9 +14,12 @@ class BoundaryConditionMapper:
     boundary condition specifications into concrete OpenFOAM dictionary
     entries for field files.
 
-    v1 scope:
+    v2 scope:
     - Maps inlet/outlet/wall/symmetry/empty boundary roles
-    - Handles U, p, k, epsilon, nut fields
+    - Handles U, p, k, epsilon, nut fields (kEpsilon)
+    - Handles omega field (kOmegaSST)
+    - Handles nuTilda field (SpalartAllmaras)
+    - Handles nuSgs field (LES)
     """
 
     # OpenFOAM boundary condition types
@@ -24,13 +27,19 @@ class BoundaryConditionMapper:
         BCType.FIXED_VALUE: "fixedValue",
         BCType.ZERO_GRADIENT: "zeroGradient",
         BCType.EMPTY: "empty",
+        BCType.MOVING_WALL_VELOCITY: "movingWallVelocity",
     }
 
     # Additional OpenFOAM BC types (not in BCType enum, used for defaults)
     ADDITIONAL_BC_TYPES = {
         "fixedGradient": "fixedGradient",
         "calculated": "calculated",
+        "movingWallVelocity": "movingWallVelocity",
         "symmetry": "symmetry",
+        "omegaWallFunction": "omegaWallFunction",
+        "kqRWallFunction": "kqRWallFunction",
+        "nutkWallFunction": "nutkWallFunction",
+        "nutUSpalartAllmarasWallFunction": "nutUSpalartAllmarasWallFunction",
     }
 
     # Default boundary condition for each (role, field) combination
@@ -39,31 +48,64 @@ class BoundaryConditionMapper:
         (BoundaryRole.INLET, FieldType.P): ("zeroGradient", None),
         (BoundaryRole.INLET, FieldType.K): ("fixedValue", "uniform 0.1"),
         (BoundaryRole.INLET, FieldType.EPSILON): ("fixedValue", "uniform 0.01"),
+        (BoundaryRole.INLET, FieldType.OMEGA): ("fixedValue", "uniform 0.1"),
+        (BoundaryRole.INLET, FieldType.NU_TILDA): ("fixedValue", "uniform 0"),
         (BoundaryRole.INLET, FieldType.NUT): ("calculated", "uniform 0"),
+        (BoundaryRole.INLET, FieldType.NU_SGS): ("calculated", "uniform 0"),
 
         (BoundaryRole.OUTLET, FieldType.U): ("zeroGradient", None),
         (BoundaryRole.OUTLET, FieldType.P): ("fixedValue", "uniform 0"),
         (BoundaryRole.OUTLET, FieldType.K): ("zeroGradient", None),
         (BoundaryRole.OUTLET, FieldType.EPSILON): ("zeroGradient", None),
+        (BoundaryRole.OUTLET, FieldType.OMEGA): ("zeroGradient", None),
+        (BoundaryRole.OUTLET, FieldType.NU_TILDA): ("zeroGradient", None),
         (BoundaryRole.OUTLET, FieldType.NUT): ("calculated", "uniform 0"),
+        (BoundaryRole.OUTLET, FieldType.NU_SGS): ("calculated", "uniform 0"),
 
         (BoundaryRole.WALL, FieldType.U): ("fixedValue", "uniform (0 0 0)"),
         (BoundaryRole.WALL, FieldType.P): ("zeroGradient", None),
         (BoundaryRole.WALL, FieldType.K): ("kqRWallFunction", "uniform 0"),
         (BoundaryRole.WALL, FieldType.EPSILON): ("epsilonWallFunction", "uniform 0"),
+        (BoundaryRole.WALL, FieldType.OMEGA): ("omegaWallFunction", "uniform 0.1"),
+        (BoundaryRole.WALL, FieldType.NU_TILDA): ("nutUSpalartAllmarasWallFunction", "uniform 0"),
         (BoundaryRole.WALL, FieldType.NUT): ("nutkWallFunction", "uniform 0"),
+        (BoundaryRole.WALL, FieldType.NU_SGS): ("zeroGradient", None),
 
         (BoundaryRole.SYMMETRY, FieldType.U): ("symmetry", None),
         (BoundaryRole.SYMMETRY, FieldType.P): ("symmetry", None),
         (BoundaryRole.SYMMETRY, FieldType.K): ("symmetry", None),
         (BoundaryRole.SYMMETRY, FieldType.EPSILON): ("symmetry", None),
+        (BoundaryRole.SYMMETRY, FieldType.OMEGA): ("symmetry", None),
+        (BoundaryRole.SYMMETRY, FieldType.NU_TILDA): ("symmetry", None),
         (BoundaryRole.SYMMETRY, FieldType.NUT): ("symmetry", None),
+        (BoundaryRole.SYMMETRY, FieldType.NU_SGS): ("symmetry", None),
+
+        (BoundaryRole.INTERFACE, FieldType.U): ("zeroGradient", None),
+        (BoundaryRole.INTERFACE, FieldType.P): ("zeroGradient", None),
+        (BoundaryRole.INTERFACE, FieldType.K): ("zeroGradient", None),
+        (BoundaryRole.INTERFACE, FieldType.EPSILON): ("zeroGradient", None),
+        (BoundaryRole.INTERFACE, FieldType.OMEGA): ("zeroGradient", None),
+        (BoundaryRole.INTERFACE, FieldType.NU_TILDA): ("zeroGradient", None),
+        (BoundaryRole.INTERFACE, FieldType.NUT): ("calculated", "uniform 0"),
+        (BoundaryRole.INTERFACE, FieldType.NU_SGS): ("calculated", "uniform 0"),
+
+        (BoundaryRole.FARFIELD, FieldType.U): ("fixedValue", "uniform (10 0 0)"),
+        (BoundaryRole.FARFIELD, FieldType.P): ("zeroGradient", None),
+        (BoundaryRole.FARFIELD, FieldType.K): ("fixedValue", "uniform 0.1"),
+        (BoundaryRole.FARFIELD, FieldType.EPSILON): ("fixedValue", "uniform 0.01"),
+        (BoundaryRole.FARFIELD, FieldType.OMEGA): ("fixedValue", "uniform 0.1"),
+        (BoundaryRole.FARFIELD, FieldType.NU_TILDA): ("fixedValue", "uniform 0"),
+        (BoundaryRole.FARFIELD, FieldType.NUT): ("calculated", "uniform 0"),
+        (BoundaryRole.FARFIELD, FieldType.NU_SGS): ("calculated", "uniform 0"),
 
         (BoundaryRole.EMPTY, FieldType.U): ("empty", None),
         (BoundaryRole.EMPTY, FieldType.P): ("empty", None),
         (BoundaryRole.EMPTY, FieldType.K): ("empty", None),
         (BoundaryRole.EMPTY, FieldType.EPSILON): ("empty", None),
+        (BoundaryRole.EMPTY, FieldType.OMEGA): ("empty", None),
+        (BoundaryRole.EMPTY, FieldType.NU_TILDA): ("empty", None),
         (BoundaryRole.EMPTY, FieldType.NUT): ("empty", None),
+        (BoundaryRole.EMPTY, FieldType.NU_SGS): ("empty", None),
     }
 
     def __init__(self):
@@ -204,7 +246,7 @@ class BoundaryConditionMapper:
         roles = [bc.get("role") for bc in boundary_conditions]
 
         has_inlet = BoundaryRole.INLET.value in roles
-        has_outlet = BoundaryRole.OUTLET.value in roles
+        has_outlet = BoundaryRole.OUTLET.value in roles or BoundaryRole.FARFIELD.value in roles
 
         if not has_inlet:
             issues.append("Warning: No inlet boundary detected")

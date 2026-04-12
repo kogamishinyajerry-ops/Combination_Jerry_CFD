@@ -1,0 +1,16 @@
+============================================================
+STL 文件验证报告
+============================================================
+
+生成时间: 2026-03-25 13:33:30.504527
+
+文件: before_defect.stl
+  路径: /Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/stl_output/before_defect.stl
+  状态: 有效
+  大小: 56.14 KB (57484 字节)
+
+文件: after_fixed.stl
+  路径: /Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/stl_output/after_fixed.stl
+  状态: 有效
+  大小: 31.33 KB (32084 字节)
+

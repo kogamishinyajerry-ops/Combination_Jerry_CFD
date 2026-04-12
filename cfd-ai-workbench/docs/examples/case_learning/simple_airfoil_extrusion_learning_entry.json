@@ -1,0 +1,183 @@
+{
+  "report_type": "case_learning_knowledge_entry",
+  "generated_at": "2026-03-30T13:44:54.552495",
+  "entry_id": "simple_airfoil_extrusion_learning_entry",
+  "eligibility": "eligible",
+  "confidence_level": "medium",
+  "case_identity": {
+    "fixture_name": "simple_airfoil_extrusion",
+    "case_role": "success_case",
+    "case_id": 7005,
+    "project_id": 7005,
+    "geometry_id": "simple-airfoil-extrusion-mvp",
+    "report_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007005/case_007005/artifacts/demo/simple_airfoil_extrusion_mvp_report.json",
+    "bundle_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/simple_airfoil_extrusion/bundle",
+    "generated_case_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007005/case_007005/artifacts/case_generation/openfoam_case"
+  },
+  "geometry_family": "simple_airfoil_extrusion",
+  "flow_domain": "external_flow",
+  "flow_regime": "laminar",
+  "bc_pattern": {
+    "boundary_roles": [
+      "empty",
+      "inlet",
+      "outlet",
+      "symmetry",
+      "wall"
+    ],
+    "condition_types": [
+      "no_slip_wall",
+      "runtime_domain_policy"
+    ],
+    "special_runtime_patches": [
+      "empty_planar_proxy"
+    ],
+    "summary": "roles=empty, inlet, outlet, symmetry, wall | conditions=no_slip_wall, runtime_domain_policy | special=empty_planar_proxy"
+  },
+  "mesh_strategy_summary": {
+    "global_strategy": "simple_airfoil_extrusion_blockmesh_demo_grade_v1",
+    "generator": "blockMesh",
+    "structured_proxy": true,
+    "planar_2d_proxy": false,
+    "cell_counts": {
+      "body_cross_stream_cells": 14,
+      "chord_cells": 24,
+      "downstream_cells": 96,
+      "outer_cross_stream_cells": 28,
+      "spanwise_cells": 1,
+      "upstream_cells": 44
+    },
+    "assumptions": [
+      "Runtime harness owns the outer-domain box and non-body boundary patches.",
+      "Structured thin-airfoil proxy prioritizes deterministic external-flow demo runtime over fidelity.",
+      "Demo-grade replay increases leading-edge, surface-adjacent, and wake-adjacent resolution for clearer airfoil-like outer-flow structure.",
+      "This remains a thin-airfoil proxy for stage visibility and is not an aerodynamic validation mesh."
+    ],
+    "notes": [
+      "Second external-flow MVP producer fixture.",
+      "Upstream bundle exports only body semantics and wall intent; runtime harness owns outer-domain boundaries."
+    ]
+  },
+  "numerics_summary": {
+    "solver_name": "simpleFoam",
+    "turbulence_model": "laminar",
+    "convergence_hint": "converged",
+    "all_fields_converged": true,
+    "total_iterations": 840,
+    "runtime_seconds": 10.940438,
+    "notes": [
+      "Case definition targets laminar behavior.",
+      "Residuals report convergence_hint=converged."
+    ]
+  },
+  "physics_validation_result": {
+    "qa_summary": {
+      "preflight_passed": true,
+      "mesh_validation_passed": true,
+      "numerics_can_proceed": true,
+      "physics_can_proceed": true,
+      "numerics_blocking_failures": 0,
+      "physics_blocking_failures": 0,
+      "intervention_generated": false
+    },
+    "validation_status": "qa_pass_without_external_comparison",
+    "comparison_target": null,
+    "comparison_status": null,
+    "benchmark_reference_id": null,
+    "headline_metrics": {},
+    "caveats": []
+  },
+  "benchmark_status": {
+    "case_role": "success_case",
+    "is_benchmark_case": false,
+    "validation_mode": null,
+    "benchmark_reference_id": null,
+    "benchmark_reference_status": null,
+    "alignment_status": null,
+    "comparison_status": null,
+    "promotion_recommendation": "success_case_reference"
+  },
+  "success_lessons": [
+    "Canonical bundle intake, case generation, solver execution, and QA completed without blocking failures.",
+    "A structured blockMesh proxy can be learned as a reusable success pattern even when the case is not a formal benchmark anchor.",
+    "Conservative simpleFoam numerics achieved converged residuals on this geometry family."
+  ],
+  "failure_or_limit_lessons": [
+    "Outer-domain inlet/outlet/symmetry/empty patches are synthesized by the runtime harness for the external-flow MVP.",
+    "Simple airfoil-extrusion MVP uses a structured 2D thin-plate proxy mesh owned by the runtime harness.",
+    "Manual review recommended for patches: walls"
+  ],
+  "applicability_boundary": [
+    "Simple airfoil-extrusion MVP uses a structured 2D thin-plate proxy inside a runtime-owned outer box."
+  ],
+  "retrieval_tags": [
+    "empty",
+    "external_flow",
+    "inlet",
+    "laminar",
+    "no_slip_wall",
+    "outlet",
+    "runtime_domain_policy",
+    "simple_airfoil_extrusion",
+    "success_case",
+    "symmetry",
+    "wall"
+  ],
+  "recommended_consumers": [
+    "planning",
+    "qa"
+  ],
+  "evidence_links": {
+    "case_summary": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007005/case_007005/artifacts/demo/simple_airfoil_extrusion_mvp_report.json",
+    "case_plan": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007005/case_007005/artifacts/case_generation/case_plan.json",
+    "bundle_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/simple_airfoil_extrusion/bundle",
+    "bc_strategy": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/simple_airfoil_extrusion/bundle/bc_strategy.json",
+    "mesh_strategy": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/simple_airfoil_extrusion/bundle/mesh_strategy.json",
+    "geometry_semantics": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/simple_airfoil_extrusion/bundle/geometry_semantics.json"
+  },
+  "source_artifacts": [
+    {
+      "artifact_role": "case_summary",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007005/case_007005/artifacts/demo/simple_airfoil_extrusion_mvp_report.json",
+      "required_for_reuse": true,
+      "note": "Primary case artifact for ingestion. May be a case summary, a validation metrics artifact, or a runtime report."
+    },
+    {
+      "artifact_role": "case_plan",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007005/case_007005/artifacts/case_generation/case_plan.json",
+      "required_for_reuse": false,
+      "note": "Planning-side boundary-role and numerics context source."
+    },
+    {
+      "artifact_role": "bundle_path",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/simple_airfoil_extrusion/bundle",
+      "required_for_reuse": false,
+      "note": "Canonical bundle root for the learned case."
+    },
+    {
+      "artifact_role": "bc_strategy",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/simple_airfoil_extrusion/bundle/bc_strategy.json",
+      "required_for_reuse": true,
+      "note": "Boundary-condition pattern source."
+    },
+    {
+      "artifact_role": "mesh_strategy",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/simple_airfoil_extrusion/bundle/mesh_strategy.json",
+      "required_for_reuse": true,
+      "note": "Mesh strategy source."
+    },
+    {
+      "artifact_role": "geometry_semantics",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/simple_airfoil_extrusion/bundle/geometry_semantics.json",
+      "required_for_reuse": false,
+      "note": "Geometry-family semantics source."
+    }
+  ],
+  "promotion_recommendation": "success_case_reference",
+  "open_questions": [],
+  "metadata": {
+    "knowledge_base_root": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/examples/case_learning",
+    "mvp_scope": "structured_case_learning_loop",
+    "primary_artifact_kind": "runtime_report"
+  }
+}

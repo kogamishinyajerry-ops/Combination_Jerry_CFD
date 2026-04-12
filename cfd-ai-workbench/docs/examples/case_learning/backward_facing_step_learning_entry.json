@@ -1,0 +1,192 @@
+{
+  "report_type": "case_learning_knowledge_entry",
+  "generated_at": "2026-03-30T12:44:05.077396",
+  "entry_id": "backward_facing_step_learning_entry",
+  "eligibility": "eligible",
+  "confidence_level": "high",
+  "case_identity": {
+    "fixture_name": "backward_facing_step",
+    "case_role": "success_case",
+    "case_id": 7006,
+    "project_id": 7006,
+    "geometry_id": "backward-facing-step-mvp",
+    "report_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007006/case_007006/artifacts/demo/backward_facing_step_mvp_report.json",
+    "bundle_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/backward_facing_step/bundle",
+    "generated_case_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007006/case_007006/artifacts/case_generation/openfoam_case"
+  },
+  "geometry_family": "backward_facing_step",
+  "flow_domain": "internal_flow",
+  "flow_regime": "laminar",
+  "bc_pattern": {
+    "boundary_roles": [
+      "inlet",
+      "outlet",
+      "wall"
+    ],
+    "condition_types": [
+      "no_slip_wall",
+      "pressure_outlet",
+      "velocity_inlet"
+    ],
+    "special_runtime_patches": [],
+    "summary": "roles=inlet, outlet, wall | conditions=no_slip_wall, pressure_outlet, velocity_inlet | special=none"
+  },
+  "mesh_strategy_summary": {
+    "global_strategy": "backward_facing_step_blockmesh_demo_grade_v1",
+    "generator": "blockMesh",
+    "structured_proxy": true,
+    "planar_2d_proxy": false,
+    "cell_counts": {
+      "downstream_cells": 88,
+      "lower_channel_cells": 14,
+      "spanwise_cells": 8,
+      "upper_channel_cells": 18,
+      "upstream_cells": 32
+    },
+    "assumptions": [
+      "Backward-facing-step MVP prefers a structured three-block blockMesh runtime path.",
+      "The expansion corner should be slightly denser than the straight inlet section for stable demo behavior.",
+      "Demo-grade replay concentrates cells around the step edge and early downstream redevelopment zone.",
+      "The denser sudden-expansion proxy improves visibility of separation structure without claiming mesh convergence."
+    ],
+    "notes": [
+      "Fourth internal-flow MVP fixture for a conservative backward-facing-step demo.",
+      "Uses a structured three-block runtime proxy to keep the sudden expansion auditable and stable."
+    ]
+  },
+  "numerics_summary": {
+    "solver_name": "simpleFoam",
+    "turbulence_model": "laminar",
+    "convergence_hint": "converged",
+    "all_fields_converged": true,
+    "total_iterations": 406,
+    "runtime_seconds": 15.994078,
+    "notes": [
+      "Case definition targets laminar behavior.",
+      "Residuals report convergence_hint=converged."
+    ]
+  },
+  "physics_validation_result": {
+    "qa_summary": {
+      "preflight_passed": true,
+      "mesh_validation_passed": true,
+      "numerics_can_proceed": true,
+      "physics_can_proceed": true,
+      "numerics_blocking_failures": 0,
+      "physics_blocking_failures": 0,
+      "intervention_generated": false
+    },
+    "validation_status": "partial_reference_table",
+    "comparison_target": null,
+    "comparison_status": "partial_reference_table",
+    "benchmark_reference_id": null,
+    "headline_metrics": {
+      "mass_imbalance_ratio": 1.2929671339185903e-6,
+      "mesh_cells": 27136,
+      "residual_total_iterations": 406,
+      "x_r_over_h_current": 4.181607416030272,
+      "x_r_over_h_reference": null,
+      "x_r_over_h_relative_delta_percent": null
+    },
+    "caveats": [
+      "Proxy extracted from the first off-wall cell-centre row; this is not a wall-shear-zero post-process."
+    ]
+  },
+  "benchmark_status": {
+    "case_role": "success_case",
+    "is_benchmark_case": false,
+    "validation_mode": "benchmark_based_validation",
+    "benchmark_reference_id": null,
+    "benchmark_reference_status": "partial_reference_table",
+    "alignment_status": null,
+    "comparison_status": "partial_reference_table",
+    "promotion_recommendation": "keep_as_success_case_with_benchmark_support"
+  },
+  "success_lessons": [
+    "Canonical bundle intake, case generation, solver execution, and QA completed without blocking failures.",
+    "A structured blockMesh proxy can be learned as a reusable success pattern even when the case is not a formal benchmark anchor.",
+    "A non-benchmark success case can still provide benchmark-framed credibility support without being promoted to benchmark truth.",
+    "Conservative simpleFoam numerics achieved converged residuals on this geometry family."
+  ],
+  "failure_or_limit_lessons": [
+    "Backward-facing-step MVP uses a structured 3-block runtime mesh path intended for deterministic demos.",
+    "Manual review recommended for patches: walls",
+    "Reference support remains limited to partial_reference_table rather than a full paper-aligned comparison layer."
+  ],
+  "applicability_boundary": [
+    "Backward-facing-step MVP run uses a structured three-block sudden-expansion proxy for a deterministic internal-flow demo.",
+    "Use this entry as a successful-case reference with benchmark-framed credibility support, not as a paper-aligned benchmark anchor."
+  ],
+  "retrieval_tags": [
+    "backward_facing_step",
+    "benchmark_based_validation",
+    "inlet",
+    "internal_flow",
+    "laminar",
+    "no_slip_wall",
+    "outlet",
+    "pressure_outlet",
+    "success_case",
+    "velocity_inlet",
+    "wall"
+  ],
+  "recommended_consumers": [
+    "planning",
+    "qa",
+    "intervention"
+  ],
+  "evidence_links": {
+    "case_summary": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/bfs_validation_metrics.json",
+    "runtime_report": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007006/case_007006/artifacts/demo/backward_facing_step_mvp_report.json",
+    "bundle_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/backward_facing_step/bundle",
+    "bc_strategy": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/backward_facing_step/bundle/bc_strategy.json",
+    "mesh_strategy": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/backward_facing_step/bundle/mesh_strategy.json",
+    "geometry_semantics": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/backward_facing_step/bundle/geometry_semantics.json"
+  },
+  "source_artifacts": [
+    {
+      "artifact_role": "case_summary",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/demo_assets/generated/bfs_validation_metrics.json",
+      "required_for_reuse": true,
+      "note": "Primary case artifact for ingestion. May be a case summary or a validation metrics artifact."
+    },
+    {
+      "artifact_role": "runtime_report",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/projects/project_007006/case_007006/artifacts/demo/backward_facing_step_mvp_report.json",
+      "required_for_reuse": true,
+      "note": "Execution and QA evidence source."
+    },
+    {
+      "artifact_role": "bundle_path",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/backward_facing_step/bundle",
+      "required_for_reuse": false,
+      "note": "Canonical bundle root for the learned case."
+    },
+    {
+      "artifact_role": "bc_strategy",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/backward_facing_step/bundle/bc_strategy.json",
+      "required_for_reuse": true,
+      "note": "Boundary-condition pattern source."
+    },
+    {
+      "artifact_role": "mesh_strategy",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/backward_facing_step/bundle/mesh_strategy.json",
+      "required_for_reuse": true,
+      "note": "Mesh strategy source."
+    },
+    {
+      "artifact_role": "geometry_semantics",
+      "path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/workspace/simple_geometry_regression/demo_mesh/20260330_demo_grade_v1_full_rerun2/backward_facing_step/bundle/geometry_semantics.json",
+      "required_for_reuse": false,
+      "note": "Geometry-family semantics source."
+    }
+  ],
+  "promotion_recommendation": "keep_as_success_case_with_benchmark_support",
+  "open_questions": [
+    "Should this success case gain a stronger non-benchmark validation layer beyond the current partial reference table?"
+  ],
+  "metadata": {
+    "knowledge_base_root": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/docs/examples/case_learning",
+    "mvp_scope": "structured_case_learning_loop"
+  }
+}

@@ -6,13 +6,15 @@ from datetime import datetime
 import json
 from pathlib import Path
 import shutil
-from typing import Optional, TYPE_CHECKING
+from typing import Any, Optional, TYPE_CHECKING
 
 from sqlalchemy.orm import Session
 
-from core.domain.enums import ArtifactType, CaseStatus
-from core.domain.models import Case
+from core.domain.enums import ArtifactStatus, ArtifactType, CaseStatus, EventType
+from core.domain.models import Artifact, Case
+from core.orchestrator.state_machine import CaseStateMachine
 from core.persistence import get_governance
+from core.persistence.helpers import EventRecorder
 from core.storage.paths import get_path_manager
 from core.utils.logging import get_logger
 
@@ -42,6 +44,8 @@ from services.foam_case_generator.writers.turbulence import TurbulenceProperties
 from services.foam_case_generator.writers.fv_schemes import FvSchemesWriter
 from services.foam_case_generator.writers.fv_solution import FvSolutionWriter
 from services.foam_case_generator.writers.control_dict import ControlDictWriter
+from services.foam_case_generator.writers.block_mesh import BlockMeshDictWriter
+from services.preflight.schemas import CaseManifestArtifact
 from adapters.openfoam import CaseStructure
 
 if TYPE_CHECKING:
@@ -84,17 +88,14 @@ class FoamCaseGeneratorService:
             output_dir: Output directory for generated case
             db: Database session for governance
         """
-        # Initialize governance
         gov = get_governance(db, "foam_case_generator")
-
-        # Get case
         case = db.query(Case).filter(Case.id == case_id).first()
         if not case:
             raise ValueError(f"Case {case_id} not found")
 
         started_at = datetime.utcnow()
+        report_paths = self.get_report_paths(case.project_id, case_id)
 
-        # Emit start event
         gov.emit_started(
             case_id=case_id,
             message=f"Starting OpenFOAM case generation",
@@ -109,21 +110,19 @@ class FoamCaseGeneratorService:
             mesh_readiness = self._load_mesh_readiness(mesh_readiness_path)
             patch_map = self._load_json(patch_map_path)
 
-            case_dir = Path(output_dir) / f"case_{case_plan.case_id}"
-            if case_dir.exists() and self.config.overwrite_existing:
-                shutil.rmtree(case_dir)
+            generated_case_dir = Path(output_dir) / f"case_{case_plan.case_id}"
+            if generated_case_dir.exists() and self.config.overwrite_existing:
+                shutil.rmtree(generated_case_dir)
 
-            # Create case structure using adapter
             case_structure = CaseStructure(
                 case_id=case_plan.case_id,
                 base_path=Path(output_dir),
             )
             case_structure.create_directories()
-            case_dir = case_structure.get_case_directory()
+            generated_case_dir = case_structure.get_case_directory()
 
-            # Create unified context for all writers
             ctx = self._create_write_context(
-                case_dir=case_dir,
+                case_dir=generated_case_dir,
                 case_plan=case_plan,
                 mesh_readiness=mesh_readiness,
                 patch_map=patch_map,
@@ -139,8 +138,12 @@ class FoamCaseGeneratorService:
             results["constant"] = self._write_constant_directory_with_writer(ctx, mesh_readiness, writer_records)
             results["system"] = self._write_system_directory_with_writer(ctx, writer_records)
 
+            canonical_case_dir = self._canonicalize_case_directory(
+                generated_case_dir=generated_case_dir,
+                canonical_case_dir=report_paths["foam_case_dir"],
+            )
             boundary_mapping = self.build_boundary_mapping_report(case_plan, patch_map)
-            solver_readiness = self.build_solver_readiness(case_plan, case_dir, patch_map)
+            solver_readiness = self.build_solver_readiness(case_plan, canonical_case_dir, patch_map)
             if solver_readiness.configuration_warnings:
                 warnings.extend(solver_readiness.configuration_warnings)
             if solver_readiness.mesh_compatibility_issues:
@@ -154,16 +157,79 @@ class FoamCaseGeneratorService:
 
             generation_report = self.build_generation_report(
                 case_plan=case_plan,
-                case_dir=case_dir,
+                case_dir=canonical_case_dir,
                 writer_records=writer_records,
                 solver_readiness=solver_readiness,
                 started_at=started_at,
                 finished_at=finished_at,
             )
+            case_manifest = self.build_case_manifest(
+                case_plan=case_plan,
+                case_dir=canonical_case_dir,
+                patch_map=patch_map,
+            )
+
+            self._write_model(report_paths["boundary_mapping_report"], boundary_mapping)
+            self._write_model(report_paths["solver_readiness"], solver_readiness)
+            self._write_model(report_paths["case_generation_report"], generation_report)
+            self._write_model(report_paths["case_manifest"], case_manifest)
+
+            self._upsert_artifact_record(
+                case_id=case_id,
+                artifact_type=ArtifactType.FOAM_CASE,
+                file_path=canonical_case_dir,
+                relative_path="artifacts/case_generation/openfoam_case",
+                db=db,
+                metadata={
+                    "solver": case_plan.solver.value,
+                    "case_type": case_plan.case_type.value,
+                },
+            )
+            self._upsert_artifact_record(
+                case_id=case_id,
+                artifact_type=ArtifactType.BOUNDARY_MAPPING_REPORT,
+                file_path=report_paths["boundary_mapping_report"],
+                relative_path="artifacts/case_generation/boundary_mapping_report.json",
+                db=db,
+                metadata={"case_id": case_id},
+            )
+            self._upsert_artifact_record(
+                case_id=case_id,
+                artifact_type=ArtifactType.SOLVER_READINESS,
+                file_path=report_paths["solver_readiness"],
+                relative_path="artifacts/case_generation/solver_readiness.json",
+                db=db,
+                metadata={
+                    "solver_ready": solver_readiness.solver_ready,
+                    "can_run_with_warnings": solver_readiness.can_run_with_warnings,
+                },
+            )
+            self._upsert_artifact_record(
+                case_id=case_id,
+                artifact_type=ArtifactType.CASE_GENERATION_REPORT,
+                file_path=report_paths["case_generation_report"],
+                relative_path="artifacts/case_generation/case_generation_report.json",
+                db=db,
+                metadata={
+                    "solver_ready": solver_readiness.solver_ready,
+                    "can_run_with_warnings": solver_readiness.can_run_with_warnings,
+                },
+            )
+            self._upsert_artifact_record(
+                case_id=case_id,
+                artifact_type=ArtifactType.CASE_MANIFEST,
+                file_path=report_paths["case_manifest"],
+                relative_path="artifacts/case_generation/case_manifest.json",
+                db=db,
+                metadata={
+                    "solver": case_manifest.solver,
+                    "required_files": len(case_manifest.required_files),
+                },
+            )
 
             result = CaseGenerationResult(
                 case_id=case_plan.case_id,
-                case_directory=str(case_dir),
+                case_directory=str(canonical_case_dir),
                 status=status,
                 directories=results,
                 total_files_written=total_files,
@@ -177,46 +243,37 @@ class FoamCaseGeneratorService:
                     "case_type": case_plan.case_type.value,
                     "solver_ready": solver_readiness.solver_ready,
                     "can_run_with_warnings": solver_readiness.can_run_with_warnings,
+                    "case_manifest": case_manifest.model_dump(mode="json"),
                     "boundary_mapping_report": boundary_mapping.model_dump(mode="json"),
                     "case_generation_report": generation_report.model_dump(mode="json"),
                     "solver_readiness_report": solver_readiness.model_dump(mode="json"),
                 },
             )
 
-            # Emit completion event with artifacts
             if status == WriteStatus.SUCCESS:
-                gov.emit_completed(
-                    case_id=case_id,
-                    message=f"Case generation completed: {total_files} files written",
-                    artifacts=[
-                        {
-                            "artifact_type": ArtifactType.CASE_GENERATION_REPORT,
-                            "content": generation_report,
-                            "relative_path": "artifacts/case_generation/case_generation_report.json",
-                            "metadata": {"solver": case_plan.solver.value},
-                        },
-                        {
-                            "artifact_type": ArtifactType.BOUNDARY_MAPPING_REPORT,
-                            "content": boundary_mapping,
-                            "relative_path": "artifacts/case_generation/boundary_mapping.json",
-                        },
-                        {
-                            "artifact_type": ArtifactType.SOLVER_READINESS,
-                            "content": solver_readiness,
-                            "relative_path": "artifacts/case_generation/solver_readiness.json",
-                        },
-                    ],
-                    metadata={
-                        "total_files": total_files,
-                        "solver_ready": solver_readiness.solver_ready,
-                        "solver": case_plan.solver.value,
-                    },
-                )
-
-                # Update case status
-                case.set_status(CaseStatus.GENERATED)
-                db.add(case)
-                db.commit()
+                completion_message = f"Case generation completed: {total_files} files written"
+                completion_metadata = {
+                    "total_files": total_files,
+                    "solver_ready": solver_readiness.solver_ready,
+                    "solver": case_plan.solver.value,
+                    "generated_case_path": str(canonical_case_dir),
+                }
+                if case.get_status() != CaseStatus.CASE_GENERATED:
+                    CaseStateMachine(db).transition(
+                        case=case,
+                        new_status=CaseStatus.CASE_GENERATED,
+                        message=completion_message,
+                        event_type=EventType.CASE_GEN_COMPLETED,
+                        metadata=completion_metadata,
+                    )
+                else:
+                    EventRecorder(db).record_event(
+                        case_id=case_id,
+                        event_type=EventType.CASE_GEN_COMPLETED,
+                        message=completion_message,
+                        metadata=completion_metadata,
+                    )
+                    db.commit()
             else:
                 gov.emit_failed(
                     case_id=case_id,
@@ -334,6 +391,11 @@ class FoamCaseGeneratorService:
         control_writer = ControlDictWriter()
         control_result = control_writer.write_directory(ctx)
         file_results.extend(control_result.file_results)
+
+        # blockMeshDict for simple-geometry structured demos
+        block_mesh_writer = BlockMeshDictWriter()
+        block_mesh_result = block_mesh_writer.write_directory(ctx)
+        file_results.extend(block_mesh_result.file_results)
 
         # fvSchemes
         schemes_writer = FvSchemesWriter()
@@ -497,6 +559,53 @@ class FoamCaseGeneratorService:
         )
 
     @staticmethod
+    def build_case_manifest(
+        *,
+        case_plan: CasePlan,
+        case_dir: Path,
+        patch_map: dict,
+    ) -> CaseManifestArtifact:
+        field_files = FoamCaseGeneratorService._list_relative_files(case_dir / "0", case_dir)
+        system_files = FoamCaseGeneratorService._list_relative_files(case_dir / "system", case_dir)
+        constant_files = FoamCaseGeneratorService._list_relative_files(case_dir / "constant", case_dir)
+        required_files = sorted(
+            {
+                "0/U",
+                "0/p",
+                "constant/transportProperties",
+                "system/controlDict",
+                "system/fvSchemes",
+                "system/fvSolution",
+                *field_files,
+                *system_files,
+                *constant_files,
+            }
+        )
+        return CaseManifestArtifact(
+            case_id=case_plan.case_id,
+            case_directory=str(case_dir),
+            solver=case_plan.solver.value,
+            required_files=required_files,
+            field_files=field_files,
+            system_files=system_files,
+            constant_files=constant_files,
+            patches=[
+                item.get("patch_name")
+                for item in patch_map.get("patches", [])
+                if item.get("patch_name")
+            ],
+            source_artifacts={
+                "case_plan": case_plan.metadata.get("case_plan_path", ""),
+                "physics_plan": case_plan.metadata.get("physics_plan_path", ""),
+                "geometry_intake_report": case_plan.metadata.get("geometry_intake_report_path", ""),
+            },
+            metadata={
+                "case_type": case_plan.case_type.value,
+                "turbulence_model": case_plan.turbulence_model.value,
+            },
+        )
+
+    @staticmethod
     def get_report_paths(project_id: int, case_id: int) -> dict[str, Path]:
         from services.case_planner.service import CasePlannerService
 
@@ -524,3 +633,70 @@ class FoamCaseGeneratorService:
                 "raw_mesh_path": payload.get("raw_mesh_path", ""),
             }
         return payload
+
+    @staticmethod
+    def _write_model(path: Path, model: Any) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if hasattr(model, "model_dump_json"):
+            path.write_text(model.model_dump_json(indent=2), encoding="utf-8")
+            return
+        path.write_text(json.dumps(model, indent=2), encoding="utf-8")
+
+    @staticmethod
+    def _list_relative_files(directory: Path, case_dir: Path) -> list[str]:
+        if not directory.exists():
+            return []
+        return sorted(
+            str(path.relative_to(case_dir))
+            for path in directory.rglob("*")
+            if path.is_file()
+        )
+
+    @staticmethod
+    def _canonicalize_case_directory(generated_case_dir: Path, canonical_case_dir: Path) -> Path:
+        canonical_case_dir.parent.mkdir(parents=True, exist_ok=True)
+        if generated_case_dir == canonical_case_dir:
+            return generated_case_dir
+        if canonical_case_dir.exists():
+            shutil.rmtree(canonical_case_dir)
+        shutil.copytree(generated_case_dir, canonical_case_dir)
+        return canonical_case_dir
+
+    @staticmethod
+    def _upsert_artifact_record(
+        *,
+        case_id: int,
+        artifact_type: ArtifactType,
+        file_path: Path,
+        relative_path: str,
+        db: Session,
+        metadata: dict[str, Any] | None = None,
+    ) -> Artifact:
+        size_bytes = None
+        if file_path.exists() and file_path.is_file():
+            size_bytes = file_path.stat().st_size
+        artifact = (
+            db.query(Artifact)
+            .filter(
+                Artifact.case_id == case_id,
+                Artifact.artifact_type == artifact_type.value,
+                Artifact.relative_path == relative_path,
+            )
+            .first()
+        )
+        if artifact is None:
+            artifact = Artifact(
+                case_id=case_id,
+                artifact_type=artifact_type.value,
+                status=ArtifactStatus.COMPLETED.value,
+                relative_path=relative_path,
+            )
+
+        artifact.status = ArtifactStatus.COMPLETED.value
+        artifact.file_path = str(file_path)
+        artifact.metadata_path = str(file_path) if file_path.is_file() else None
+        artifact.metadata_json = metadata or {}
+        artifact.size_bytes = size_bytes
+        db.add(artifact)
+        db.flush()
+        return artifact

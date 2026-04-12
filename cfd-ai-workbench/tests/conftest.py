@@ -3,11 +3,30 @@ Pytest configuration and fixtures for CFD-AI Workbench tests.
 """
 
 import sys
+import asyncio
 from pathlib import Path
 from typing import Generator
 
 import pytest
+import pytest_asyncio
 from sqlalchemy.orm import Session
+
+# Configure pytest-asyncio
+pytest_plugins = ("pytest_asyncio",)
+
+
+@pytest.fixture(scope="session")
+def event_loop_policy():
+    """Create event loop policy for async tests."""
+    return asyncio.DefaultEventLoopPolicy()
+
+
+@pytest.fixture
+def event_loop():
+    """Create an event loop for async tests."""
+    loop = asyncio.new_event_loop()
+    yield loop
+    loop.close()
 
 # Add project root to path
 project_root = Path(__file__).parent.parent

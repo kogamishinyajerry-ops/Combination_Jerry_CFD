@@ -11,35 +11,40 @@ class TurbulencePropertiesWriter(BaseWriter):
     """
     Writer for constant/turbulenceProperties file.
 
-    v1 supported:
+    v2 supported:
     - RAS (Reynolds-Averaged Simulation) simulation type
-    - kEpsilon turbulence model
-    - LES (Large Eddy Simulation) reserved
+    - kEpsilon turbulence model (fully implemented)
+    - kOmegaSST turbulence model (fully implemented)
+    - SpalartAllmaras turbulence model (fully implemented)
+    - LES (Large Eddy Simulation)
+    - Laminar flow
 
-    v1 limitations:
-    - kOmegaSST reserved (not implemented)
-    - SpalartAllmaras reserved (not implemented)
-    - DES (Detached Eddy Simulation) reserved
-    - LES models reserved
+    Supported models:
+    - RANS: kEpsilon, kOmegaSST, SpalartAllmaras, laminar
+    - LES: Smagorinsky, kEqn, dynamicKEqn
     """
 
     # Supported turbulence models and their OpenFOAM names
     RAS_MODELS = {
         "kEpsilon": "kEpsilon",
         "kOmega": "kOmega",
-        "kOmegaSST": "kOmegaSST",  # Reserved in v1
-        "SpalartAllmaras": "SpalartAllmaras",  # Reserved in v1
-        "LRR": "LRR",  # Reserved in v1
-        "LaunderSharmaKE": "LaunderSharmaKE",  # Reserved in v1
+        "kOmegaSST": "kOmegaSST",
+        "SpalartAllmaras": "SpalartAllmaras",
+        "SpalartAllmaras_reserved": "SpalartAllmaras",
+        "LRR": "LRR",
+        "LaunderSharmaKE": "LaunderSharmaKE",
     }
 
-    # LES models (all reserved in v1)
-    LES_MODELS = [
-        "Smagorinsky",
-        "kEqn",
-        "dynamicKEqn",
-        "dynamicLagrangian",
-    ]
+    # LES models
+    LES_MODELS = {
+        "Smagorinsky": "Smagorinsky",
+        "LES_SMAGORINSKY": "Smagorinsky",
+        "kEqn": "kEqn",
+        "LES_K_EQN": "kEqn",
+        "dynamicKEqn": "dynamicKEqn",
+        "LES_DYNAMIC_K_EQN": "dynamicKEqn",
+        "dynamicLagrangian": "dynamicLagrangian",
+    }
 
     def write_directory(self, ctx: CaseWriteContext) -> DirectoryWriteResult:
         """Write turbulenceProperties file to constant/ directory"""
@@ -74,143 +79,98 @@ class TurbulencePropertiesWriter(BaseWriter):
 
         # Determine simulation type and model
         simulation_type = self._get_simulation_type(turbulence_model)
-        ras_model = self._get_ras_model_name(turbulence_model)
 
-        return self._format_turbulence_properties(simulation_type, ras_model, turbulence_model)
+        if simulation_type == "LES":
+            les_model = self._get_les_model_name(turbulence_model)
+            return self._format_turbulence_properties_les(les_model, turbulence_model)
+        elif simulation_type == "RAS":
+            ras_model = self._get_ras_model_name(turbulence_model)
+            return self._format_turbulence_properties_ras(ras_model, turbulence_model)
+        else:
+            return self._format_turbulence_properties_laminar()
 
     def _get_simulation_type(self, turbulence_model: str) -> str:
         """Determine simulation type (RAS, LES, or laminar)"""
         if turbulence_model == "laminar":
             return "laminar"
-        # v1: Only RAS is supported
+        if turbulence_model in self.LES_MODELS:
+            return "LES"
         return "RAS"
 
     def _get_ras_model_name(self, turbulence_model: str) -> str:
         """Get OpenFOAM RAS model name"""
         return self.RAS_MODELS.get(turbulence_model, "kEpsilon")
 
-    def _format_turbulence_properties(
+    def _get_les_model_name(self, turbulence_model: str) -> str:
+        """Get OpenFOAM LES model name"""
+        return self.LES_MODELS.get(turbulence_model, "Smagorinsky")
+
+    def _format_turbulence_properties_ras(
         self,
-        simulation_type: str,
         ras_model: str,
         turbulence_model: str,
     ) -> str:
-        """Format complete turbulenceProperties file"""
+        """Format complete turbulenceProperties file for RAS models"""
         lines = [
             self._format_foam_header(
                 file_class="dictionary",
                 object="turbulenceProperties",
                 location="constant",
             ),
+            f"""simulationType  RAS;
+
+RAS
+{{
+    RASModel        {ras_model};
+
+    turbulence      on;
+
+    printCoeffs     on;
+}}""",
+            self._format_footer(),
         ]
-
-        if simulation_type == "RAS":
-            lines.append(self._format_ras_model(ras_model, turbulence_model))
-        elif simulation_type == "LES":
-            lines.append(self._format_les_model_reserved(turbulence_model))
-        else:  # laminar
-            lines.append(self._format_laminar())
-
-        lines.append(self._format_footer())
-
         return "\n".join(lines)
 
-    def _format_ras_model(self, ras_model: str, turbulence_model: str) -> str:
-        """Format RAS turbulence model section"""
-        if turbulence_model == "kEpsilon":
-            # Fully supported in v1
-            return f"""simulationType  RAS;
-
-RAS
-{{
-    RASModel        {ras_model};
-
-    turbulence      on;
-
-    printCoeffs     on;
-}}"""
-        elif turbulence_model == "kOmegaSST":
-            # Reserved in v1
-            return f"""simulationType  RAS;
-
-RAS
-{{
-    RASModel        {ras_model};
-
-    turbulence      on;
-
-    printCoeffs     on;
-
-    // kOmegaSST is reserved in v1
-    // TODO: Implement kOmegaSST boundary conditions and coefficients
-    // For now, using kOmegaSST model with default coefficients
-}}"""
-        elif turbulence_model == "SpalartAllmaras":
-            # Reserved in v1
-            return f"""simulationType  RAS;
-
-RAS
-{{
-    RASModel        {ras_model};
-
-    turbulence      on;
-
-    printCoeffs     on;
-
-    // SpalartAllmaras is reserved in v1
-    // TODO: Implement SpalartAllmaras boundary conditions
-    // For now, using SpalartAllmaras model with default coefficients
-}}"""
-        else:
-            # Generic RAS model (reserved)
-            return f"""simulationType  RAS;
-
-RAS
-{{
-    RASModel        {ras_model};
-
-    turbulence      on;
-
-    printCoeffs     on;
-
-    // {turbulence_model} is reserved in v1
-    // TODO: Implement {turbulence_model} model
-    // Using default OpenFOAM coefficients
-}}"""
-
-    def _format_les_model_reserved(self, turbulence_model: str) -> str:
-        """Format LES turbulence model section (reserved in v1)"""
-        return """simulationType  LES;
+    def _format_turbulence_properties_les(
+        self,
+        les_model: str,
+        turbulence_model: str,
+    ) -> str:
+        """Format complete turbulenceProperties file for LES models"""
+        lines = [
+            self._format_foam_header(
+                file_class="dictionary",
+                object="turbulenceProperties",
+                location="constant",
+            ),
+            f"""simulationType  LES;
 
 LES
-{
-    // LES models are reserved in v1
-    // TODO: Implement LES models
-    // Supported models (for future):
-    //   - Smagorinsky
-    //   - kEqn
-    //   - dynamicKEqn
-    //   - dynamicLagrangian
-    //
-    // For now, falling back to RAS with kEpsilon
-}
+{{
+    LESModel        {les_model};
 
-// Fallback to RAS for v1
-simulationType  RAS;
-
-RAS
-{
-    RASModel        kEpsilon;
     turbulence      on;
+
     printCoeffs     on;
-}"""
+}}""",
+            self._format_footer(),
+        ]
+        return "\n".join(lines)
 
-    def _format_laminar(self) -> str:
-        """Format laminar (no turbulence model)"""
-        return """simulationType  laminar;
+    def _format_turbulence_properties_laminar(self) -> str:
+        """Format turbulenceProperties for laminar flow"""
+        lines = [
+            self._format_foam_header(
+                file_class="dictionary",
+                object="turbulenceProperties",
+                location="constant",
+            ),
+            """simulationType  laminar;
 
-// Laminar flow - no turbulence model
-// v1 note: laminar is reserved, kEpsilon will be used by default"""
+""",
+            self._format_footer(),
+        ]
+        return "\n".join(lines)
 
     def _format_footer(self) -> str:
         """Format file footer"""
@@ -219,23 +179,72 @@ RAS
 
 class TurbulenceCoefficientsWriter(BaseWriter):
     """
-    Writer for additional turbulence coefficient files (reserved in v1).
+    Writer for additional turbulence coefficient files (v2).
 
     Some turbulence models require additional coefficient files:
-    - kOmegaSST: may require specific coefficient tuning
-    - LES: requires SGS model coefficients
+    - LES models: require SGS model coefficients in constant/
 
-    TODO: Implement when these models are fully supported
+    For kOmegaSST and SpalartAllmaras, coefficients are printed to log
+    via printCoeffs on in turbulenceProperties.
     """
 
     def write_directory(self, ctx: CaseWriteContext) -> DirectoryWriteResult:
-        """Write turbulence coefficient files if needed"""
-        # v1: No additional coefficient files needed
+        """Write turbulence coefficient files if needed for LES models"""
+        turbulence_model = ctx.case_plan.get("turbulence_model", "kEpsilon")
+
+        if turbulence_model in ("Smagorinsky", "LES_SMAGORINSKY", "kEqn", "LES_K_EQN", "dynamicKEqn", "LES_DYNAMIC_K_EQN", "dynamicLagrangian"):
+            # LES models need SGS model coefficients
+            return self._write_les_coefficients(ctx, turbulence_model)
+
         return DirectoryWriteResult(
             directory="constant",
             file_results=[],
             total_files=0,
         )
+
+    def _write_les_coefficients(self, ctx: CaseWriteContext, turbulence_model: str) -> DirectoryWriteResult:
+        """Write LES model coefficient file"""
+        file_results = []
+
+        # Write Smagorinsky coefficients if needed
+        if turbulence_model in ("Smagorinsky", "LES_SMAGORINSKY"):
+            content = self._generate_smagorinsky_coeffs()
+            file_path = ctx.case_directory / "constant" / "SmagorinskyCoeffs"
+            result = self._write_file(file_path, content, ctx)
+            file_results.append(result)
+
+        return DirectoryWriteResult(
+            directory="constant",
+            file_results=file_results,
+            total_files=len(file_results),
+            successful=len([r for r in file_results if r.status == WriteStatus.SUCCESS]),
+            failed=len([r for r in file_results if r.status == WriteStatus.FAILED]),
+        )
+
+    def _generate_smagorinsky_coeffs(self) -> str:
+        """Generate Smagorinsky coefficient file"""
+        return """/*--------------------------------*- C++ -*----------------------------------*\\
+| =========                 |                                                 |
+| \\\\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\\\    /   O peration     | Version:  10                                    |
+|   \\\\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\\\/     M anipulation  |                                                 |
+\\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      SmagorinskyCoeffs;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+ce 1.05;
+ck 0.07;
+
+// ************************************************************************* //
+"""
 
     def get_directory_name(self) -> str:
         return "constant"

@@ -17,21 +17,23 @@ class ControlDictWriter(BaseWriter):
     - Output intervals
     - Sampling/function objects
 
-    v1 supported:
-    - simpleFoam application
-    - Steady-state time control
-    - Basic function objects (forces, forceCoeffs)
+    v2 supported:
+    - simpleFoam application (steady-state)
+    - pimpleFoam application (transient with PIMPLE algorithm)
+    - Steady-state and transient time control
+    - Adaptive time stepping for transient cases
+    - Basic function objects (forces, forceCoeffs, residuals)
 
-    v1 limitations:
-    - Transient time control reserved
-    - pimpleFoam application reserved
-    - Advanced function objects reserved
+    v2 enhancements:
+    - pimpleFoam fully supported for transient cases
+    - Adaptive time step with Courant number control
+    - Residual function object for monitoring convergence
     """
 
     # Default application settings
     APPLICATIONS = {
         "simpleFoam": "simpleFoam",
-        "pimpleFoam": "pimpleFoam",  # Reserved in v1
+        "pimpleFoam": "pimpleFoam",
     }
 
     def write_directory(self, ctx: CaseWriteContext) -> DirectoryWriteResult:
@@ -69,14 +71,16 @@ class ControlDictWriter(BaseWriter):
         # Get solver and temporal mode
         solver = ctx.case_plan.get("solver", "simpleFoam")
         temporal_mode = ctx.case_plan.get("temporal_mode", "steady")
+        case_type = ctx.case_plan.get("case_type", "")
 
-        return self._format_control_dict(runtime_settings, solver, temporal_mode)
+        return self._format_control_dict(runtime_settings, solver, temporal_mode, case_type)
 
     def _format_control_dict(
         self,
         runtime_settings: Dict[str, Any],
         solver: str,
         temporal_mode: str,
+        case_type: str,
     ) -> str:
         """Format complete controlDict file"""
         application = self.APPLICATIONS.get(solver, "simpleFoam")
@@ -98,7 +102,7 @@ class ControlDictWriter(BaseWriter):
             "",
             self._format_write_options(),
             "",
-            self._format_functions(),
+            self._format_functions(case_type),
             "",
             self._format_footer(),
         ]
@@ -125,21 +129,54 @@ startTime       {start_time};"""
     ) -> str:
         """Format time control section"""
         end_time = runtime_settings.get("end_time", 1000.0)
-        # P0-2: Handle None delta_t with explicit default
-        delta_t = runtime_settings.get("delta_t") or 1.0
+        delta_t = runtime_settings.get("delta_t", 0.001)
+        adjust_time_step = runtime_settings.get("adjust_time_step", False)
+        max_co = runtime_settings.get("max_Co", 1.0)
 
         if temporal_mode == "steady":
-            # Steady-state - end_time is actually iteration count
+            # Steady-state - end_time is iteration count
             stop_at = "endTime"
-        else:
-            # Transient (reserved in v1)
-            stop_at = "endTime"
-
-        return f"""stopAt          {stop_at};
+            return f"""stopAt          {stop_at};
 
 endTime         {end_time};
 
-deltaT          {delta_t};"""
+deltaT          1;
+
+startFrom       startTime;"""
+        else:
+            # Transient with adaptive time stepping
+            stop_at = "endTime"
+            adjust_line = "on" if adjust_time_step else "off"
+            if adjust_time_step:
+                return f"""stopAt          {stop_at};
+
+endTime         {end_time};
+
+deltaT          {delta_t};
+
+adjustTimeStep  {adjust_line};
+
+maxCo           {max_co};
+
+writeControl    runTime;
+
+writeInterval  0.1;
+
+startFrom       startTime;"""
+            else:
+                return f"""stopAt          {stop_at};
+
+endTime         {end_time};
+
+deltaT          {delta_t};
+
+adjustTimeStep  off;
+
+writeControl    timeStep;
+
+writeInterval   100;
+
+startFrom       startTime;"""
 
     def _format_write_control(self, runtime_settings: Dict[str, Any]) -> str:
         """Format write control section"""
@@ -167,8 +204,102 @@ timePrecision   6;
 
 runTimeModifiable true;"""
 
-    def _format_functions(self) -> str:
-        """Format function objects section"""
+    def _format_functions(self, case_type: str = "") -> str:
+        """Format function objects section."""
+        if "internal_flow" in str(case_type):
+            return """functions
+{
+    // Residual monitoring
+    residuals
+    {
+        type            residuals;
+        functionObjectLibs ("libutilityFunctionObjects.so");
+        writeControl    timeStep;
+        writeInterval   1;
+        fields          (p U);
+    }
+}"""
+
+        return """functions
+{
+    // Force coefficients
+    forceCoeffs
+    {
+        type            forceCoeffs;
+        libs            ("libforces.so");
+        writeControl    timeStep;
+        writeInterval   1;
+        patches         (walls);
+        p               p;
+        U               U;
+        rho             rhoInf;
+        rhoInf          1.0;
+        CofR            (0 0 0);
+        liftDir         (0 1 0);
+        dragDir         (1 0 0);
+        pitchAxis       (0 0 1);
+        magUInf         1.0;
+        lRef            1.0;
+        Aref            1.0;
+    }
+
+    // Residual monitoring
+    residuals
+    {
+        type            residuals;
+        functionObjectLibs ("libutilityFunctionObjects.so");
+        writeControl    timeStep;
+        writeInterval   1;
+        fields          (p U);
+    }
+}"""
+
+    def _format_footer(self) -> str:
+        """Format file footer"""
+        return "\n// ************************************************************************* //"
+
+
+class TransientControlDictWriter(ControlDictWriter):
+    """
+    Writer for transient controlDict (v2).
+
+    Supports pimpleFoam with adaptive time stepping.
+    """
+
+    def _format_time_control(
+        self,
+        runtime_settings: Dict[str, Any],
+        temporal_mode: str,
+    ) -> str:
+        """Format transient time control with adaptive stepping"""
+        end_time = runtime_settings.get("end_time", 1.0)
+        delta_t = runtime_settings.get("delta_t", 0.001)
+        adjust_time_step = runtime_settings.get("adjust_time_step", True)
+        max_co = runtime_settings.get("max_Co", 1.0)
+        max_delta_t = runtime_settings.get("max_delta_t", 0.1)
+
+        adjust_line = "on" if adjust_time_step else "off"
+
+        return f"""stopAt          endTime;
+
+endTime         {end_time};
+
+deltaT          {delta_t};
+
+adjustTimeStep  {adjust_line};
+
+maxCo           {max_co};
+
+maxDeltaT       {max_delta_t};
+
+writeControl    runTime;
+
+writeInterval   0.05;
+
+startFrom       startTime;"""
+
+    def _format_functions(self, case_type: str = "") -> str:
+        """Format function objects for transient"""
         return """functions
 {
     // Forces output
@@ -179,9 +310,6 @@ runTimeModifiable true;"""
         writeControl   timeStep;
         writeInterval  1;
         patches        (walls);
-
-        // For v1, using default wall patch name
-        // User should update based on actual patch names
     }
 
     // Force coefficients
@@ -199,44 +327,15 @@ runTimeModifiable true;"""
         magUInf        10.0;
         lRef           1.0;
         Aref           1.0;
+    }
 
-        // v1 note: Update magUInf, lRef, Aref based on your case
+    // Time step stats
+    streamFunction
+    {
+        type            streamFunction;
+        functionObjectLibs ("libfieldFunctionObjects.so");
     }
 }"""
-
-    def _format_footer(self) -> str:
-        """Format file footer"""
-        return "\n// ************************************************************************* //"
-
-
-class TransientControlDictWriter(ControlDictWriter):
-    """
-    Writer for transient controlDict (reserved in v1).
-
-    TODO: Implement transient time control for pimpleFoam
-    """
-
-    def _format_time_control(
-        self,
-        runtime_settings: Dict[str, Any],
-        temporal_mode: str,
-    ) -> str:
-        """Format transient time control"""
-        return """// Transient time control is reserved in v1
-// TODO: Implement proper transient time control
-//
-// For transient cases:
-//   - endTime is actual physical time
-//   - deltaT is time step size
-//   - adjustTimeStep can be used for adaptive time stepping
-//
-// For now, using steady-state settings
-
-stopAt          endTime;
-
-endTime         1.0;
-
-deltaT          0.001;"""
 
 
 class DecomposeParWriter(BaseWriter):

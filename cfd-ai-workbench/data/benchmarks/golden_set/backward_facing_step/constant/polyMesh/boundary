@@ -1,0 +1,40 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       polyBoundaryMesh;
+    object      boundary;
+}
+5
+(
+    inlet
+    {
+        type            patch;
+        nFaces          20;
+        startFace       7900;
+    }
+    outlet
+    {
+        type            patch;
+        nFaces          40;
+        startFace       7920;
+    }
+    upperWall
+    {
+        type            wall;
+        nFaces          200;
+        startFace       7960;
+    }
+    lowerWall
+    {
+        type            wall;
+        nFaces          200;
+        startFace       8160;
+    }
+    frontAndBack
+    {
+        type            empty;
+        nFaces          8000;
+        startFace       8360;
+    }
+)

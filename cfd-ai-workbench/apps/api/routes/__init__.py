@@ -9,6 +9,11 @@ from . import healing
 from . import mesh
 from . import projects
 from . import quality
+from . import preflight
+from . import mesh_validation
+from . import operator_approval
+from . import intervention_workflow
+from . import interactive_demo
 
 __all__ = [
     "case_generator",
@@ -21,4 +26,9 @@ __all__ = [
     "mesh",
     "projects",
     "quality",
+    "preflight",
+    "mesh_validation",
+    "operator_approval",
+    "intervention_workflow",
+    "interactive_demo",
 ]

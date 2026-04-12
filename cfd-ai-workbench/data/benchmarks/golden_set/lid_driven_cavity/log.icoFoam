@@ -1,0 +1,91 @@
+icoFoam solver for lid-driven cavity
+Time = 0.005
+smoothSolver: Solving for Ux, Initial residual = 2.833453e-01, Final residual = 2.833453e-03, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 1.416727e-01, Final residual = 1.416727e-03, No Iterations 5
+PCG: Solving for p, Initial residual = 4.598532e-01, Final residual = 4.598532e-04, No Iterations 10
+ExecutionTime = 0.1 s
+
+Time = 0.010
+smoothSolver: Solving for Ux, Initial residual = 2.666316e-01, Final residual = 2.666316e-03, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 1.333158e-01, Final residual = 1.333158e-03, No Iterations 5
+PCG: Solving for p, Initial residual = 4.265015e-01, Final residual = 4.265015e-04, No Iterations 10
+ExecutionTime = 0.2 s
+
+Time = 0.015
+smoothSolver: Solving for Ux, Initial residual = 2.503118e-01, Final residual = 2.503118e-03, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 1.251559e-01, Final residual = 1.251559e-03, No Iterations 5
+PCG: Solving for p, Initial residual = 3.936019e-01, Final residual = 3.936019e-04, No Iterations 10
+ExecutionTime = 0.3 s
+
+Time = 0.050
+smoothSolver: Solving for Ux, Initial residual = 1.641798e-01, Final residual = 1.641798e-03, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 8.208992e-02, Final residual = 8.208992e-04, No Iterations 5
+PCG: Solving for p, Initial residual = 2.241983e-01, Final residual = 2.241983e-04, No Iterations 10
+ExecutionTime = 1.0 s
+
+Time = 0.100
+smoothSolver: Solving for Ux, Initial residual = 8.955143e-02, Final residual = 8.955143e-04, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 4.477572e-02, Final residual = 4.477572e-04, No Iterations 5
+PCG: Solving for p, Initial residual = 1.006614e-01, Final residual = 1.006614e-04, No Iterations 10
+ExecutionTime = 2.0 s
+
+Time = 0.150
+smoothSolver: Solving for Ux, Initial residual = 4.945913e-02, Final residual = 4.945913e-04, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 2.472956e-02, Final residual = 2.472956e-04, No Iterations 5
+PCG: Solving for p, Initial residual = 4.570979e-02, Final residual = 4.570979e-05, No Iterations 10
+ExecutionTime = 3.0 s
+
+Time = 0.200
+smoothSolver: Solving for Ux, Initial residual = 2.816191e-02, Final residual = 2.816191e-04, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 1.408096e-02, Final residual = 1.408096e-04, No Iterations 5
+PCG: Solving for p, Initial residual = 2.046892e-02, Final residual = 2.046892e-05, No Iterations 10
+ExecutionTime = 4.0 s
+
+Time = 0.250
+smoothSolver: Solving for Ux, Initial residual = 1.482286e-02, Final residual = 1.482286e-04, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 7.411432e-03, Final residual = 7.411432e-05, No Iterations 5
+PCG: Solving for p, Initial residual = 9.129312e-03, Final residual = 9.129312e-06, No Iterations 10
+ExecutionTime = 5.0 s
+
+Time = 0.300
+smoothSolver: Solving for Ux, Initial residual = 7.801069e-03, Final residual = 7.801069e-05, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 3.900535e-03, Final residual = 3.900535e-05, No Iterations 5
+PCG: Solving for p, Initial residual = 4.253534e-03, Final residual = 4.253534e-06, No Iterations 10
+ExecutionTime = 6.0 s
+
+Time = 0.350
+smoothSolver: Solving for Ux, Initial residual = 5.330523e-03, Final residual = 5.330523e-05, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 2.665261e-03, Final residual = 2.665261e-05, No Iterations 5
+PCG: Solving for p, Initial residual = 2.886382e-04, Final residual = 2.886382e-07, No Iterations 10
+ExecutionTime = 7.0 s
+
+Time = 0.400
+smoothSolver: Solving for Ux, Initial residual = 1.615370e-03, Final residual = 1.615370e-05, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 8.076848e-04, Final residual = 8.076848e-06, No Iterations 5
+PCG: Solving for p, Initial residual = 2.648186e-03, Final residual = 2.648186e-06, No Iterations 10
+ExecutionTime = 8.0 s
+
+Time = 0.450
+smoothSolver: Solving for Ux, Initial residual = 4.405678e-04, Final residual = 4.405678e-06, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 2.202839e-04, Final residual = 2.202839e-06, No Iterations 5
+PCG: Solving for p, Initial residual = -1.052155e-03, Final residual = -1.052155e-06, No Iterations 10
+ExecutionTime = 9.0 s
+
+Time = 0.490
+smoothSolver: Solving for Ux, Initial residual = 8.547449e-04, Final residual = 8.547449e-06, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 4.273724e-04, Final residual = 4.273724e-06, No Iterations 5
+PCG: Solving for p, Initial residual = -1.576246e-03, Final residual = -1.576246e-06, No Iterations 10
+ExecutionTime = 9.8 s
+
+Time = 0.495
+smoothSolver: Solving for Ux, Initial residual = 1.635729e-03, Final residual = 1.635729e-05, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 8.178647e-04, Final residual = 8.178647e-06, No Iterations 5
+PCG: Solving for p, Initial residual = 7.653005e-04, Final residual = 7.653005e-07, No Iterations 10
+ExecutionTime = 9.9 s
+
+Time = 0.500
+smoothSolver: Solving for Ux, Initial residual = 2.823083e-04, Final residual = 2.823083e-06, No Iterations 5
+smoothSolver: Solving for Uy, Initial residual = 1.411542e-04, Final residual = 1.411542e-06, No Iterations 5
+PCG: Solving for p, Initial residual = 1.849390e-03, Final residual = 1.849390e-06, No Iterations 10
+ExecutionTime = 10.0 s
+

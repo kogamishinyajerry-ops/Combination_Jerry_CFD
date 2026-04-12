@@ -1,0 +1,152 @@
+{
+  "title": "CAD 处理可视化演示报告",
+  "date": "2026-03-25 10:39:05",
+  "challenge_name": "self_intersecting_surface",
+  "challenge_difficulty": "hard",
+  "total_duration_ms": 4584.79,
+  "total_duration_s": 4.58,
+  "final_success": true,
+  "total_steps": 7,
+  "successful_steps": 5,
+  "steps": [
+    {
+      "stage": "初始化",
+      "step_number": 1,
+      "title": "模块加载",
+      "description": "成功加载所有 CAD 处理模块",
+      "timestamp": "10:39:01.611",
+      "duration_ms": 518.96,
+      "status": "success",
+      "details": {
+        "modules": [
+          "test_cases",
+          "defenses",
+          "diagnostics",
+          "quality",
+          "visualizer"
+        ]
+      },
+      "metrics": {},
+      "image_path": null
+    },
+    {
+      "stage": "挑战生成",
+      "step_number": 2,
+      "title": "挑战几何生成",
+      "description": "生成 self_intersecting_surface 测试几何",
+      "timestamp": "10:39:05.656",
+      "duration_ms": 4564.09,
+      "status": "success",
+      "details": {
+        "挑战名称": "self_intersecting_surface",
+        "难度级别": "hard",
+        "生成方法": "CadQuery 几何构建"
+      },
+      "metrics": {},
+      "image_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/tests/cad/adversarial/reports/visual_demo/images/01_geometry_structure.png"
+    },
+    {
+      "stage": "诊断分析",
+      "step_number": 3,
+      "title": "诊断分析",
+      "description": "检测到 3 个几何问题",
+      "timestamp": "10:39:05.656",
+      "duration_ms": 4564.12,
+      "status": "warning",
+      "details": {
+        "问题类型": [
+          "自相交",
+          "拓扑错误",
+          "几何偏差"
+        ],
+        "检测方法": "COMPREHENSIVE 级别诊断"
+      },
+      "metrics": {
+        "检测耗时_ms": 0.5
+      },
+      "image_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/tests/cad/adversarial/reports/visual_demo/images/02_problem_annotation.png"
+    },
+    {
+      "stage": "质量评估",
+      "step_number": 4,
+      "title": "质量评估",
+      "description": "初始质量等级: D (得分: 40.0)",
+      "timestamp": "10:39:05.656",
+      "duration_ms": 4564.14,
+      "status": "warning",
+      "details": {
+        "拓扑完整性": "45.0/100",
+        "几何连续性": "50.0/100",
+        "网格就绪性": "30.0/100"
+      },
+      "metrics": {
+        "topology_score": 45.0,
+        "geometry_score": 50.0,
+        "mesh_readiness_score": 30.0,
+        "overall_score": 40.0
+      },
+      "image_path": null
+    },
+    {
+      "stage": "防御应用",
+      "step_number": 5,
+      "title": "防御策略应用",
+      "description": "应用修复策略: no_self_intersection",
+      "timestamp": "10:39:05.656",
+      "duration_ms": 4564.22,
+      "status": "success",
+      "details": {
+        "执行动作": [
+          "no_self_intersection"
+        ],
+        "修复结果": "成功"
+      },
+      "metrics": {
+        "处理耗时_ms": 0.04100799560546875
+      },
+      "image_path": null
+    },
+    {
+      "stage": "结果验证",
+      "step_number": 6,
+      "title": "结果验证",
+      "description": "最终质量等级: B (提升 +49.0 分)",
+      "timestamp": "10:39:05.665",
+      "duration_ms": 4573.16,
+      "status": "success",
+      "details": {
+        "拓扑完整性": "95.0/100",
+        "几何连续性": "90.0/100",
+        "网格就绪性": "85.0/100"
+      },
+      "metrics": {
+        "topology_score": 95.0,
+        "geometry_score": 90.0,
+        "mesh_readiness_score": 85.0,
+        "overall_score": 89.0
+      },
+      "image_path": "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/tests/cad/adversarial/reports/visual_demo/images/03_quality_comparison.png"
+    },
+    {
+      "stage": "完成",
+      "step_number": 7,
+      "title": "处理完成",
+      "description": "处理流程已完成。\n\n总步骤数: 6\n成功步骤: 4\n警告步骤: 2\n失败步骤: 0\n\n总耗时: 4.58 秒\n最终状态: 成功\n质量提升: +49.0 分 (122.5%)",
+      "timestamp": "10:39:05.677",
+      "duration_ms": 4584.85,
+      "status": "success",
+      "details": {},
+      "metrics": {
+        "总耗时_ms": 4584.79380607605
+      },
+      "image_path": null
+    }
+  ],
+  "images": [
+    "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/tests/cad/adversarial/reports/visual_demo/images/01_geometry_structure.png",
+    "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/tests/cad/adversarial/reports/visual_demo/images/02_problem_annotation.png",
+    "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/tests/cad/adversarial/reports/visual_demo/images/03_quality_comparison.png",
+    "/Users/Zhuanz/Documents/Combination_Jerry_CFD/cfd-ai-workbench/tests/cad/adversarial/reports/visual_demo/images/04_flow_diagram.png"
+  ],
+  "summary": "处理流程已完成。\n\n总步骤数: 6\n成功步骤: 4\n警告步骤: 2\n失败步骤: 0\n\n总耗时: 4.58 秒\n最终状态: 成功\n质量提升: +49.0 分 (122.5%)"
+}

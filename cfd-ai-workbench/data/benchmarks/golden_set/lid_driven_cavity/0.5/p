@@ -1,0 +1,10 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object p; }
+dimensions [0 2 -2 0 0 0 0];
+internalField nonuniform List<scalar> 400
+(
+0.05
+0.02
+-0.01
+-0.03
+);
+// [SYNTHETIC] Full field data truncated for demo

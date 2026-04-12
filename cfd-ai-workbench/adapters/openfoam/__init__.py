@@ -36,6 +36,12 @@ from .version_detector import (
     is_command_available,
     get_detector,
 )
+from .docker_client import (
+    OpenFOAMDockerClient,
+    DockerExecutionResult,
+    SolverProgress,
+    get_default_client,
+)
 
 __all__ = [
     # Dictionary IO
@@ -74,4 +80,9 @@ __all__ = [
     "get_available_versions",
     "is_command_available",
     "get_detector",
+    # Docker Client
+    "OpenFOAMDockerClient",
+    "DockerExecutionResult",
+    "SolverProgress",
+    "get_default_client",
 ]
